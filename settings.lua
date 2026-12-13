@@ -17,15 +17,26 @@ local DEFAULTSETTINGS = {
     ["classColor"] = true,
 };
 
-local SOUNDS = {
-    [""] = L["SOUND_NO_SOUND"],
-    ["sound/Doodad/LightHouseFogHorn.ogg"] = "Fog horn", 		                    -- 567094
-    ["sound/interface/itellmessage.ogg"] = "Whisper", 		                        -- 567421
-    ["sound/character/dwarf/dwarfmale/dwarfmaledeatha.ogg"] = "Dwarf", 		        -- 539885
-    ["sound/item/weapons/bow/arrowhitc.ogg"] = "Something", 	                    -- 567671
-    ["sound/item/weapons/bow/arrowhita.ogg"] = "Something2",                        -- 567672
-    ["sound/item/weapons/axe2h/m2haxehitmetalweaponcrit.ogg"] = "Hurts my ears"     -- 567653
+-- Keep legacy paths as setting keys so old exports still select the same sound.
+local sounds = {
+    ["sound/Doodad/LightHouseFogHorn.ogg"] = { fileID = 567094, label = "Fog horn" },
+    ["sound/interface/itellmessage.ogg"] = { fileID = 567421, label = "Whisper" },
+    ["sound/character/dwarf/dwarfmale/dwarfmaledeatha.ogg"] = { fileID = 539885, label = "Dwarf" },
+    ["sound/item/weapons/bow/arrowhitc.ogg"] = { fileID = 567671, label = "Something" },
+    ["sound/item/weapons/bow/arrowhita.ogg"] = { fileID = 567672, label = "Something2" },
+    ["sound/item/weapons/axe2h/m2haxehitmetalweaponcrit.ogg"] = { fileID = 567653, label = "Hurts my ears" },
 };
+
+local soundOptions = { [""] = L["SOUND_NO_SOUND"] };
+for soundId, sound in pairs(sounds) do
+    soundOptions[soundId] = sound.label;
+end
+
+function _addon:PlayNotificationSound(soundId)
+    if not soundId or soundId == "" then return end
+    local sound = sounds[soundId];
+    return PlaySoundFile(sound and sound.fileID or soundId, "Master");
+end
 
 --- Handle stuff after settings changed, if needed
 local function AfterSettingsChange()
@@ -72,7 +83,7 @@ function _addon:SetupSettings()
         local currentSettings = MessageRadar_settings or DEFAULTSETTINGS;
         
         -- 改进聊天窗口检测方法
-        for i = 1, NUM_CHAT_WINDOWS do
+        for i = 1, _addon:GetChatWindowCount() do
             local name, _, _, _, _, _, shown, _, docked = GetChatWindowInfo(i);
             local chatFrame = _G["ChatFrame"..i];
             
@@ -114,11 +125,12 @@ function _addon:SetupSettings()
     end, 138);
 
     
-    -- 移除有问题的HookScript代码
-    
-    settings:MakeDropdown("soundId", L["SETTINGS_SOUNDID"], L["SETTINGS_SOUNDID_TT"], 100, function() 
-        return SOUNDS;
+    local soundDropdown = settings:MakeDropdown("soundId", L["SETTINGS_SOUNDID"], L["SETTINGS_SOUNDID_TT"], 100, function()
+        return soundOptions;
     end, 138);
+    soundDropdown.OnSelectionChanged = function(soundId)
+        _addon:PlayNotificationSound(soundId);
+    end;
 
     -- 在适当的位置添加反刷屏设置
     local row = settings:MakeSettingsRow();

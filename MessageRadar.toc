@@ -1,8 +1,8 @@
-## Interface: 20505,11508,50503
+## Interface: 16001,20506,50504,11509
 ## Title: MessageRadar
 ## Notes: Advanced chat filtering, scanning and notification system.
 ## Author: nedvedsk
-## Version: 1.4.0
+## Version: 1.4.1
 
 ## SavedVariablesPerCharacter: MessageRadar_settings, MessageRadar_data
 

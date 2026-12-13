@@ -8,6 +8,8 @@ local HEIGHT_NO_CONTENT = 100;
 
 -- Main frame
 local frame = CreateFrame("Frame", "MRUI_MainUI", UIParent, "ButtonFrameTemplate");
+local portrait = frame.portrait or frame.PortraitContainer.portrait;
+local titleText = frame.TitleText or frame.TitleContainer.TitleText;
 frame:SetPoint("CENTER", 0, 0);
 frame:SetWidth(400);
 frame:SetHeight(370);
@@ -15,8 +17,8 @@ frame:SetResizable(false);
 frame:SetClampedToScreen(true);
 frame:SetMovable(true);
 frame:EnableMouse(true);
-frame.TitleText:SetText(_addonName);
-frame.portrait:SetTexture([[Interface\AddOns\MessageRadar\img\logo]]);
+titleText:SetText(_addonName);
+portrait:SetTexture([[Interface\AddOns\MessageRadar\img\logo]]);
 frame:Hide();
 
 ButtonFrameTemplate_HideButtonBar(frame);
@@ -26,7 +28,7 @@ frame.ChatTabContent = CreateFrame("Frame", nil, frame.Inset);
 frame.ChatTabContent:SetAllPoints();
 frame.ChatTabContent:Show();
 
-frame.CombatTabContent = CreateFrame("Frame", nil, frame.Inset);
+frame.CombatTabContent = CreateFrame("Frame", "MRUI_CombatTabContent", frame.Inset);
 frame.CombatTabContent:SetAllPoints();
 frame.CombatTabContent:Hide();
 
@@ -35,82 +37,93 @@ frame.CombatTabContent.title = frame.CombatTabContent:CreateFontString(nil, "OVE
 frame.CombatTabContent.title:SetPoint("TOPLEFT", 15, -15);
 frame.CombatTabContent.title:SetText(L["UI_COMBAT_DEATH_ALERT"]);
 
--- Death Alert Enable Checkbox
-frame.CombatTabContent.deathAlertCb = CreateFrame("CheckButton", "$parentDeathAlertCb", frame.CombatTabContent, "InterfaceOptionsCheckButtonTemplate");
-frame.CombatTabContent.deathAlertCb:SetPoint("TOPLEFT", 15, -45);
-_G[frame.CombatTabContent.deathAlertCb:GetName() .. "Text"]:SetText(L["UI_ENABLE"]);
-frame.CombatTabContent.deathAlertCb:SetChecked(true); -- UI 默认勾选
-frame.CombatTabContent.deathAlertCb:SetScript("OnClick", function(self)
-    if MessageRadar_settings then
-        MessageRadar_settings.combatDeathAlert = self:GetChecked();
+local function CreateDeathAlertControls()
+    if not _addon:HasDeathAlerts() then
+        local status = frame.CombatTabContent:CreateFontString(nil, "OVERLAY", "GameFontHighlight");
+        status:SetPoint("TOPLEFT", 15, -45);
+        status:SetText(L["UI_COMBAT_DEATH_UNAVAILABLE"]);
+        return;
     end
-end);
 
--- Role Scope Dropdown
-frame.CombatTabContent.roleLabel = frame.CombatTabContent:CreateFontString(nil, "OVERLAY", "GameFontNormal");
-frame.CombatTabContent.roleLabel:SetPoint("LEFT", frame.CombatTabContent.deathAlertCb, "RIGHT", 80, 0);
-frame.CombatTabContent.roleLabel:SetText(L["UI_COMBAT_ROLE_SCOPE"]);
-
-frame.CombatTabContent.roleDropdown = CreateFrame("Frame", "$parentRoleDropdown", frame.CombatTabContent, "UIDropDownMenuTemplate");
-frame.CombatTabContent.roleDropdown:SetPoint("LEFT", frame.CombatTabContent.roleLabel, "RIGHT", -10, -3);
-UIDropDownMenu_SetWidth(frame.CombatTabContent.roleDropdown, 100);
-
-local roleOptions = {
-    { text = L["UI_COMBAT_ROLE_BOTH"], value = "BOTH" },
-    { text = L["UI_COMBAT_ROLE_TANK"], value = "TANK" },
-    { text = L["UI_COMBAT_ROLE_HEALER"], value = "HEALER" },
-};
-
-UIDropDownMenu_Initialize(frame.CombatTabContent.roleDropdown, function(self, level, menuList)
-    local info = UIDropDownMenu_CreateInfo();
-    for _, opt in ipairs(roleOptions) do
-        info.text = opt.text;
-        info.arg1 = opt.value;
-        info.arg2 = opt.text;
-        info.func = function(self, arg1, arg2)
-            UIDropDownMenu_SetSelectedValue(frame.CombatTabContent.roleDropdown, arg1);
-            UIDropDownMenu_SetText(frame.CombatTabContent.roleDropdown, arg2);
-            if MessageRadar_settings then
-                MessageRadar_settings.combatRoleScope = arg1;
-            end
+    -- Death Alert Enable Checkbox
+    frame.CombatTabContent.deathAlertCb = CreateFrame("CheckButton", "$parentDeathAlertCb", frame.CombatTabContent, "InterfaceOptionsCheckButtonTemplate");
+    frame.CombatTabContent.deathAlertCb:SetPoint("TOPLEFT", 15, -45);
+    _G[frame.CombatTabContent.deathAlertCb:GetName() .. "Text"]:SetText(L["UI_ENABLE"]);
+    frame.CombatTabContent.deathAlertCb:SetChecked(true); -- UI 默认勾选
+    frame.CombatTabContent.deathAlertCb:SetScript("OnClick", function(self)
+        if MessageRadar_settings then
+            MessageRadar_settings.combatDeathAlert = self:GetChecked();
+            _addon:UpdateAddonState();
         end
-        info.checked = (UIDropDownMenu_GetSelectedValue(frame.CombatTabContent.roleDropdown) == opt.value);
-        UIDropDownMenu_AddButton(info);
-    end
-end);
-UIDropDownMenu_SetSelectedValue(frame.CombatTabContent.roleDropdown, "BOTH");
-UIDropDownMenu_SetText(frame.CombatTabContent.roleDropdown, L["UI_COMBAT_ROLE_BOTH"]);
+    end);
 
--- Font Size Slider
-frame.CombatTabContent.fontSlider = CreateFrame("Slider", "$parentFontSlider", frame.CombatTabContent, "OptionsSliderTemplate, BackdropTemplate");
-frame.CombatTabContent.fontSlider:SetPoint("TOPLEFT", 15, -100);
-frame.CombatTabContent.fontSlider:SetMinMaxValues(12, 48);
-frame.CombatTabContent.fontSlider:SetValueStep(1);
-frame.CombatTabContent.fontSlider:SetObeyStepOnDrag(true);
-frame.CombatTabContent.fontSlider:SetWidth(180);
+    -- Role Scope Dropdown
+    frame.CombatTabContent.roleLabel = frame.CombatTabContent:CreateFontString(nil, "OVERLAY", "GameFontNormal");
+    frame.CombatTabContent.roleLabel:SetPoint("LEFT", frame.CombatTabContent.deathAlertCb, "RIGHT", 80, 0);
+    frame.CombatTabContent.roleLabel:SetText(L["UI_COMBAT_ROLE_SCOPE"]);
 
--- 强制显示背景和边框纹理，确保 UI 完整
-frame.CombatTabContent.fontSlider:SetBackdrop({
-    bgFile = "Interface\\Buttons\\UI-SliderBar-Background",
-    edgeFile = "Interface\\Buttons\\UI-SliderBar-Border",
-    tile = true, tileSize = 8, edgeSize = 8,
-    insets = { left = 3, right = 3, top = 6, bottom = 6 }
-})
+    frame.CombatTabContent.roleDropdown = CreateFrame("Frame", "$parentRoleDropdown", frame.CombatTabContent, "UIDropDownMenuTemplate");
+    frame.CombatTabContent.roleDropdown:SetPoint("LEFT", frame.CombatTabContent.roleLabel, "RIGHT", -10, -3);
+    UIDropDownMenu_SetWidth(frame.CombatTabContent.roleDropdown, 100);
 
-_G[frame.CombatTabContent.fontSlider:GetName() .. "Text"]:SetText(L["UI_FONT_SIZE"]);
-_G[frame.CombatTabContent.fontSlider:GetName() .. "Low"]:SetText("12");
-_G[frame.CombatTabContent.fontSlider:GetName() .. "High"]:SetText("48");
+    local roleOptions = {
+        { text = L["UI_COMBAT_ROLE_BOTH"], value = "BOTH" },
+        { text = L["UI_COMBAT_ROLE_TANK"], value = "TANK" },
+        { text = L["UI_COMBAT_ROLE_HEALER"], value = "HEALER" },
+    };
 
-frame.CombatTabContent.fontValue = frame.CombatTabContent:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall");
-frame.CombatTabContent.fontValue:SetPoint("TOP", frame.CombatTabContent.fontSlider, "BOTTOM", 0, -2);
+    UIDropDownMenu_Initialize(frame.CombatTabContent.roleDropdown, function(self, level, menuList)
+        local info = UIDropDownMenu_CreateInfo();
+        for _, opt in ipairs(roleOptions) do
+            info.text = opt.text;
+            info.arg1 = opt.value;
+            info.arg2 = opt.text;
+            info.func = function(self, arg1, arg2)
+                UIDropDownMenu_SetSelectedValue(frame.CombatTabContent.roleDropdown, arg1);
+                UIDropDownMenu_SetText(frame.CombatTabContent.roleDropdown, arg2);
+                if MessageRadar_settings then
+                    MessageRadar_settings.combatRoleScope = arg1;
+                end
+            end
+            info.checked = (UIDropDownMenu_GetSelectedValue(frame.CombatTabContent.roleDropdown) == opt.value);
+            UIDropDownMenu_AddButton(info);
+        end
+    end);
+    UIDropDownMenu_SetSelectedValue(frame.CombatTabContent.roleDropdown, "BOTH");
+    UIDropDownMenu_SetText(frame.CombatTabContent.roleDropdown, L["UI_COMBAT_ROLE_BOTH"]);
 
-frame.CombatTabContent.fontSlider:SetScript("OnValueChanged", function(self, value)
-    local val = math.floor(value);
-    frame.CombatTabContent.fontValue:SetText(val);
-    if MessageRadar_settings then
-        MessageRadar_settings.combatFontSize = val;
-    end
-end);
+    -- Font Size Slider
+    frame.CombatTabContent.fontSlider = CreateFrame("Slider", "$parentFontSlider", frame.CombatTabContent, "OptionsSliderTemplate, BackdropTemplate");
+    frame.CombatTabContent.fontSlider:SetPoint("TOPLEFT", 15, -100);
+    frame.CombatTabContent.fontSlider:SetMinMaxValues(12, 48);
+    frame.CombatTabContent.fontSlider:SetValueStep(1);
+    frame.CombatTabContent.fontSlider:SetObeyStepOnDrag(true);
+    frame.CombatTabContent.fontSlider:SetWidth(180);
+
+    -- 强制显示背景和边框纹理，确保 UI 完整
+    frame.CombatTabContent.fontSlider:SetBackdrop({
+        bgFile = "Interface\\Buttons\\UI-SliderBar-Background",
+        edgeFile = "Interface\\Buttons\\UI-SliderBar-Border",
+        tile = true, tileSize = 8, edgeSize = 8,
+        insets = { left = 3, right = 3, top = 6, bottom = 6 }
+    })
+
+    _G[frame.CombatTabContent.fontSlider:GetName() .. "Text"]:SetText(L["UI_FONT_SIZE"]);
+    _G[frame.CombatTabContent.fontSlider:GetName() .. "Low"]:SetText("12");
+    _G[frame.CombatTabContent.fontSlider:GetName() .. "High"]:SetText("48");
+
+    frame.CombatTabContent.fontValue = frame.CombatTabContent:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall");
+    frame.CombatTabContent.fontValue:SetPoint("TOP", frame.CombatTabContent.fontSlider, "BOTTOM", 0, -2);
+
+    frame.CombatTabContent.fontSlider:SetScript("OnValueChanged", function(self, value)
+        local val = math.floor(value);
+        frame.CombatTabContent.fontValue:SetText(val);
+        if MessageRadar_settings then
+            MessageRadar_settings.combatFontSize = val;
+        end
+    end);
+end
+CreateDeathAlertControls();
 
 -- Add drag area
 frame.dragBar = CreateFrame("Frame", nil, frame);
@@ -503,13 +516,13 @@ function frame:UpdateAddonState()
     if MessageRadar_settings.isActive then
         self.toggleBtn:SetNormalTexture([[Interface\AddOns\MessageRadar\img\on]]);
         self.toggleBtn:SetHighlightTexture([[Interface\AddOns\MessageRadar\img\on]]);
-        self.portrait:SetTexture([[Interface\AddOns\MessageRadar\img\logo]]);
-        self.TitleText:SetTextColor(1, 0.82, 0, 1);
+        portrait:SetTexture([[Interface\AddOns\MessageRadar\img\logo]]);
+        titleText:SetTextColor(1, 0.82, 0, 1);
     else
         self.toggleBtn:SetNormalTexture([[Interface\AddOns\MessageRadar\img\off]]);
         self.toggleBtn:SetHighlightTexture([[Interface\AddOns\MessageRadar\img\off]]);
-        self.portrait:SetTexture([[Interface\AddOns\MessageRadar\img\logoo]]);
-        self.TitleText:SetTextColor(1, 0, 0, 1);
+        portrait:SetTexture([[Interface\AddOns\MessageRadar\img\logoo]]);
+        titleText:SetTextColor(1, 0, 0, 1);
     end
 end
 
@@ -551,18 +564,23 @@ function frame:SelectTab(tabID)
 end
 
 -- Create Tabs
+local isForever = _addon:IsForever();
+local tabTemplate = isForever and "PanelTabButtonTemplate" or "CharacterFrameTabButtonTemplate";
 frame.numTabs = 2;
 for i = 1, frame.numTabs do
-    local tab = CreateFrame("Button", "$parentTab"..i, frame, "CharacterFrameTabButtonTemplate");
+    local tab = CreateFrame("Button", "$parentTab"..i, frame, tabTemplate);
     tab:SetID(i);
     tab:SetText(i == 1 and L["UI_TAB_CHAT"] or L["UI_TAB_COMBAT"]);
+    if isForever then
+        PanelTemplates_TabResize(tab, 0);
+    end
     tab:SetScript("OnClick", function(self)
         frame:SelectTab(self:GetID());
     end);
     
     if i == 1 then
         tab:SetPoint("TOPLEFT", frame, "BOTTOMLEFT", 15, 2);
-    else
+    elseif not isForever then
         tab:SetPoint("LEFT", _G[frame:GetName().."Tab"..(i-1)], "RIGHT", -16, 0);
     end
 end
@@ -572,7 +590,7 @@ frame:SelectTab(1);
 
 -- Update Combat Tab UI from DB
 function frame:UpdateCombatUI()
-    if MessageRadar_settings then
+    if MessageRadar_settings and self.CombatTabContent.deathAlertCb then
         self.CombatTabContent.deathAlertCb:SetChecked(MessageRadar_settings.combatDeathAlert);
         UIDropDownMenu_SetSelectedValue(self.CombatTabContent.roleDropdown, MessageRadar_settings.combatRoleScope or "BOTH");
         UIDropDownMenu_SetText(self.CombatTabContent.roleDropdown, 

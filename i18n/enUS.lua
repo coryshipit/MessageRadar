@@ -70,6 +70,7 @@ L["UI_TAB_CHAT"] = "Chat";
 L["UI_TAB_COMBAT"] = "Combat";
 
 L["UI_COMBAT_DEATH_ALERT"] = "Death Alert (Dungeon/Raid only)";
+L["UI_COMBAT_DEATH_UNAVAILABLE"] = "Death alerts are unavailable on this client.";
 L["UI_ENABLE"] = "Enable";
 L["UI_COMBAT_ROLE_SCOPE"] = "Monitoring Role";
 L["UI_FONT_SIZE"] = "Font Size";

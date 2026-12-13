@@ -2,6 +2,24 @@ local _addonName, _addon = ...;
 local L = _addon:GetLocalization();
 _G["MessageRadar"] = _addon;
 
+local isForever = (WOW_PROJECT_CAMELOT and WOW_PROJECT_ID == WOW_PROJECT_CAMELOT)
+    or select(4, GetBuildInfo()) == 16001
+local hasDeathAlerts = not isForever and type(CombatLogGetCurrentEventInfo) == "function"
+local isSecretValue = issecretvalue
+
+function _addon:IsForever()
+    return isForever
+end
+
+function _addon:HasDeathAlerts()
+    return hasDeathAlerts
+end
+
+function _addon:GetChatWindowCount()
+    local chatConstants = Constants and Constants.ChatFrameConstants
+    return NUM_CHAT_WINDOWS or (chatConstants and chatConstants.MaxChatWindows) or 1
+end
+
 --- Combat Death Alert Logic
 local function ShowDeathAlert(name, guid, class)
     if not name then return end
@@ -32,9 +50,7 @@ local function ShowDeathAlert(name, guid, class)
     UIErrorsFrame:AddMessage(message, 1.0, 1.0, 1.0, 1.0, 2)
     
     -- 播放提示音
-    if MessageRadar_settings and MessageRadar_settings.soundId and MessageRadar_settings.soundId ~= "" then
-        PlaySoundFile(MessageRadar_settings.soundId, "Master")
-    end
+    _addon:PlayNotificationSound(MessageRadar_settings and MessageRadar_settings.soundId)
 end
 
 --- Test function for death alert
@@ -42,6 +58,11 @@ end
 -- @param class Player class (English name)
 -- @param role Player role (tank, healer)
 function _addon:DeathAlertTest(name, class, role)
+    if not hasDeathAlerts then
+        print(L["UI_COMBAT_DEATH_UNAVAILABLE"])
+        return
+    end
+
     if not name or not class or not role then
         print("|cFF00FF00MessageRadar|r: 参数错误。用法: /run MessageRadar:DeathAlertTest(\"姓名\", \"职业\", \"职责\")")
         print("职责可选: tank, healer, damager")
@@ -304,9 +325,9 @@ function _addon:FormNotifyMsg(search, source, from, msg, searchstart, searchend,
 
     -- 应用职业着色
     local playerStr = from
-    if guid then
+    if guid and GetPlayerInfoByGUID then
         local _, englishClass = GetPlayerInfoByGUID(guid)
-        if englishClass then
+        if not (isSecretValue and isSecretValue(englishClass)) and englishClass then
             -- 定义职业颜色表
             local CLASS_COLORS = {
                 ["WARRIOR"] = "C79C6E",
@@ -399,9 +420,7 @@ function _addon:PostNotification(notiMsg, frameNum)
     end
 
     -- 播放声音
-    if MessageRadar_settings.soundId ~= "" then
-        PlaySoundFile(MessageRadar_settings.soundId, "Master");
-    end
+    self:PlayNotificationSound(MessageRadar_settings.soundId);
     
     -- 闪烁聊天标签
     local chatFrame = _G["ChatFrame"..frameNum];
@@ -414,6 +433,15 @@ end
 
 -- 修改 SearchMessage 函数，将其作为 _addon 的方法，并恢复复杂搜索功能
 function _addon:SearchMessage(msg, from, source, guid)
+    if isSecretValue then
+        if isSecretValue(msg) or isSecretValue(from) or isSecretValue(source) then
+            return
+        end
+        if isSecretValue(guid) then
+            guid = nil
+        end
+    end
+
     local msglow = string.lower(msg);
     if ShouldBlock(msglow) then return end
     
@@ -462,8 +490,13 @@ function _addon:UpdateAddonState()
         MRUI_MainUI:UpdateAddonState()
     end
     
-    -- 始终注册战斗日志监控事件，因为它的开关由 combatDeathAlert 独立控制
-    frame:RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED")
+    if hasDeathAlerts then
+        if MessageRadar_settings.combatDeathAlert then
+            frame:RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED")
+        else
+            frame:UnregisterEvent("COMBAT_LOG_EVENT_UNFILTERED")
+        end
+    end
     
     -- 聊天监控逻辑由 isActive 独立控制
     if MessageRadar_settings.isActive then
@@ -584,7 +617,6 @@ frame:SetScript("OnEvent", function(self, event, ...)
 end)
 
 frame:RegisterEvent("ADDON_LOADED");
-frame:RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED");
 
 
 ------------------------------------------------
@@ -612,7 +644,7 @@ SlashCmdList["MRFRAME"] = function(arg)
     print("可用的聊天窗口:");
     
     local foundFrames = false;
-    for i = 1, NUM_CHAT_WINDOWS do
+    for i = 1, _addon:GetChatWindowCount() do
         local name, _, _, _, _, _, shown, _, docked = GetChatWindowInfo(i);
         if (shown or docked) then
             foundFrames = true;

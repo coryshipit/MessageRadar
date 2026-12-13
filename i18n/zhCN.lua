@@ -76,6 +76,7 @@ L["UI_TAB_CHAT"] = "聊天信息";
 L["UI_TAB_COMBAT"] = "战斗信息";
 
 L["UI_COMBAT_DEATH_ALERT"] = "死亡提醒 (只在副本内生效)";
+L["UI_COMBAT_DEATH_UNAVAILABLE"] = "当前客户端暂不支持死亡提醒。";
 L["UI_ENABLE"] = "启用";
 L["UI_COMBAT_ROLE_SCOPE"] = "监控职责";
 L["UI_FONT_SIZE"] = "字体大小";

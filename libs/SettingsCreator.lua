@@ -429,7 +429,8 @@ function settings:MakeSliderOption(settingName, labelText, tooltipText, min, max
     local sanchor = CreateFrame("Frame", nil, row);
     sanchor:SetSize(1, row:GetHeight());
 
-    local slider = CreateFrame("Slider", nil, row, "HorizontalSliderTemplate");
+    local sliderTemplate = _addon:IsForever() and "UISliderTemplate" or "HorizontalSliderTemplate";
+    local slider = CreateFrame("Slider", nil, row, sliderTemplate);
     slider.settingName = settingName;
     slider.RefreshState = OnSliderRefresh;
     slider:SetWidth(175);
@@ -559,6 +560,10 @@ local function DropdownOpen(self, level, menuList)
         
         -- 直接保存设置，不等待确认按钮
         svTable[self.settingName] = arg1;
+
+        if self.OnSelectionChanged then
+            self.OnSelectionChanged(arg1);
+        end
         
         -- 如果有回调函数，调用它
         if AfterSetCallback ~= nil then
