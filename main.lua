@@ -1,5 +1,136 @@
 local _addonName, _addon = ...;
 local L = _addon:GetLocalization();
+_G["MessageRadar"] = _addon;
+
+--- Combat Death Alert Logic
+local function ShowDeathAlert(name, guid, class)
+    if not name then return end
+    
+    local coloredName = name
+    local classFile = class
+    if not classFile and guid then
+        local _
+        _, classFile = GetPlayerInfoByGUID(guid)
+    end
+
+    if classFile then
+        local classColor = (CUSTOM_CLASS_COLORS or RAID_CLASS_COLORS)[classFile]
+        if classColor then
+            coloredName = string.format("|c%s%s|r", classColor.colorStr, name)
+        end
+    end
+    
+    local message = string.format(L["UI_COMBAT_DEATH_FORMAT"], coloredName)
+    
+    -- 动态设置字体大小
+    local fontSize = (MessageRadar_settings and MessageRadar_settings.combatFontSize) or 24
+    local fontPath, _, fontFlags = UIErrorsFrame:GetFont()
+    UIErrorsFrame:SetFont(fontPath, fontSize, fontFlags)
+    
+    -- 使用 UIErrorsFrame 显示在屏幕中上方
+    -- 第三个参数是颜色 (白色)，因为名字已经着色，第四个是显示时长 (2秒)
+    UIErrorsFrame:AddMessage(message, 1.0, 1.0, 1.0, 1.0, 2)
+    
+    -- 播放提示音
+    if MessageRadar_settings and MessageRadar_settings.soundId and MessageRadar_settings.soundId ~= "" then
+        PlaySoundFile(MessageRadar_settings.soundId, "Master")
+    end
+end
+
+--- Test function for death alert
+-- @param name Player name
+-- @param class Player class (English name)
+-- @param role Player role (tank, healer)
+function _addon:DeathAlertTest(name, class, role)
+    if not name or not class or not role then
+        print("|cFF00FF00MessageRadar|r: 参数错误。用法: /run MessageRadar:DeathAlertTest(\"姓名\", \"职业\", \"职责\")")
+        print("职责可选: tank, healer, damager")
+        return
+    end
+
+    print("|cFF00FF00MessageRadar|r: 正在开始死亡信息提醒功能测试...")
+    
+    -- 1. 测试“启用”勾选按钮是否有用
+    local isEnabled = MessageRadar_settings and MessageRadar_settings.combatDeathAlert
+    print("|cFF00FF00MessageRadar|r: 1. 启用状态检查: " .. (isEnabled and "|cFF00FF00已启用|r" or "|cFFFF0000未启用|r"))
+    
+    -- 2. 测试死亡信息提醒功能是否只在副本内才可用
+    local _, instanceType = GetInstanceInfo()
+    local isInInstance = (instanceType == "party" or instanceType == "raid")
+    print("|cFF00FF00MessageRadar|r: 2. 副本环境检查: " .. (isInInstance and "|cFF00FF00在副本内|r" or "|cFFFF0000不在副本内|r"))
+    
+    -- 3. 测试在监控范围中选择对应的职责是否有用
+    local scope = MessageRadar_settings and MessageRadar_settings.combatRoleScope or "BOTH"
+    local roleUpper = string.upper(role)
+    -- 不需要再手动映射 dps，直接使用传入的 damager 转换为 DAMAGER
+    
+    local isRoleMatch = false
+    
+    if scope == "BOTH" then
+        if roleUpper == "TANK" or roleUpper == "HEALER" then
+            isRoleMatch = true
+        end
+    elseif scope == "TANK" then
+        if roleUpper == "TANK" then
+            isRoleMatch = true
+        end
+    elseif scope == "HEALER" then
+        if roleUpper == "HEALER" then
+            isRoleMatch = true
+        end
+    end
+    
+    print("|cFF00FF00MessageRadar|r: 3. 监控职责范围检查 (|cFFFFFF00" .. scope .. "|r vs |cFFFFFF00" .. roleUpper .. "|r): " .. (isRoleMatch and "|cFF00FF00匹配|r" or "|cFFFF0000不匹配|r"))
+    
+    -- 4. 测试提醒交互是否正常
+    if isEnabled and isInInstance and isRoleMatch then
+        print("|cFF00FF00MessageRadar|r: 4. 所有条件满足，触发提醒交互测试。")
+        ShowDeathAlert(name, nil, class)
+    else
+        print("|cFFFF0000MessageRadar|r: 4. 条件未满足，无法触发提醒交互。请检查设置或当前环境。")
+    end
+end
+
+local function OnCombatLogEvent()
+    if not MessageRadar_settings or not MessageRadar_settings.combatDeathAlert then return end
+    
+    -- 只在副本内生效
+    local _, instanceType = GetInstanceInfo()
+    if instanceType ~= "party" and instanceType ~= "raid" then return end
+
+    local timestamp, subevent, hideCaster, sourceGUID, sourceName, sourceFlags, sourceRaidFlags, destGUID, destName, destFlags, destRaidFlags = CombatLogGetCurrentEventInfo()
+    
+    if subevent == "UNIT_DIED" then
+        -- 排除自身
+        if destGUID == UnitGUID("player") then return end
+        
+        -- 必须是玩家
+        if not (bit.band(destFlags, COMBATLOG_OBJECT_TYPE_PLAYER) > 0) then return end
+        
+        -- 获取职责
+        local role = UnitGroupRolesAssigned(destName)
+        local scope = MessageRadar_settings.combatRoleScope or "BOTH"
+        
+        local shouldAlert = false
+        if scope == "BOTH" then
+            if role == "TANK" or role == "HEALER" then
+                shouldAlert = true
+            end
+        elseif scope == "TANK" then
+            if role == "TANK" then
+                shouldAlert = true
+            end
+        elseif scope == "HEALER" then
+            if role == "HEALER" then
+                shouldAlert = true
+            end
+        end
+        
+        if shouldAlert then
+            ShowDeathAlert(destName, destGUID)
+        end
+    end
+end
 
 local frame = CreateFrame("Frame");
 local handlers = {};
@@ -319,6 +450,8 @@ end
 
 -- 修复 UpdateAddonState 函数结构
 function _addon:UpdateAddonState()
+    if not MessageRadar_settings then return end
+    
     -- 更新小地图按钮图标
     if self.MinimapButtonUpdate then
         self:MinimapButtonUpdate()
@@ -329,7 +462,10 @@ function _addon:UpdateAddonState()
         MRUI_MainUI:UpdateAddonState()
     end
     
-    -- 检查插件是否激活
+    -- 始终注册战斗日志监控事件，因为它的开关由 combatDeathAlert 独立控制
+    frame:RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED")
+    
+    -- 聊天监控逻辑由 isActive 独立控制
     if MessageRadar_settings.isActive then
         -- 检查是否有任何关键词处于激活状态
         local hasActiveKeywords = false
@@ -340,23 +476,20 @@ function _addon:UpdateAddonState()
             end
         end
         
-        -- 根据是否有激活的关键词来注册或取消注册事件
+        -- 根据是否有激活的关键词来注册或取消注册聊天相关事件
         if hasActiveKeywords then
             frame:RegisterEvent("CHAT_MSG_CHANNEL")
             frame:RegisterEvent("CHAT_MSG_SAY")
             frame:RegisterEvent("CHAT_MSG_YELL")
-            -- 不在这里打印提示信息
         else
             frame:UnregisterEvent("CHAT_MSG_CHANNEL")
             frame:UnregisterEvent("CHAT_MSG_SAY")
             frame:UnregisterEvent("CHAT_MSG_YELL")
-            -- 不在这里打印提示信息
         end
     else
         frame:UnregisterEvent("CHAT_MSG_CHANNEL")
         frame:UnregisterEvent("CHAT_MSG_SAY")
         frame:UnregisterEvent("CHAT_MSG_YELL")
-        -- 不在这里打印提示信息
     end
 end
 
@@ -380,8 +513,20 @@ function handlers.ADDON_LOADED(addonName)
         MessageRadar_settings.chatFrame = 1;
     end
     
+    -- 确保战斗提醒设置有效
+    if MessageRadar_settings.combatDeathAlert == nil then
+        MessageRadar_settings.combatDeathAlert = true;
+    end
+    if MessageRadar_settings.combatRoleScope == nil then
+        MessageRadar_settings.combatRoleScope = "BOTH";
+    end
+    if MessageRadar_settings.combatFontSize == nil then
+        MessageRadar_settings.combatFontSize = 24;
+    end
+    
     _addon:MainUI_UpdateList();
-    _addon:UpdateAddonState();
+     MRUI_MainUI:UpdateCombatUI();
+     _addon:UpdateAddonState();
 
     -- 添加插件加载时的提示逻辑
     if MessageRadar_settings.isActive then
@@ -428,6 +573,10 @@ function handlers.CHAT_MSG_YELL(text, playerName, _, _, _, _, _, _, _, _, _, gui
     _addon:SearchMessage(text, playerName, L["VICINITY"], guid);
 end
 
+handlers["COMBAT_LOG_EVENT_UNFILTERED"] = function()
+    OnCombatLogEvent();
+end
+
 frame:SetScript("OnEvent", function(self, event, ...) 
     if handlers[event] then
         handlers[event](...);
@@ -435,6 +584,7 @@ frame:SetScript("OnEvent", function(self, event, ...)
 end)
 
 frame:RegisterEvent("ADDON_LOADED");
+frame:RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED");
 
 
 ------------------------------------------------

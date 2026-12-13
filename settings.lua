@@ -169,12 +169,4 @@ function _addon:SetupSettings()
     local spacer = CreateFrame("Frame", nil, row);
     spacer:SetSize(40, 10);
     row:AddElement(spacer, 40);
-
-    settings:MakeButton(L["SETTINGS_EXPORT"], function() 
-        StaticPopup_Show("MESSAGERADAR_EXPORT");
-    end, row, 100);
-
-    settings:MakeButton(L["SETTINGS_IMPORT"], function() 
-        StaticPopup_Show("MESSAGERADAR_IMPORT");
-    end, row, 100);
 end

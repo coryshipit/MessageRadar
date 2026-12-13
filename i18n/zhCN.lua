@@ -72,6 +72,21 @@ L["SETTINGS_EXPORT_TT"] = "点击生成配置字符串，可跨账号/角色分�
 L["SETTINGS_IMPORT"] = "导入配置";
 L["SETTINGS_IMPORT_TT"] = "粘贴配置字符串以覆盖当前角色的关键词和设置。";
 
+L["UI_TAB_CHAT"] = "聊天信息";
+L["UI_TAB_COMBAT"] = "战斗信息";
+
+L["UI_COMBAT_DEATH_ALERT"] = "死亡提醒 (只在副本内生效)";
+L["UI_ENABLE"] = "启用";
+L["UI_COMBAT_ROLE_SCOPE"] = "监控职责";
+L["UI_FONT_SIZE"] = "字体大小";
+L["UI_COMBAT_ROLE_TANK"] = "坦克";
+L["UI_COMBAT_ROLE_HEALER"] = "治疗";
+L["UI_COMBAT_ROLE_BOTH"] = "坦克和治疗";
+L["UI_COMBAT_DEATH_FORMAT"] = "%s 死亡";
+
+L["UI_IMPORT_SHORT"] = "导入";
+L["UI_EXPORT_SHORT"] = "导出";
+
 L["IMPORT_TITLE"] = "导入 MessageRadar 配置";
 L["IMPORT_DESC"] = "|cffff0000警告：|r 导入将覆盖当前角色的所有设置和关键词。粘贴字符串并确认：";
 L["IMPORT_SUCCESS"] = "配置导入成功！正在重载界面...";

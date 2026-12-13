@@ -2,22 +2,17 @@ local _addonName, _addon = ...;
 local L = _addon:GetLocalization();
 
 local LIST_ITEM_HEIGHT = 27;
-local MAX_ITEMS = 14;
-local MIN_ITEMS = 9;
-local HEIGHT_NO_CONTENT = 71;
+local MAX_ITEMS = 10;
+local MIN_ITEMS = 10;
+local HEIGHT_NO_CONTENT = 100;
 
 -- Main frame
 local frame = CreateFrame("Frame", "MRUI_MainUI", UIParent, "ButtonFrameTemplate");
 frame:SetPoint("CENTER", 0, 0);
-frame:SetWidth(275);
-frame:SetHeight(MIN_ITEMS*LIST_ITEM_HEIGHT + HEIGHT_NO_CONTENT);
-frame:SetResizable(true);
+frame:SetWidth(400);
+frame:SetHeight(370);
+frame:SetResizable(false);
 frame:SetClampedToScreen(true);
----START CHANGES
-frame:SetResizeBounds(250, MIN_ITEMS*LIST_ITEM_HEIGHT + HEIGHT_NO_CONTENT, 400, MAX_ITEMS*LIST_ITEM_HEIGHT + HEIGHT_NO_CONTENT);
---frame:SetMaxResize(400, MAX_ITEMS*LIST_ITEM_HEIGHT + HEIGHT_NO_CONTENT);
---frame:SetMinResize(250, MIN_ITEMS*LIST_ITEM_HEIGHT + HEIGHT_NO_CONTENT);
----END CHANGES
 frame:SetMovable(true);
 frame:EnableMouse(true);
 frame.TitleText:SetText(_addonName);
@@ -25,6 +20,97 @@ frame.portrait:SetTexture([[Interface\AddOns\MessageRadar\img\logo]]);
 frame:Hide();
 
 ButtonFrameTemplate_HideButtonBar(frame);
+
+-- Tab contents containers
+frame.ChatTabContent = CreateFrame("Frame", nil, frame.Inset);
+frame.ChatTabContent:SetAllPoints();
+frame.ChatTabContent:Show();
+
+frame.CombatTabContent = CreateFrame("Frame", nil, frame.Inset);
+frame.CombatTabContent:SetAllPoints();
+frame.CombatTabContent:Hide();
+
+-- Combat Tab Title
+frame.CombatTabContent.title = frame.CombatTabContent:CreateFontString(nil, "OVERLAY", "GameFontNormalMed2");
+frame.CombatTabContent.title:SetPoint("TOPLEFT", 15, -15);
+frame.CombatTabContent.title:SetText(L["UI_COMBAT_DEATH_ALERT"]);
+
+-- Death Alert Enable Checkbox
+frame.CombatTabContent.deathAlertCb = CreateFrame("CheckButton", "$parentDeathAlertCb", frame.CombatTabContent, "InterfaceOptionsCheckButtonTemplate");
+frame.CombatTabContent.deathAlertCb:SetPoint("TOPLEFT", 15, -45);
+_G[frame.CombatTabContent.deathAlertCb:GetName() .. "Text"]:SetText(L["UI_ENABLE"]);
+frame.CombatTabContent.deathAlertCb:SetChecked(true); -- UI 默认勾选
+frame.CombatTabContent.deathAlertCb:SetScript("OnClick", function(self)
+    if MessageRadar_settings then
+        MessageRadar_settings.combatDeathAlert = self:GetChecked();
+    end
+end);
+
+-- Role Scope Dropdown
+frame.CombatTabContent.roleLabel = frame.CombatTabContent:CreateFontString(nil, "OVERLAY", "GameFontNormal");
+frame.CombatTabContent.roleLabel:SetPoint("LEFT", frame.CombatTabContent.deathAlertCb, "RIGHT", 80, 0);
+frame.CombatTabContent.roleLabel:SetText(L["UI_COMBAT_ROLE_SCOPE"]);
+
+frame.CombatTabContent.roleDropdown = CreateFrame("Frame", "$parentRoleDropdown", frame.CombatTabContent, "UIDropDownMenuTemplate");
+frame.CombatTabContent.roleDropdown:SetPoint("LEFT", frame.CombatTabContent.roleLabel, "RIGHT", -10, -3);
+UIDropDownMenu_SetWidth(frame.CombatTabContent.roleDropdown, 100);
+
+local roleOptions = {
+    { text = L["UI_COMBAT_ROLE_BOTH"], value = "BOTH" },
+    { text = L["UI_COMBAT_ROLE_TANK"], value = "TANK" },
+    { text = L["UI_COMBAT_ROLE_HEALER"], value = "HEALER" },
+};
+
+UIDropDownMenu_Initialize(frame.CombatTabContent.roleDropdown, function(self, level, menuList)
+    local info = UIDropDownMenu_CreateInfo();
+    for _, opt in ipairs(roleOptions) do
+        info.text = opt.text;
+        info.arg1 = opt.value;
+        info.arg2 = opt.text;
+        info.func = function(self, arg1, arg2)
+            UIDropDownMenu_SetSelectedValue(frame.CombatTabContent.roleDropdown, arg1);
+            UIDropDownMenu_SetText(frame.CombatTabContent.roleDropdown, arg2);
+            if MessageRadar_settings then
+                MessageRadar_settings.combatRoleScope = arg1;
+            end
+        end
+        info.checked = (UIDropDownMenu_GetSelectedValue(frame.CombatTabContent.roleDropdown) == opt.value);
+        UIDropDownMenu_AddButton(info);
+    end
+end);
+UIDropDownMenu_SetSelectedValue(frame.CombatTabContent.roleDropdown, "BOTH");
+UIDropDownMenu_SetText(frame.CombatTabContent.roleDropdown, L["UI_COMBAT_ROLE_BOTH"]);
+
+-- Font Size Slider
+frame.CombatTabContent.fontSlider = CreateFrame("Slider", "$parentFontSlider", frame.CombatTabContent, "OptionsSliderTemplate, BackdropTemplate");
+frame.CombatTabContent.fontSlider:SetPoint("TOPLEFT", 15, -100);
+frame.CombatTabContent.fontSlider:SetMinMaxValues(12, 48);
+frame.CombatTabContent.fontSlider:SetValueStep(1);
+frame.CombatTabContent.fontSlider:SetObeyStepOnDrag(true);
+frame.CombatTabContent.fontSlider:SetWidth(180);
+
+-- 强制显示背景和边框纹理，确保 UI 完整
+frame.CombatTabContent.fontSlider:SetBackdrop({
+    bgFile = "Interface\\Buttons\\UI-SliderBar-Background",
+    edgeFile = "Interface\\Buttons\\UI-SliderBar-Border",
+    tile = true, tileSize = 8, edgeSize = 8,
+    insets = { left = 3, right = 3, top = 6, bottom = 6 }
+})
+
+_G[frame.CombatTabContent.fontSlider:GetName() .. "Text"]:SetText(L["UI_FONT_SIZE"]);
+_G[frame.CombatTabContent.fontSlider:GetName() .. "Low"]:SetText("12");
+_G[frame.CombatTabContent.fontSlider:GetName() .. "High"]:SetText("48");
+
+frame.CombatTabContent.fontValue = frame.CombatTabContent:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall");
+frame.CombatTabContent.fontValue:SetPoint("TOP", frame.CombatTabContent.fontSlider, "BOTTOM", 0, -2);
+
+frame.CombatTabContent.fontSlider:SetScript("OnValueChanged", function(self, value)
+    local val = math.floor(value);
+    frame.CombatTabContent.fontValue:SetText(val);
+    if MessageRadar_settings then
+        MessageRadar_settings.combatFontSize = val;
+    end
+end);
 
 -- Add drag area
 frame.dragBar = CreateFrame("Frame", nil, frame);
@@ -38,25 +124,43 @@ frame.dragBar:SetScript("OnMouseUp", function(self)
 end);
 
 -- Delete button for delete all function
-frame.deleteBtn = CreateFrame("Button", nil, frame);
+frame.deleteBtn = CreateFrame("Button", nil, frame.ChatTabContent);
 frame.deleteBtn:SetSize(18, 18);
-frame.deleteBtn:SetPoint("TOPRIGHT", -15, -35);
+frame.deleteBtn:SetPoint("TOPRIGHT", frame.ChatTabContent, "TOPRIGHT", -12, -8);
 frame.deleteBtn:SetNormalTexture([[Interface\AddOns\MessageRadar\img\trash]]);
 frame.deleteBtn:SetHighlightTexture([[Interface\AddOns\MessageRadar\img\trash]]);
 
 -- Add button for switching to add content
-frame.addBtn = CreateFrame("Button", nil, frame);
+frame.addBtn = CreateFrame("Button", nil, frame.ChatTabContent);
 frame.addBtn:SetSize(15, 15);
 frame.addBtn:SetPoint("RIGHT", frame.deleteBtn, "LEFT", -15, 0);
 frame.addBtn:SetNormalTexture([[Interface\AddOns\MessageRadar\img\iplus]]);
 frame.addBtn:SetHighlightTexture([[Interface\AddOns\MessageRadar\img\iplus]]);
 
 -- Add button for toggling addon on/off
-frame.toggleBtn = CreateFrame("Button", nil, frame);
+frame.toggleBtn = CreateFrame("Button", nil, frame.ChatTabContent);
 frame.toggleBtn:SetSize(15, 15);
 frame.toggleBtn:SetPoint("RIGHT", frame.addBtn, "LEFT", -15, 0);
 frame.toggleBtn:SetNormalTexture([[Interface\AddOns\MessageRadar\img\on]]);
 frame.toggleBtn:SetHighlightTexture([[Interface\AddOns\MessageRadar\img\on]]);
+
+-- Import button
+frame.importBtn = CreateFrame("Button", nil, frame.ChatTabContent, "UIPanelButtonTemplate");
+frame.importBtn:SetSize(45, 20);
+frame.importBtn:SetPoint("TOPLEFT", frame.ChatTabContent, "TOPLEFT", 10, -8);
+frame.importBtn:SetText(L["UI_IMPORT_SHORT"] or "导入");
+if frame.importBtn.Text then
+    frame.importBtn.Text:SetFont(frame.importBtn.Text:GetFont(), 10);
+end
+
+-- Export button
+frame.exportBtn = CreateFrame("Button", nil, frame.ChatTabContent, "UIPanelButtonTemplate");
+frame.exportBtn:SetSize(45, 20);
+frame.exportBtn:SetPoint("LEFT", frame.importBtn, "RIGHT", 6, 0);
+frame.exportBtn:SetText(L["UI_EXPORT_SHORT"] or "导出");
+if frame.exportBtn.Text then
+    frame.exportBtn.Text:SetFont(frame.exportBtn.Text:GetFont(), 10);
+end
 
 -- Settings button
 frame.settingsBtn = CreateFrame("Button", nil, frame);
@@ -65,21 +169,13 @@ frame.settingsBtn:SetPoint("TOPLEFT", 70, -35);
 frame.settingsBtn:SetNormalTexture([[interface/scenarios/scenarioicon-interact.blp]]);
 frame.settingsBtn:SetHighlightTexture([[interface/scenarios/scenarioicon-interact.blp]]);
 
--- Resize knob
-frame.resizeBtn = CreateFrame("Button", nil, frame);
-frame.resizeBtn:SetSize(64, 18);
-frame.resizeBtn:SetPoint("TOPRIGHT", frame, "BOTTOMRIGHT", -3, 1);
-frame.resizeBtn:SetNormalTexture([[Interface\AddOns\MessageRadar\img\grabber_s]]);
-frame.resizeBtn:SetHighlightTexture([[Interface\AddOns\MessageRadar\img\grabber]]);
 
-
-----------------------------------------------------------------------------------------------------------------
 -- Content frames
 ----------------------------------------------------------------------------------------------------------------
 
 -- Scrollframe for the list
-frame.scrollFrame = CreateFrame("ScrollFrame", nil, frame.Inset, "FauxScrollFrameTemplate");
-frame.scrollFrame:SetPoint("TOPLEFT", 3, -3);
+frame.scrollFrame = CreateFrame("ScrollFrame", nil, frame.ChatTabContent, "FauxScrollFrameTemplate");
+frame.scrollFrame:SetPoint("TOPLEFT", 3, -32);
 frame.scrollFrame:SetPoint("BOTTOMRIGHT", -3, 3);
 frame.scrollFrame.ScrollBar:ClearAllPoints();
 frame.scrollFrame.ScrollBar:SetPoint("TOPRIGHT", -1, -18);
@@ -110,7 +206,7 @@ frame.scrollFrame:SetClipsChildren(true);
 -- @param name The object name
 -- @param title The title to show
 local function MakeSubFrame(title)
-    local sframe = CreateFrame("Frame", nil, frame.Inset);
+    local sframe = CreateFrame("Frame", nil, frame.ChatTabContent);
     sframe:SetPoint("TOPLEFT", 0, 0);
     sframe:SetPoint("BOTTOMRIGHT", 0, 0);
     sframe:Hide();
@@ -356,6 +452,11 @@ function frame:ShowContent(name)
         self.scrollFrame:Hide();
         self.addFrame:Show();
         self.editFrame:Hide();
+        self.deleteBtn:Hide();
+        self.addBtn:Hide();
+        self.toggleBtn:Hide();
+        self.importBtn:Hide();
+        self.exportBtn:Hide();
         return;
     end
 
@@ -364,6 +465,11 @@ function frame:ShowContent(name)
         self.scrollFrame:Hide();
         self.deleteAllFrame:Show();
         self.editFrame:Hide();
+        self.deleteBtn:Hide();
+        self.addBtn:Hide();
+        self.toggleBtn:Hide();
+        self.importBtn:Hide();
+        self.exportBtn:Hide();
         return;
     end
 
@@ -372,6 +478,11 @@ function frame:ShowContent(name)
         self.scrollFrame:Hide();
         self.deleteAllFrame:Hide();
         self.editFrame:Show();
+        self.deleteBtn:Hide();
+        self.addBtn:Hide();
+        self.toggleBtn:Hide();
+        self.importBtn:Hide();
+        self.exportBtn:Hide();
         return;
     end
     
@@ -379,6 +490,11 @@ function frame:ShowContent(name)
     self.addFrame:Hide();
     self.scrollFrame:Show();
     self.editFrame:Hide();
+    self.deleteBtn:Show();
+    self.addBtn:Show();
+    self.toggleBtn:Show();
+    self.importBtn:Show();
+    self.exportBtn:Show();
 end
 
 --- Update to current addon state
@@ -414,3 +530,58 @@ end)
 frame.editFrame.backbutton:SetScript("OnClick", function()
     frame:ShowContent("LIST")
 end)
+
+----------------------------------------------------------------------------------------------------------------
+-- Tabs
+----------------------------------------------------------------------------------------------------------------
+
+-- Tab switching function
+function frame:SelectTab(tabID)
+    PanelTemplates_SetTab(self, tabID);
+    
+    if tabID == 1 then
+        self.ChatTabContent:Show();
+        self.CombatTabContent:Hide();
+    elseif tabID == 2 then
+        self.ChatTabContent:Hide();
+        self.CombatTabContent:Show();
+    end
+    
+    PanelTemplates_UpdateTabs(self);
+end
+
+-- Create Tabs
+frame.numTabs = 2;
+for i = 1, frame.numTabs do
+    local tab = CreateFrame("Button", "$parentTab"..i, frame, "CharacterFrameTabButtonTemplate");
+    tab:SetID(i);
+    tab:SetText(i == 1 and L["UI_TAB_CHAT"] or L["UI_TAB_COMBAT"]);
+    tab:SetScript("OnClick", function(self)
+        frame:SelectTab(self:GetID());
+    end);
+    
+    if i == 1 then
+        tab:SetPoint("TOPLEFT", frame, "BOTTOMLEFT", 15, 2);
+    else
+        tab:SetPoint("LEFT", _G[frame:GetName().."Tab"..(i-1)], "RIGHT", -16, 0);
+    end
+end
+
+PanelTemplates_SetNumTabs(frame, frame.numTabs);
+frame:SelectTab(1);
+
+-- Update Combat Tab UI from DB
+function frame:UpdateCombatUI()
+    if MessageRadar_settings then
+        self.CombatTabContent.deathAlertCb:SetChecked(MessageRadar_settings.combatDeathAlert);
+        UIDropDownMenu_SetSelectedValue(self.CombatTabContent.roleDropdown, MessageRadar_settings.combatRoleScope or "BOTH");
+        UIDropDownMenu_SetText(self.CombatTabContent.roleDropdown, 
+            (MessageRadar_settings.combatRoleScope == "TANK" and L["UI_COMBAT_ROLE_TANK"]) or 
+            (MessageRadar_settings.combatRoleScope == "HEALER" and L["UI_COMBAT_ROLE_HEALER"]) or 
+            L["UI_COMBAT_ROLE_BOTH"]);
+        
+        local fontSize = MessageRadar_settings.combatFontSize or 24;
+        self.CombatTabContent.fontSlider:SetValue(fontSize);
+        self.CombatTabContent.fontValue:SetText(fontSize);
+    end
+end

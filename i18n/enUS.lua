@@ -66,6 +66,21 @@ L["SETTINGS_EXPORT_TT"] = "Generate a string to share settings across characters
 L["SETTINGS_IMPORT"] = "Import Configuration";
 L["SETTINGS_IMPORT_TT"] = "Paste a configuration string to overwrite current settings.";
 
+L["UI_TAB_CHAT"] = "Chat";
+L["UI_TAB_COMBAT"] = "Combat";
+
+L["UI_COMBAT_DEATH_ALERT"] = "Death Alert (Dungeon/Raid only)";
+L["UI_ENABLE"] = "Enable";
+L["UI_COMBAT_ROLE_SCOPE"] = "Monitoring Role";
+L["UI_FONT_SIZE"] = "Font Size";
+L["UI_COMBAT_ROLE_TANK"] = "Tank";
+L["UI_COMBAT_ROLE_HEALER"] = "Healer";
+L["UI_COMBAT_ROLE_BOTH"] = "Tank & Healer";
+L["UI_COMBAT_DEATH_FORMAT"] = "%s Died";
+
+L["UI_IMPORT_SHORT"] = "Import";
+L["UI_EXPORT_SHORT"] = "Export";
+
 L["IMPORT_TITLE"] = "Import MessageRadar Config";
 L["IMPORT_DESC"] = "|cffff0000WARNING:|r Importing will overwrite all current settings and keywords. Paste string and confirm:";
 L["IMPORT_SUCCESS"] = "Configuration imported successfully! Reloading UI...";

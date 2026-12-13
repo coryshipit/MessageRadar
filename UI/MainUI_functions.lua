@@ -1,7 +1,7 @@
 local _addonName, _addon = ...;
 local L = _addon:GetLocalization();
 
-local HEIGHT_NO_CONTENT = 71;
+local HEIGHT_NO_CONTENT = 100;
 local listItemHeight = MRUI_MainUI.scrollFrame.items[1]:GetHeight();
 local listElementCount = #MRUI_MainUI.scrollFrame.items;
 local maxElementCount = listElementCount;
@@ -81,6 +81,16 @@ end);
 --- Open delete frame
 MRUI_MainUI.deleteBtn:SetScript("OnClick", function(self) 
     MRUI_MainUI:ShowContent("RM");
+end);
+
+--- Import config
+MRUI_MainUI.importBtn:SetScript("OnClick", function(self) 
+    StaticPopup_Show("MESSAGERADAR_IMPORT");
+end);
+
+--- Export config
+MRUI_MainUI.exportBtn:SetScript("OnClick", function(self) 
+    StaticPopup_Show("MESSAGERADAR_EXPORT");
 end);
 
 
@@ -254,14 +264,4 @@ end
 -- Trigger update on scroll action
 MRUI_MainUI.scrollFrame:SetScript("OnVerticalScroll", function(self, offset)
     FauxScrollFrame_OnVerticalScroll(self, offset, listItemHeight, UpdateScrollFrame);
-end);
-
-MRUI_MainUI.resizeBtn:SetScript("OnMouseDown", function(self, button) 
-    MRUI_MainUI:StartSizing("BOTTOMRIGHT"); 
-end);
-
--- Resize snaps to full list items shown, updates list accordingly
-MRUI_MainUI.resizeBtn:SetScript("OnMouseUp", function(self, button) 
-    MRUI_MainUI:StopMovingOrSizing(); 
-    RecalculateSize();
 end);
