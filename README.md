@@ -6,8 +6,8 @@ Key Enhancements over CChatNotifier
 - Configuration Import/Export: Easily back up, restore, or share your keyword profiles and settings via simple text strings—a feature missing in the original version.
 
 Core Features
-- Real-time Monitoring: Scans public channels, whispers, and group chats for specific triggers.
-- Automated Forwarding: Redirects filtered messages to a dedicated notification window or custom channel.
+- Chat Monitoring: Filters public channels, say, and yell. Matches appear in a selected local chat tab and can play a sound.
+- Instance Death Alerts: Shows alerts for tank and healer deaths in party and raid instances, according to the selected roles.
 
 Credits
 This project is a derivative work of CChatNotifier. We are deeply grateful to the original developers for their contributions to the community:
@@ -24,8 +24,14 @@ MessageRadar 是一款专为魔兽世界设计的增强型聊天监控与通知�
 - 配置导入与导出：新增了配置字符串功能。玩家现在可以轻松备份、还原或与好友分享自己的关键词过滤方案。
 
 核心功能
-- 实时监控：自动扫描世界频道、密语及各类频道中的特定触发词。
-- 自动转发：将匹配到的信息转发至独立的通知窗口或指定频道，防止重要消息被刷屏覆盖。
+- 聊天监控会筛选公共聊天频道、说话和喊话，将匹配结果显示在选定的本地聊天标签页，并可播放提示音。
+- 副本死亡提醒可按职责监控小队和团队副本内坦克、治疗的死亡事件。
+
+## 安装与测试 / Installation and testing
+
+Run `powershell -NoProfile -File scripts/build.ps1` from the repository root to generate `dist/MessageRadar/`. Copy that folder into the target client's `Interface/AddOns/`, then use `/mr` in game.
+
+在仓库根目录运行上述命令，将生成的 `dist/MessageRadar/` 整体复制到目标客户端的 `Interface/AddOns/`，进入游戏后用 `/mr` 打开插件。参见[技术说明](docs/tech-stack.md)和[路线图](docs/roadmap.md)。
 
 致谢
 本插件是在 CChatNotifier 的基础上进行的二次开发。衷心感谢原作者及贡献者的优秀代码基础：

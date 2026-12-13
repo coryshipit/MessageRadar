@@ -1,6 +1,12 @@
 # Compiled Lua sources
 luac.out
 
+# Local addon snapshots
+/reference/
+
+# Generated addon test directories
+/dist/
+
 # luarocks build files
 *.src.rock
 *.zip

@@ -1,0 +1,15 @@
+# Normalize detected text to LF for cross-platform development.
+* text=auto eol=lf
+
+# Windows batch scripts retain CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Game textures and design images are binary.
+*.blp binary
+*.tga binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.psd binary
