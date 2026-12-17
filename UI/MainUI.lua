@@ -35,7 +35,7 @@ frame.CombatTabContent:Hide();
 -- Combat Tab Title
 frame.CombatTabContent.title = frame.CombatTabContent:CreateFontString(nil, "OVERLAY", "GameFontNormalMed2");
 frame.CombatTabContent.title:SetPoint("TOPLEFT", 15, -15);
-frame.CombatTabContent.title:SetText(L["UI_COMBAT_DEATH_ALERT"]);
+frame.CombatTabContent.title:SetText(L[_addon:IsForever() and "UI_COMBAT_DEATH_TITLE" or "UI_COMBAT_DEATH_ALERT"]);
 
 local function CreateDeathAlertControls()
     if not _addon:HasDeathAlerts() then
@@ -45,21 +45,42 @@ local function CreateDeathAlertControls()
         return;
     end
 
-    -- Death Alert Enable Checkbox
-    frame.CombatTabContent.deathAlertCb = CreateFrame("CheckButton", "$parentDeathAlertCb", frame.CombatTabContent, "InterfaceOptionsCheckButtonTemplate");
-    frame.CombatTabContent.deathAlertCb:SetPoint("TOPLEFT", 15, -45);
-    _G[frame.CombatTabContent.deathAlertCb:GetName() .. "Text"]:SetText(L["UI_ENABLE"]);
-    frame.CombatTabContent.deathAlertCb:SetChecked(true); -- UI 默认勾选
-    frame.CombatTabContent.deathAlertCb:SetScript("OnClick", function(self)
-        if MessageRadar_settings then
-            MessageRadar_settings.combatDeathAlert = self:GetChecked();
+    local isForever = _addon:IsForever();
+    local function MakeDeathAlertCheckbox(name, setting, label, y)
+        local checkbox = CreateFrame("CheckButton", name, frame.CombatTabContent, "InterfaceOptionsCheckButtonTemplate");
+        checkbox:SetPoint("TOPLEFT", 15, y);
+        _G[checkbox:GetName() .. "Text"]:SetText(L[label]);
+        checkbox:SetScript("OnClick", function(self)
+            MessageRadar_settings[setting] = self:GetChecked();
             _addon:UpdateAddonState();
-        end
-    end);
+        end);
+        return checkbox;
+    end
+    frame.CombatTabContent.deathAlertCb = MakeDeathAlertCheckbox("$parentDeathAlertCb", "combatDeathAlert",
+        isForever and "UI_COMBAT_DEATH_FIVE_PLAYER" or "UI_ENABLE", -45);
+    if isForever then
+        local raidCheckbox = MakeDeathAlertCheckbox("$parentRaidDeathAlertCb", "combatRaidDeathAlert",
+            "UI_COMBAT_DEATH_RAID", -72);
+        frame.CombatTabContent.raidDeathAlertCb = raidCheckbox;
+        raidCheckbox:HookScript("OnEnter", function(self)
+            GameTooltip:SetOwner(self, "ANCHOR_RIGHT");
+            GameTooltip:SetText(L["UI_COMBAT_DEATH_RAID_TT"], 1, 1, 1, 1, true);
+            GameTooltip:Show();
+        end);
+        raidCheckbox:HookScript("OnLeave", function(self)
+            if GameTooltip:IsOwned(self) then
+                GameTooltip:Hide();
+            end
+        end);
+    end
 
     -- Role Scope Dropdown
     frame.CombatTabContent.roleLabel = frame.CombatTabContent:CreateFontString(nil, "OVERLAY", "GameFontNormal");
-    frame.CombatTabContent.roleLabel:SetPoint("LEFT", frame.CombatTabContent.deathAlertCb, "RIGHT", 80, 0);
+    if isForever then
+        frame.CombatTabContent.roleLabel:SetPoint("TOPLEFT", 19, -112);
+    else
+        frame.CombatTabContent.roleLabel:SetPoint("LEFT", frame.CombatTabContent.deathAlertCb, "RIGHT", 80, 0);
+    end
     frame.CombatTabContent.roleLabel:SetText(L["UI_COMBAT_ROLE_SCOPE"]);
 
     frame.CombatTabContent.roleDropdown = CreateFrame("Frame", "$parentRoleDropdown", frame.CombatTabContent, "UIDropDownMenuTemplate");
@@ -94,7 +115,7 @@ local function CreateDeathAlertControls()
 
     -- Font Size Slider
     frame.CombatTabContent.fontSlider = CreateFrame("Slider", "$parentFontSlider", frame.CombatTabContent, "OptionsSliderTemplate, BackdropTemplate");
-    frame.CombatTabContent.fontSlider:SetPoint("TOPLEFT", 15, -100);
+    frame.CombatTabContent.fontSlider:SetPoint("TOPLEFT", 15, isForever and -157 or -100);
     frame.CombatTabContent.fontSlider:SetMinMaxValues(12, 48);
     frame.CombatTabContent.fontSlider:SetValueStep(1);
     frame.CombatTabContent.fontSlider:SetObeyStepOnDrag(true);
@@ -592,6 +613,9 @@ frame:SelectTab(1);
 function frame:UpdateCombatUI()
     if MessageRadar_settings and self.CombatTabContent.deathAlertCb then
         self.CombatTabContent.deathAlertCb:SetChecked(MessageRadar_settings.combatDeathAlert);
+        if self.CombatTabContent.raidDeathAlertCb then
+            self.CombatTabContent.raidDeathAlertCb:SetChecked(MessageRadar_settings.combatRaidDeathAlert);
+        end
         UIDropDownMenu_SetSelectedValue(self.CombatTabContent.roleDropdown, MessageRadar_settings.combatRoleScope or "BOTH");
         UIDropDownMenu_SetText(self.CombatTabContent.roleDropdown, 
             (MessageRadar_settings.combatRoleScope == "TANK" and L["UI_COMBAT_ROLE_TANK"]) or 

@@ -70,6 +70,10 @@ L["UI_TAB_CHAT"] = "Chat";
 L["UI_TAB_COMBAT"] = "Combat";
 
 L["UI_COMBAT_DEATH_ALERT"] = "Death Alert (Dungeon/Raid only)";
+L["UI_COMBAT_DEATH_TITLE"] = "Death Alerts";
+L["UI_COMBAT_DEATH_FIVE_PLAYER"] = "5-player dungeons";
+L["UI_COMBAT_DEATH_RAID"] = "Raid instances (Beta)";
+L["UI_COMBAT_DEATH_RAID_TT"] = "Off by default. When enabled, you get death alerts in raid instances for the selected roles. Some deaths may go unreported.";
 L["UI_COMBAT_DEATH_UNAVAILABLE"] = "Death alerts are unavailable on this client.";
 L["UI_ENABLE"] = "Enable";
 L["UI_COMBAT_ROLE_SCOPE"] = "Monitoring Role";

@@ -16,6 +16,7 @@ i18n/enUS.lua
 i18n/zhCN.lua
 
 main.lua
+ForeverDeathAlerts.lua
 settings.lua
 UI/MainUI.lua
 UI/MainUI_functions.lua

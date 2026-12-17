@@ -15,6 +15,7 @@ local DEFAULTSETTINGS = {
     ["version"] = GetAddOnMetadata(_addonName, "Version"),
     ["antiSpamWindow"] = 10, -- 默认10秒的防刷屏间隔
     ["classColor"] = true,
+    ["combatRaidDeathAlert"] = false,
 };
 
 -- Keep legacy paths as setting keys so old exports still select the same sound.

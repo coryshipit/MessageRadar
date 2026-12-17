@@ -76,6 +76,10 @@ L["UI_TAB_CHAT"] = "聊天信息";
 L["UI_TAB_COMBAT"] = "战斗信息";
 
 L["UI_COMBAT_DEATH_ALERT"] = "死亡提醒 (只在副本内生效)";
+L["UI_COMBAT_DEATH_TITLE"] = "死亡提醒";
+L["UI_COMBAT_DEATH_FIVE_PLAYER"] = "五人地下城";
+L["UI_COMBAT_DEATH_RAID"] = "团队副本（测试中）";
+L["UI_COMBAT_DEATH_RAID_TT"] = "默认关闭。开启后，在团队副本中按所选职责提醒队友死亡。部分死亡事件可能漏报。";
 L["UI_COMBAT_DEATH_UNAVAILABLE"] = "当前客户端暂不支持死亡提醒。";
 L["UI_ENABLE"] = "启用";
 L["UI_COMBAT_ROLE_SCOPE"] = "监控职责";

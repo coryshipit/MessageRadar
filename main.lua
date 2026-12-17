@@ -4,7 +4,7 @@ _G["MessageRadar"] = _addon;
 
 local isForever = (WOW_PROJECT_CAMELOT and WOW_PROJECT_ID == WOW_PROJECT_CAMELOT)
     or select(4, GetBuildInfo()) == 16001
-local hasDeathAlerts = not isForever and type(CombatLogGetCurrentEventInfo) == "function"
+local hasLegacyDeathAlerts = not isForever and type(CombatLogGetCurrentEventInfo) == "function"
 local isSecretValue = issecretvalue
 
 function _addon:IsForever()
@@ -12,7 +12,7 @@ function _addon:IsForever()
 end
 
 function _addon:HasDeathAlerts()
-    return hasDeathAlerts
+    return isForever or hasLegacyDeathAlerts
 end
 
 function _addon:GetChatWindowCount()
@@ -20,19 +20,22 @@ function _addon:GetChatWindowCount()
     return NUM_CHAT_WINDOWS or (chatConstants and chatConstants.MaxChatWindows) or 1
 end
 
+local foreverAlert
+
 --- Combat Death Alert Logic
 local function ShowDeathAlert(name, guid, class)
     if not name then return end
     
     local coloredName = name
     local classFile = class
-    if not classFile and guid then
+    if not classFile and guid and GetPlayerInfoByGUID then
         local _
         _, classFile = GetPlayerInfoByGUID(guid)
     end
 
-    if classFile then
-        local classColor = (CUSTOM_CLASS_COLORS or RAID_CLASS_COLORS)[classFile]
+    if not (isSecretValue and isSecretValue(classFile)) and classFile then
+        local classColors = CUSTOM_CLASS_COLORS or RAID_CLASS_COLORS
+        local classColor = classColors and classColors[classFile]
         if classColor then
             coloredName = string.format("|c%s%s|r", classColor.colorStr, name)
         end
@@ -42,6 +45,20 @@ local function ShowDeathAlert(name, guid, class)
     
     -- 动态设置字体大小
     local fontSize = (MessageRadar_settings and MessageRadar_settings.combatFontSize) or 24
+    if isForever then
+        if not foreverAlert then
+            foreverAlert = CreateFrame("MessageFrame", nil, UIParent)
+            foreverAlert:SetSize(600, 80)
+            foreverAlert:SetPoint("TOP", UIParent, "TOP", 0, -100)
+            foreverAlert:SetFrameStrata("HIGH")
+            foreverAlert:SetTimeVisible(2)
+            foreverAlert:SetFadeDuration(0.3)
+        end
+        foreverAlert:SetFont(STANDARD_TEXT_FONT, fontSize, "OUTLINE")
+        foreverAlert:AddMessage(message, 1, 1, 1)
+        _addon:PlayNotificationSound(MessageRadar_settings.soundId)
+        return
+    end
     local fontPath, _, fontFlags = UIErrorsFrame:GetFont()
     UIErrorsFrame:SetFont(fontPath, fontSize, fontFlags)
     
@@ -53,12 +70,19 @@ local function ShowDeathAlert(name, guid, class)
     _addon:PlayNotificationSound(MessageRadar_settings and MessageRadar_settings.soundId)
 end
 
+function _addon:NotifyForeverDeath(name, role, class)
+    local scope = MessageRadar_settings.combatRoleScope or "BOTH"
+    if (role == "TANK" or role == "HEALER") and (scope == role or scope == "BOTH") then
+        ShowDeathAlert(name, nil, class)
+    end
+end
+
 --- Test function for death alert
 -- @param name Player name
 -- @param class Player class (English name)
 -- @param role Player role (tank, healer)
 function _addon:DeathAlertTest(name, class, role)
-    if not hasDeathAlerts then
+    if not self:HasDeathAlerts() then
         print(L["UI_COMBAT_DEATH_UNAVAILABLE"])
         return
     end
@@ -73,11 +97,16 @@ function _addon:DeathAlertTest(name, class, role)
     
     -- 1. 测试“启用”勾选按钮是否有用
     local isEnabled = MessageRadar_settings and MessageRadar_settings.combatDeathAlert
+    local foreverMode = isForever and self:GetForeverDeathAlertMode()
+    if foreverMode == "raid" then
+        isEnabled = MessageRadar_settings and MessageRadar_settings.combatRaidDeathAlert
+    end
     print("|cFF00FF00MessageRadar|r: 1. 启用状态检查: " .. (isEnabled and "|cFF00FF00已启用|r" or "|cFFFF0000未启用|r"))
     
     -- 2. 测试死亡信息提醒功能是否只在副本内才可用
     local _, instanceType = GetInstanceInfo()
-    local isInInstance = (instanceType == "party" or instanceType == "raid")
+    local isInInstance = isForever and foreverMode ~= nil
+        or not isForever and (instanceType == "party" or instanceType == "raid")
     print("|cFF00FF00MessageRadar|r: 2. 副本环境检查: " .. (isInInstance and "|cFF00FF00在副本内|r" or "|cFFFF0000不在副本内|r"))
     
     -- 3. 测试在监控范围中选择对应的职责是否有用
@@ -490,7 +519,9 @@ function _addon:UpdateAddonState()
         MRUI_MainUI:UpdateAddonState()
     end
     
-    if hasDeathAlerts then
+    if isForever then
+        self:UpdateForeverDeathAlerts()
+    elseif hasLegacyDeathAlerts then
         if MessageRadar_settings.combatDeathAlert then
             frame:RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED")
         else
