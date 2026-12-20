@@ -1,40 +1,52 @@
-# MessageRadar
-MessageRadar is an enhanced chat monitoring and notification addon for World of Warcraft. Built upon the foundation of CChatNotifier, this version introduces advanced filtering capabilities and data management tools to help players efficiently track critical information in a crowded chat environment.
-
-Key Enhancements over CChatNotifier
-- Advanced Syntax Support: Offers more robust pattern matching and flexible syntax, allowing for precise filtering that goes beyond simple keyword matching.
-- Configuration Import/Export: Easily back up, restore, or share your keyword profiles and settings via simple text strings—a feature missing in the original version.
-
-Core Features
-- Chat Monitoring: Filters public channels, say, and yell. Matches appear in a selected local chat tab and can play a sound.
-- Instance Death Alerts: Shows alerts for tank and healer deaths in party and raid instances, according to the selected roles.
-
-Credits
-This project is a derivative work of CChatNotifier. We are deeply grateful to the original developers for their contributions to the community:
-
-- coolmodi (Original creator of CChatNotifier)
-- hokohuang (Refined version developer)
-
-中文简介 (Chinese Introduction)
-
-MessageRadar 是一款专为魔兽世界设计的增强型聊天监控与通知插件。本作基于 CChatNotifier 开发，旨在通过更强大的过滤语法和便捷的数据管理功能，帮助玩家在海量信息中精准捕捉关键动态。
-
-相比原版的差异化改进
-- 更强大的语法支持：支持更复杂的匹配逻辑与语法（如增强型匹配模式），提供远超简单关键词过滤的精准度。
-- 配置导入与导出：新增了配置字符串功能。玩家现在可以轻松备份、还原或与好友分享自己的关键词过滤方案。
-
-核心功能
-- 聊天监控会筛选公共聊天频道、说话和喊话，将匹配结果显示在选定的本地聊天标签页，并可播放提示音。
-- 副本死亡提醒可按职责监控坦克和治疗的死亡事件。无限服支持五人地下城和团队副本，团队副本提醒默认关闭并标为测试中。
-
-## 安装与测试 / Installation and testing
-
-Run `powershell -NoProfile -File scripts/build.ps1` from the repository root to generate `dist/MessageRadar/`. Copy that folder into the target client's `Interface/AddOns/`, then use `/mr` in game.
-
-在仓库根目录运行上述命令，将生成的 `dist/MessageRadar/` 整体复制到目标客户端的 `Interface/AddOns/`，进入游戏后用 `/mr` 打开插件。参见[技术说明](docs/tech-stack.md)和[路线图](docs/roadmap.md)。
-
-致谢
-本插件是在 CChatNotifier 的基础上进行的二次开发。衷心感谢原作者及贡献者的优秀代码基础：
-
-- coolmodi (CChatNotifier 原作者)
-- hokohuang (改进版开发者)
+# MessageRadar
+
+MessageRadar 1.4.1 是《魔兽世界》聊天监控与副本死亡提醒插件。它基于 CChatNotifier 开发，用更灵活的匹配规则和可分享的配置字符串，帮助玩家从大量聊天信息中找到自己关注的内容。
+
+## 支持的客户端
+
+当前构建支持以下接口号：
+
+- 无限服：16001
+- 燃烧的远征周年服：20506
+- 熊猫人之谜怀旧服：50504
+- 经典旧世：11509
+
+## 功能
+
+- 监控公共聊天频道、说话和喊话，支持组合词、排除词和重复消息抑制。
+- 将匹配结果显示在选定的聊天标签页，并可播放提示音。
+- 按坦克、治疗或两者监控副本内的死亡事件，并可调整提示字号。
+- 无限服支持五人地下城死亡提醒。团队副本提醒默认关闭，界面标注为测试中，部分死亡事件可能漏报。
+- 关键词和设置按角色保存，可通过配置字符串备份、恢复或分享。导入会覆盖当前角色的配置。
+
+## 游戏内使用
+
+- `/mr` 打开主界面。主界面包含「聊天信息」和「战斗信息」两个标签页。
+- `/mrframe` 查看聊天窗口。
+- 小地图按钮也可打开主界面，并可在设置中隐藏。
+- 设置中可以调整提示音、通知频道、通知格式，以及导入或导出配置。
+
+## 安装
+
+从发布包安装时，将压缩包中的 `MessageRadar` 文件夹放到目标客户端的 `Interface/AddOns/`，确保 `MessageRadar.toc` 位于插件目录的第一层。更新时替换整个插件目录，避免旧文件残留。角色存档位于客户端的 `WTF/`，更新时可以保留。
+
+从源码构建时，在仓库根目录运行：
+
+```powershell
+powershell -NoProfile -File scripts/build.ps1
+```
+
+把生成的 `dist/MessageRadar/` 按同样方式复制到 `Interface/AddOns/`。进入游戏后执行 `/reload`，再用 `/mr` 打开插件。
+
+## 当前验证状态
+
+无限服已验证插件加载、聊天命中提醒、提示音，以及五人地下城中的死亡提醒命令测试。真实队友死亡、复活后再次提醒，以及团队副本提醒仍需在游戏内继续验证。三个怀旧服的完整回归测试也尚未完成。
+
+## 致谢
+
+本插件基于 CChatNotifier 二次开发，感谢原作者和贡献者：
+
+- coolmodi，CChatNotifier 原作者
+- hokohuang，改进版开发者
+
+开发与测试说明见[技术说明](docs/tech-stack.md)和[路线图](docs/roadmap.md)。
