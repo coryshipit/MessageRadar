@@ -1,3 +1,5 @@
+param([switch]$Release)
+
 $ErrorActionPreference = 'Stop'
 
 $root = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
@@ -76,3 +78,23 @@ try {
 }
 
 Write-Output "Built MessageRadar $version ($($files.Count) files) at $output"
+
+if ($Release) {
+    $zip = Join-Path $dist "MessageRadar-v$version.zip"
+    if (Test-Path -LiteralPath $zip) {
+        Remove-Item -LiteralPath $zip -Force
+    }
+    Compress-Archive -LiteralPath $output -DestinationPath $zip
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $archive = [IO.Compression.ZipFile]::OpenRead($zip)
+    try {
+        $entries = @($archive.Entries | ForEach-Object { $_.FullName.Replace('\', '/') })
+        $expected = @($files | ForEach-Object { 'MessageRadar/' + $_ })
+        if (Compare-Object $expected $entries) {
+            throw 'Release ZIP contents do not match the install directory.'
+        }
+    } finally {
+        $archive.Dispose()
+    }
+    Write-Output "Packaged MessageRadar $version at $zip"
+}

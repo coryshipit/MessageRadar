@@ -14,7 +14,7 @@ MessageRadar 使用 Lua，在《魔兽世界》客户端的插件运行环境中
 | [img/](../img/) | 游戏内使用的 BLP、TGA 等纹理 |
 | [libs/](../libs/) | 依赖库和通用设置面板构建器 |
 | [docs/](./) | 项目文档。后续 UI 设计稿和评审截图可放在此目录下的 `ui/` |
-| [scripts/build.ps1](../scripts/build.ps1) | 从仓库源码生成可直接安装的测试目录 |
+| [scripts/build.ps1](../scripts/build.ps1) | 从仓库源码生成可直接安装的测试目录，或生成发布用 ZIP |
 | `dist/MessageRadar/` | 本地构建产物，由 Git 忽略 |
 | `reference/` | 本地对照用的插件版本快照，由根目录 Git 忽略规则排除 |
 
@@ -37,6 +37,12 @@ powershell -NoProfile -File scripts/build.ps1
 ```
 
 脚本读取 `MessageRadar.toc` 中的版本和加载清单，将清单中的文件连同 `.toc`、`img/` 和 `LICENSE` 复制到 `dist/MessageRadar/`。构建成功后替换上一次的生成目录，旧清单留下的文件也会随之移除。构建过程只写入仓库的 `dist/`。
+
+```powershell
+powershell -NoProfile -File scripts/build.ps1 -Release
+```
+
+带 `-Release` 时，脚本会先生成测试目录，再把它打包为 `dist/MessageRadar-v<版本号>.zip`。ZIP 只有一层 `MessageRadar/` 顶层目录，内容与测试目录一致。
 
 将生成的 `MessageRadar/` 整体复制到目标客户端的 `Interface/AddOns/`，确保 `MessageRadar.toc` 位于安装目录的第一层。重装时替换插件目录，避免旧文件残留。角色存档保存在客户端的 `WTF/`，测试升级时应保留。使用 `/mr` 打开主界面，用 `/mrframe` 查看聊天窗口，更新后可用 `/reload` 重载界面。
 
