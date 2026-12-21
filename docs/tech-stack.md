@@ -18,7 +18,7 @@ MessageRadar 使用 Lua，在《魔兽世界》客户端的插件运行环境中
 | `dist/MessageRadar/` | 本地构建产物，由 Git 忽略 |
 | `reference/` | 本地对照用的插件版本快照，由根目录 Git 忽略规则排除 |
 
-`.toc` 先加载依赖库和翻译，再加载入口、设置和 UI。主窗口由 `UI/MainUI.lua` 创建，`UI/MainUI_functions.lua` 在其后绑定按钮操作和列表刷新。`UI/listFrame.lua` 保留了旧列表实现，目前未列入加载清单。新增运行时脚本时，在 `.toc` 中按依赖顺序登记。
+`.toc` 先加载依赖库和翻译，再加载入口、设置和 UI。主窗口由 `UI/MainUI.lua` 创建，`UI/MainUI_functions.lua` 在其后绑定按钮操作和列表刷新。新增运行时脚本时，在 `.toc` 中按依赖顺序登记。
 
 ## 事件、存档与依赖
 
