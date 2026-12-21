@@ -13,12 +13,14 @@ MessageRadar 使用 Lua，在《魔兽世界》客户端的插件运行环境中
 | [i18n/](../i18n/) | 语言选择与中英文文案 |
 | [img/](../img/) | 游戏内使用的 BLP、TGA 等纹理 |
 | [libs/](../libs/) | 依赖库和通用设置面板构建器 |
-| [docs/](./) | 项目文档。后续 UI 设计稿和评审截图可放在此目录下的 `ui/` |
+| [docs/](./) | 项目文档。已决定的界面调整见 [ui-optimization.md](ui-optimization.md)。后续设计稿和评审截图可放在此目录下的 `ui/` |
 | [scripts/build.ps1](../scripts/build.ps1) | 从仓库源码生成可直接安装的测试目录，或生成发布用 ZIP |
 | `dist/MessageRadar/` | 本地构建产物，由 Git 忽略 |
 | `reference/` | 本地对照用的插件版本快照，由根目录 Git 忽略规则排除 |
 
 `.toc` 先加载依赖库和翻译，再加载入口、设置和 UI。主窗口由 `UI/MainUI.lua` 创建，`UI/MainUI_functions.lua` 在其后绑定按钮操作和列表刷新。新增运行时脚本时，在 `.toc` 中按依赖顺序登记。
+
+设置面板由 `libs/SettingsCreator.lua` 注册一张画布。下一次界面调整要为主页和子页分别准备画布，范围见[界面小幅优化方案](ui-optimization.md)。
 
 ## 事件、存档与依赖
 
