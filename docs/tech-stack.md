@@ -13,7 +13,7 @@ MessageRadar 使用 Lua，在《魔兽世界》客户端的插件运行环境中
 | [i18n/](../i18n/) | 语言选择与中英文文案 |
 | [img/](../img/) | 游戏内使用的 BLP、TGA 等纹理 |
 | [libs/](../libs/) | 依赖库和通用设置面板构建器 |
-| [docs/](./) | 项目文档。已决定的界面调整见 [ui-optimization.md](ui-optimization.md)。后续设计稿和评审截图可放在此目录下的 `ui/` |
+| [docs/](./) | 项目文档。长期规则见 [design-baseline.md](design-baseline.md)，已发布界面见 [current-state-map.md](current-state-map.md)，这次调整见 [ui-optimization.md](ui-optimization.md)。后续设计稿和评审截图可放在此目录下的 `ui/` |
 | [scripts/build.ps1](../scripts/build.ps1) | 从仓库源码生成可直接安装的测试目录，或生成发布用 ZIP |
 | `dist/MessageRadar/` | 本地构建产物，由 Git 忽略 |
 | `reference/` | 本地对照用的插件版本快照，由根目录 Git 忽略规则排除 |
