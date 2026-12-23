@@ -20,7 +20,7 @@ MessageRadar 使用 Lua，在《魔兽世界》客户端的插件运行环境中
 
 `.toc` 先加载依赖库和翻译，再加载入口、设置和 UI。主窗口由 `UI/MainUI.lua` 创建，`UI/MainUI_functions.lua` 在其后绑定按钮操作和列表刷新。新增运行时脚本时，在 `.toc` 中按依赖顺序登记。
 
-设置面板由 `libs/SettingsCreator.lua` 注册一张画布。下一次界面调整要为主页和子页分别准备画布，范围见[界面小幅优化方案](ui-optimization.md)。
+设置面板由 `libs/SettingsCreator.lua` 注册主画布。v1.5.0 起，通知格式和副本死亡提醒使用各自的子页画布；没有子页接口时退回主页底部。子页控件不进入主页的输入列表，也不挂会清空整张设置表的默认回调。
 
 ## 事件、存档与依赖
 

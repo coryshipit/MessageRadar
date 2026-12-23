@@ -72,9 +72,6 @@ L["SETTINGS_EXPORT_TT"] = "点击生成配置字符串，可跨账号/角色分�
 L["SETTINGS_IMPORT"] = "导入配置";
 L["SETTINGS_IMPORT_TT"] = "粘贴配置字符串以覆盖当前角色的关键词和设置。";
 
-L["UI_TAB_CHAT"] = "聊天信息";
-L["UI_TAB_COMBAT"] = "战斗信息";
-
 L["SETTINGS_DEATH_ALERT_PAGE"] = "副本死亡提醒";
 L["UI_DEATH_ALERT_MOVED"] = "|cFF00FF00MessageRadar|r: 原「战斗信息」相关功能已移到设置中的「副本死亡提醒」。";
 
