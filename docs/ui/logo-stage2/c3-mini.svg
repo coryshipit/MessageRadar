@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-labelledby="title">
+  <title id="title">C3 赤铜翡翠 · 小地图 · 启用</title>
+  <rect width="200" height="200" fill="none"/>
+  <g fill="#E18A58">
+    <g transform="translate(10 10) scale(9)">
+      <circle cx="10" cy="10" r="8"/>
+      <circle cx="10" cy="10" r="6.5" fill="#073E3E"/>
+      <path id="north" d="M10 1 12.2 2.25 10 4.5 7.8 2.25Z"/>
+      <use href="#north" transform="rotate(90 10 10)"/>
+      <use href="#north" transform="rotate(180 10 10)"/>
+      <use href="#north" transform="rotate(270 10 10)"/>
+      <g transform="translate(10 10) scale(1.1) translate(-10 -10)">
+        <path id="arc" d="M6.08 9.48A3.96 3.96 0 0 1 9.48 6.08 M13.92 10.52A3.96 3.96 0 0 1 10.52 13.92"
+              fill="none" stroke="#45E3AF" stroke-width="1.35" stroke-linecap="round"/>
+        <path id="scroll" fill="#FFF2CC" transform="rotate(-45 10 10)" d="M5.7 8.25Q10 9.3 14.3 8.25V11.75Q10 10.7 5.7 11.75Z"/>
+        <circle id="seal" fill="#FFAB32" cx="10" cy="10" r="1.72" stroke="#073E3E" stroke-width=".95"/>
+      </g>
+    </g>
+  </g>
+</svg>
