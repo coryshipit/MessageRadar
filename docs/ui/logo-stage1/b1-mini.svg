@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-labelledby="title">
+  <title id="title">B1 · 小地图齿轮信封</title>
+  <rect width="200" height="200" fill="white"/>
+  <g fill="black">
+    <g transform="translate(10 10) scale(9)">
+      <circle cx="10" cy="10" r="8.1"/>
+      <path id="tooth" d="M8 2.5 8.5 1H11.5L12 2.5Z"/>
+      <use href="#tooth" transform="rotate(45 10 10)"/>
+      <use href="#tooth" transform="rotate(90 10 10)"/>
+      <use href="#tooth" transform="rotate(135 10 10)"/>
+      <use href="#tooth" transform="rotate(180 10 10)"/>
+      <use href="#tooth" transform="rotate(225 10 10)"/>
+      <use href="#tooth" transform="rotate(270 10 10)"/>
+      <use href="#tooth" transform="rotate(315 10 10)"/>
+      <circle cx="10" cy="10" r="6.1" fill="white"/>
+      <path d="M6.25 8H13.75Q14.5 8 14.5 8.75V12.75Q14.5 13.5 13.75 13.5H6.25Q5.5 13.5 5.5 12.75V8.75Q5.5 8 6.25 8Z"/>
+      <path d="M5.4 7.9 10 10.95 14.6 7.9" fill="none" stroke="white" stroke-width="1.2"/>
+      <path d="M9.5 7 11 4.8Q12.4 5 13.5 6.2Z"/>
+    </g>
+  </g>
+</svg>

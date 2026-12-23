@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="128" height="128" role="img" aria-labelledby="title">
+  <title id="title">A4 极简型 · 实心气泡中留出扫线与命中点</title>
+  <rect width="200" height="200" fill="white"/>
+  <g transform="translate(10 10) scale(9)">
+    <path id="bubble" fill="black" d="M 10 1
+      C 15.05 1 19 4.63 19 9.15 S 15.05 17.3 10 17.3
+      Q 8.84 17.3 7.78 17.06 L 2.3 18.75 L 3.36 14.65
+      Q 1 12.37 1 9.15 C 1 4.63 4.95 1 10 1 Z"/>
+    <path id="sweep" d="M 4.68 15.44 L 8.4 7.8 L 11.55 11.05 Z" fill="white"/>
+    <circle id="hit" cx="13.3" cy="6.05" r="2" fill="white"/>
+  </g>
+</svg>

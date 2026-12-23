@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-labelledby="title">
+  <title id="title">B2.1A · 束带卷轴（小地图）</title>
+  <rect width="200" height="200" fill="white"/>
+  <g fill="black">
+    <g transform="translate(10 10) scale(9)">
+      <path d="M7 4 1 2.35 1.95 5 4.6 6.6Z M13 4 19 2.35 18.05 5 15.4 6.6Z"/>
+      <circle cx="10" cy="10" r="7.65"/>
+      <circle cx="10" cy="10" r="5.92" fill="white"/>
+      <path d="M10 1 12 3.5 10 4.8 8 3.5Z M10 19 12 16.5 10 15.2 8 16.5Z M1 10 3 8.3 4.15 10 3 11.7Z M19 10 17 8.3 15.85 10 17 11.7Z"/>
+      <path id="arc" d="M6.08 9.48A3.96 3.96 0 0 1 9.48 6.08 M13.92 10.52A3.96 3.96 0 0 1 10.52 13.92"
+            fill="none" stroke="black" stroke-width="1.35" stroke-linecap="round"/>
+      <path id="scroll" transform="rotate(-45 10 10)" d="M5.7 8.25Q10 9.3 14.3 8.25V11.75Q10 10.7 5.7 11.75Z"/>
+      <path d="M7 8.1Q7.9 10 7 11.9" fill="none" stroke="white" stroke-width="1.12" transform="rotate(-45 10 10)"/>
+    </g>
+  </g>
+</svg>

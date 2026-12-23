@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-labelledby="title">
+  <title id="title">B3 · 机械气泡雷达</title>
+  <rect width="200" height="200" fill="white"/>
+  <g fill="black">
+    <path id="housing" fill-rule="evenodd" d="
+      M100 15A81 77 0 1 1 85 167.7L24 187 38 141.5A81 77 0 0 1 100 15Z
+      M100 33A63 59 0 1 1 83 148.8L51 159 58 136A63 59 0 0 1 100 33Z"/>
+    <path id="west" d="M9 81 29 74 46 92 29 110 9 103Z" stroke="white" stroke-width="4"/>
+    <use href="#west" transform="translate(200 0) scale(-1 1)"/>
+    <path id="crown" d="M100 5 119 23 100 46 81 23Z" stroke="white" stroke-width="4"/>
+    <path fill="white" d="M100 15 109 24 100 34 91 24Z"/>
+    <path id="arc" d="M113 129A40 40 0 1 1 85 55" fill="none" stroke="black" stroke-width="14" stroke-linecap="round"/>
+    <path id="beam" d="M92 101 113 45Q133 50 144 69Z"/>
+    <path id="spark" d="M135 86Q139 102 151 105Q139 109 135 124Q131 109 119 105Q131 102 135 86Z"/>
+  </g>
+</svg>

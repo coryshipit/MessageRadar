@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="128" height="128" role="img" aria-labelledby="title">
+  <title id="title">A1 均衡型 · 圆形气泡和右上扫线</title>
+  <rect width="200" height="200" fill="white"/>
+  <!-- The central 90% maps to a 20-unit minimap grid. -->
+  <g transform="translate(10 10) scale(9)" fill="black">
+    <path id="bubble" fill-rule="evenodd" d="
+      M 10 1 A 8.6 8.2 0 1 1 8.2 17.22
+      L 2.7 19 L 3.78 14.86 A 8.6 8.2 0 0 1 10 1 Z
+      M 10 3 A 6.6 6.2 0 1 1 8.15 15.15
+      L 5.57 15.98 L 6.02 14.15 A 6.6 6.2 0 0 1 10 3 Z"/>
+    <path id="sweep" d="M 8.7 10.8 L 10.45 9.05" fill="none" stroke="black" stroke-width="1.65" stroke-linecap="round"/>
+    <circle id="hit" cx="12.9" cy="6.6" r="1.4"/>
+  </g>
+</svg>

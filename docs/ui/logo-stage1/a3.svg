@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="128" height="128" role="img" aria-labelledby="title">
+  <title id="title">A3 消息型 · 宽气泡和横向扫线</title>
+  <rect width="200" height="200" fill="white"/>
+  <g transform="translate(10 10) scale(9)" fill="black">
+    <path id="bubble" fill-rule="evenodd" d="
+      M 7 2 H 13 A 6 6 0 0 1 19 8 V 10 A 6 6 0 0 1 13 16
+      H 9.1 L 3.55 19 V 14.91 A 6 6 0 0 1 1 10 V 8 A 6 6 0 0 1 7 2 Z
+      M 7 4 H 13 A 4 4 0 0 1 17 8 V 10 A 4 4 0 0 1 13 14
+      H 8.58 L 5.55 15.72 V 13.73 Q 3 12.59 3 10 V 8 A 4 4 0 0 1 7 4 Z"/>
+    <path id="sweep" d="M 5.35 11.95 Q 6.4 8.2 10.05 6.55 L 10.95 9.4 Q 7.88 9.71 5.35 11.95 Z"/>
+    <circle id="hit" cx="13.85" cy="7.3" r="1.6"/>
+  </g>
+</svg>

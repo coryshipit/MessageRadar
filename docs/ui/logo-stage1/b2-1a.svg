@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-labelledby="title">
+  <title id="title">B2.1A · 束带卷轴</title>
+  <rect width="200" height="200" fill="white"/>
+  <g fill="black">
+    <path id="wing" d="M62 40C44 37 20 31 5 17Q6 37 16 47L8 45Q11 60 22 66L15 65Q20 80 41 85Z"/>
+    <use href="#wing" transform="translate(200 0) scale(-1 1)"/>
+    <path id="feathers" fill="white" d="M11 30Q27 42 51 45L46 51Q20 46 11 30 M14 52Q24 58 38 60L35 65Q22 62 14 52"/>
+    <use href="#feathers" transform="translate(200 0) scale(-1 1)"/>
+    <circle cx="100" cy="102" r="78" stroke="white" stroke-width="4"/>
+    <circle cx="100" cy="102" r="61" fill="none" stroke="white" stroke-width="4"/>
+    <g id="north">
+      <path d="M100 5 116 32 100 53 84 32Z" stroke="white" stroke-width="3"/>
+      <path fill="white" d="M100 16 109 32 100 43 91 32Z"/>
+      <path d="M100 23 104 32 100 39 96 32Z"/>
+    </g>
+    <use href="#north" transform="translate(16 200) scale(.84 -.84)"/>
+    <path id="west" d="M7 102 31 90 49 102 31 114Z" stroke="white" stroke-width="3"/>
+    <use href="#west" transform="translate(200 0) scale(-1 1)"/>
+    <path fill="white" d="M19 102 31 97 41 102 31 107Z M181 102 169 97 159 102 169 107Z"/>
+    <g id="radar" fill="none" stroke="white" stroke-width="3">
+      <circle cx="100" cy="102" r="43"/>
+      <circle cx="100" cy="102" r="27"/>
+    </g>
+    <path id="ribbon-clearance" d="M85 124H105V134H85Z"/>
+    <path id="spark" fill="white" stroke="black" stroke-width="5" stroke-linejoin="round"
+          d="M137 107Q140 119 150 122Q140 125 137 137Q134 125 124 122Q134 119 137 107Z"/>
+    <g id="scroll" transform="translate(100 102) rotate(-45) scale(.875) translate(-100 -102)"
+       stroke="black" stroke-width="4" stroke-linejoin="round">
+      <path d="M53 85H149V119H106L103 139H79L83 119H53Z" stroke-width="9"/>
+      <path d="M54 86Q98 92 148 84Q143 101 148 119Q101 112 54 118Z" fill="white"/>
+      <ellipse cx="54" cy="102" rx="10" ry="16" fill="white"/>
+      <ellipse cx="54" cy="102" rx="4.2" ry="8.5" stroke="none"/>
+      <path d="M137 84Q131 101 137 118" fill="none"/>
+      <path d="M90 113 81 136 94 128 101 136 105 111Z" fill="white"/>
+      <path d="M89 86Q96 101 90 117H108Q113 101 106 86Z" fill="white"/>
+    </g>
+  </g>
+</svg>

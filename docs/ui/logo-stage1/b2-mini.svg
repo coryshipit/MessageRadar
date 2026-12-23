@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-labelledby="title">
+  <title id="title">B2 · 小地图翼形罗盘</title>
+  <rect width="200" height="200" fill="white"/>
+  <g fill="black">
+    <g transform="translate(10 10) scale(9)">
+      <path d="M7 4 1 2.35 1.95 5 4.6 6.6Z M13 4 19 2.35 18.05 5 15.4 6.6Z"/>
+      <circle cx="10" cy="10" r="7.65"/>
+      <circle cx="10" cy="10" r="5.92" fill="white"/>
+      <path d="M10 1 12 3.5 10 5.5 8 3.5Z M10 19 12 16.5 10 14.5 8 16.5Z M1 10 3 8.3 4.7 10 3 11.7Z M19 10 17 8.3 15.3 10 17 11.7Z"/>
+      <g transform="rotate(-42 10 10) translate(10 10) scale(.96) translate(-10 -10)">
+        <path d="M5.6 8.16Q10 8.64 14.45 8.05V11.95Q10 11.36 5.6 11.84Z"/>
+        <ellipse cx="5.95" cy="10" rx="1.05" ry="2"/>
+        <path d="M6.7 8.1Q7.9 10 6.7 11.9" stroke="white" stroke-width="1.15" fill="none"/>
+        <path d="M9 11.5 8.4 14.4 11.1 13.35 11.1 11.5Z"/>
+      </g>
+      <path d="M7.5 5.4 8.08 6.8 9.5 7.4 8.08 8 7.5 9.4 6.92 8 5.5 7.4 6.92 6.8Z"/>
+    </g>
+  </g>
+</svg>

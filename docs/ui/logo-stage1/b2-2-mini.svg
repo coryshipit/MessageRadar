@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-labelledby="title">
+  <title id="title">B2.2 · 扇面扫掠（小地图）</title>
+  <rect width="200" height="200" fill="white"/>
+  <g fill="black">
+    <g transform="translate(10 10) scale(9)">
+      <path d="M7 4 1 2.35 1.95 5 4.6 6.6Z M13 4 19 2.35 18.05 5 15.4 6.6Z"/>
+      <circle cx="10" cy="10" r="7.65"/>
+      <circle cx="10" cy="10" r="5.92" fill="white"/>
+      <path d="M10 1 12 3.5 10 4.8 8 3.5Z M10 19 12 16.5 10 15.2 8 16.5Z M1 10 3 8.3 4.15 10 3 11.7Z M19 10 17 8.3 15.85 10 17 11.7Z"/>
+      <path id="arc" d="M6.05 9.85A3.95 3.95 0 0 1 9.75 6.06" fill="none" stroke="black" stroke-width="1.4" stroke-linecap="round"/>
+      <path id="fan" d="M9.3 10.2 11.7 5.46A4.85 4.85 0 0 1 14.56 8.3Z"/>
+      <g transform="rotate(-5 10 12.25)">
+        <path id="scroll" d="M6.15 11.4Q10 11.9 13.8 11.4V13.62Q10 13.23 6.15 13.62Z"/>
+        <path d="M8.25 11V13.8" stroke="white" stroke-width=".95"/>
+      </g>
+    </g>
+  </g>
+</svg>

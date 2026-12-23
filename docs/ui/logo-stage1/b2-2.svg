@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-labelledby="title">
+  <title id="title">B2.2 · 扇面扫掠</title>
+  <rect width="200" height="200" fill="white"/>
+  <g fill="black">
+    <path id="wing" d="M62 40C44 37 20 31 5 17Q6 37 16 47L8 45Q11 60 22 66L15 65Q20 80 41 85Z"/>
+    <use href="#wing" transform="translate(200 0) scale(-1 1)"/>
+    <path id="feathers" fill="white" d="M11 30Q27 42 51 45L46 51Q20 46 11 30 M14 52Q24 58 38 60L35 65Q22 62 14 52"/>
+    <use href="#feathers" transform="translate(200 0) scale(-1 1)"/>
+    <circle cx="100" cy="102" r="78" stroke="white" stroke-width="4"/>
+    <circle cx="100" cy="102" r="61" fill="none" stroke="white" stroke-width="4"/>
+    <g id="north">
+      <path d="M100 5 116 32 100 53 84 32Z" stroke="white" stroke-width="3"/>
+      <path fill="white" d="M100 16 109 32 100 43 91 32Z"/>
+      <path d="M100 23 104 32 100 39 96 32Z"/>
+    </g>
+    <use href="#north" transform="translate(16 200) scale(.84 -.84)"/>
+    <path id="west" d="M7 102 31 90 49 102 31 114Z" stroke="white" stroke-width="3"/>
+    <use href="#west" transform="translate(200 0) scale(-1 1)"/>
+    <path fill="white" d="M19 102 31 97 41 102 31 107Z M181 102 169 97 159 102 169 107Z"/>
+    <g id="dial" stroke="white" stroke-width="4" fill="none" stroke-linecap="round">
+      <path d="M58.6 111A42 42 0 0 1 108.73 60.91"/>
+      <path d="M74.24 108A26 26 0 0 1 102.7 76.15"/>
+    </g>
+    <path id="fan" fill="white" d="M96 104 120 55 A54.56 54.56 0 0 1 144.5 79Z"/>
+    <path id="spark" fill="white" d="M133 88Q135 96 144 98Q135 100 133 107Q131 100 122 98Q131 96 133 88Z" />
+    <g id="scroll" transform="translate(100 126) rotate(-5) scale(.76 .7) translate(-100 -102)" stroke="black" stroke-width="4" stroke-linejoin="round">
+      <path d="M54 86Q98 92 148 84Q143 101 148 119Q101 112 54 118Z" fill="white"/>
+      <ellipse cx="54" cy="102" rx="10" ry="16" fill="white"/>
+      <ellipse cx="54" cy="102" rx="4.2" ry="8.5" stroke="none"/>
+      <path d="M137 84Q131 101 137 118" fill="none"/>
+      <path d="M90 113 80 139 93 131 101 139 105 111Z" fill="white"/>
+      <path d="M89 86Q96 101 90 117H108Q113 101 106 86Z" fill="white"/>
+    </g>
+  </g>
+</svg>
