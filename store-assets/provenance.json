@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "upstream": {
+    "repository": "https://github.com/coryshipit/store-assets",
+    "release": "v0.3.0",
+    "commit": "a2e1efdc5da37af6c7e7be203d590025ad9db27c",
+    "template_versions": {
+      "templates/store-rulebook.md.template": "1.8.0",
+      "microsoft-store/templates/asset-inventory.json.template": "1.0.0"
+    },
+    "evidence": "Tagged release build from this repository and full source commit; provenance was stamped in the archive staging copy, not the source tree."
+  },
+  "local_adaptations": [],
+  "upgrade_history": []
+}

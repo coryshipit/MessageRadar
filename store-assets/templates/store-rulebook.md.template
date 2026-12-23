@@ -1,0 +1,370 @@
+---
+template_version: 1.8.0
+---
+
+# {{PRODUCT_NAME}} Store Assets — Rules
+
+This document defines the required structure, naming rules, and content rules for the store assets of {{PRODUCT_NAME}} in this repository.
+
+It is generated from `templates/store-rulebook.md.template` with the project variables resolved. Per-submission values are supplied when a task begins. The process for preparing and promoting submissions lives in `store-assets-workflow.md`; this document defines what the files must look like.
+
+## 1. Placeholder policy
+
+This document is generated with the **project variables** resolved (product name, store, locale, current version).
+
+This rulebook manages updates to an existing {{STORE_DISPLAY_NAME}} listing. It does not support the application's first store submission; `current/` therefore always represents a previously published state.
+
+Per-submission values (`{{LOCALE}}`, `{{SUBMISSION_ID}}`, `{{APPLICATION_VERSION}}`, `{{PUBLICATION_DATE}}`, `{{STATUS}}`) have no value until a submission begins. In examples and file skeletons below, they appear as **literal `{{...}}` placeholders on purpose** — they are examples of what a file looks like, not values to resolve. Do not treat them as unresolved errors.
+
+## 2. Project facts
+
+- Product name: {{PRODUCT_NAME}}
+- Store platform: {{STORE_PLATFORM}} ({{STORE_DISPLAY_NAME}})
+- Default locale: {{DEFAULT_LOCALE}}
+- Current application version: {{CURRENT_APP_VERSION}}
+
+These are initialization facts. Before preparing an update, confirm the currently published version from the latest reliable application/store evidence; do not treat this original version as permanently current or rewrite historical records to match it.
+
+## 3. Standard structure
+
+```text
+store-assets/
+├── store-assets-workflow.md      # process spec
+├── README.md                     # static package overview
+├── checking.md                   # optional read-only checker usage and result meanings
+├── upgrading.md                  # source evidence and manual compare/merge procedure
+├── provenance.json               # installed upstream identity, adaptations, upgrade history
+├── {{RULEBOOK_FILE}}             # this document
+├── templates/                    # package-level template sources
+│   └── store-rulebook.md.template
+├── examples/
+│   ├── update-tasks.md            # fictional task and field examples; not live records
+│   ├── submission-history.md      # snapshot, resubmission, and time examples
+│   ├── logo-assets.md             # sourced listing Logo consumers and ownership
+│   ├── manual-upgrade.md          # fictional customized/unknown-origin upgrade
+│   └── session-handoff.md         # saved-state recovery and interface/customer language
+├── scripts/
+│   └── check-store-assets.mjs      # optional single-file Node.js checker; no dependencies
+├── {{STORE_PLATFORM}}/
+│   ├── asset-rules.md             # Microsoft-specific listing Logo roles and inventory rules
+│   ├── current/                  # live published assets, per locale
+│   ├── release-prep/             # draft assets, per locale
+│   ├── submissions/              # one record file per submission
+│   └── templates/                # includes Microsoft asset-inventory.json.template
+├── apple-app-store/              # reserved skeleton, future Adapter
+│   ├── current/
+│   ├── release-prep/
+│   ├── submissions/
+│   └── templates/
+└── google-play/                  # reserved skeleton, future Adapter
+    ├── current/
+    ├── release-prep/
+    ├── submissions/
+    └── templates/
+```
+
+The lifecycle directories are shared across store adapters; each adapter keeps its own fields, templates, and validation rules. Microsoft-specific asset rules and inventory templates apply only to `microsoft-store`. `apple-app-store/` and `google-play/` exist as **empty reserved skeletons** only — no rules for them are assumed until researched and verified.
+
+`current/`, `release-prep/`, and `submissions/` are created by first initialization; locale subfolders are created when a locale is actually used.
+
+The installed `provenance.json` records upstream evidence, local adaptations and upgrade history following `upgrading.md`. Preserve it when bringing in a newer kit. Its upstream template versions, this document's generation/local marker, toolkit release, application version and package version are distinct. Unknown original provenance remains unknown. Merge later template changes into this rulebook deliberately, preserving local extensions and generation evidence; do not regenerate over an existing customized document. Toolkit upgrades preserve every store's current/candidate/history files and leave any needed content migrations as separate work.
+
+For a fresh session, follow workflow §§1.3–1.4 before writing: establish ownership from all selected-store records and actual candidate/archive state, run applicable read-only checks, then read task-specific facts/assets. A chat handoff never replaces saved evidence. End editing tasks with consistent Open items/Review notes and a concise report under workflow §5; read-only tasks leave files unchanged. Interface-language mappings belong in existing Review notes with observed source/date and a canonical field/inventory reference. They do not change customer locales or duplicate listing copy. See `examples/session-handoff.md`.
+
+## 4. Directory responsibilities
+
+### `current/`
+
+Represents the live store state, organized per locale:
+
+```text
+current/<locale>/
+├── listing.md
+├── release-notes.md
+└── screenshots/
+    ├── source/
+    └── export/
+```
+
+- Must not be edited while preparing an update.
+- Must not be replaced until the user confirms the new submission is live.
+- If a newer publication is confirmed but promotion is unfinished, this remains the last archived baseline; report the archive gap instead of claiming it matches the latest live state.
+- Older published versions are preserved through retained Git history. Each submitted attempt also records its immutable commit/path reference; today's `current/` path is not a historical snapshot identifier.
+- Preparation-time status and version wording in archived files is historical context. Consult the associated submission record and events for current status; flag known stale wording in its Review notes. The local archive does not establish an independently verified backend match.
+
+### `release-prep/`
+
+Contains the complete candidate assets for one upcoming submission, per locale, mirroring `current/<locale>/` so publish is a tree-level replacement.
+
+```text
+release-prep/<locale>/
+├── listing.md
+├── release-notes.md
+└── screenshots/
+    ├── source/
+    └── export/
+```
+
+- Prepare updates only here, never in `current/`.
+- Only one active submission may exist for this store adapter. Do not begin another release preparation while a submission is `Draft`, `Submitted`, `In certification`, or `Action required`.
+- A preparation and its independent Draft record are one deliverable. Resume an existing task through its record; never create a second active record to continue it.
+- Inspect candidate content before copying. A candidate without a matching active record requires the workflow's recovery procedure; do not overwrite or delete it to start again.
+- Each affected locale must be a complete snapshot of the intended live state, including any removals.
+- The submission variables live in the submission record (in `submissions/`).
+- The status field tracks the whole flow; no per-folder naming needed.
+- Use the same tree whether the update is a new build or only listing metadata and screenshots.
+- For a listing-only update, preserve the confirmed application version and unrelated assets/release notes. Record the asset changes in the submission, without inventing an application release.
+
+### Microsoft Store Logo ownership
+
+For new/revised Logos, follow `microsoft-store/asset-rules.md` and `examples/logo-assets.md` at kit root. Add `asset-inventory.json` plus `logos/source/` and `logos/export/` under the affected locale or `shared/` in each state as needed. The Microsoft template is `microsoft-store/templates/asset-inventory.json.template`; it keeps unknown inputs explicit until resolved.
+
+The inventory binds each export to its source, role, language consumers, actual destination, dimensions/format, transparency declaration, generation method, requirements source/date, and visual review evidence. A shared repository file still has language-specific upload consumers. Preserve screenshot source/export conventions. Package icons remain application-project evidence, distinct from listing uploads.
+
+An affected shared tree is a complete candidate scope alongside the complete affected locale trees. Include it in Submitted files and every corresponding frozen attempt. Preserve unchanged shared consumers. On promotion, rebase only inventory `source`/`export` path prefixes from `release-prep/` to `current/`; the approved image/source bytes and original historical references stay intact. Existing projects without inventories require deliberate review and no automatic migration.
+
+### `submissions/`
+
+One record file per submission:
+
+```text
+submissions/<submission-id>.md
+```
+
+Records repository submission ID, date, released and candidate application versions, update type, new-package applicability/evidence, optional store-issued ID, locales, status, publication date, changes, file references, open items, and review notes. Git history preserves versions, so records do not duplicate all assets.
+
+The same record also holds numbered submission attempts and sourced events. Preserve these when a review returns for fixes or a later publication replaces `current/`. Keep the referenced commits reachable in retained application history; a hash written in Markdown alone does not retain a Git object.
+
+`Submission ID` identifies this repository record. A store-issued ID, if known, belongs in `Store submission ID`; never copy the local ID into that field as if it came from the store. The date in the filename is not evidence of actual submission.
+
+### `templates/`
+
+Two template locations, kept apart on purpose:
+
+- `templates/` (package level) — the template source that generates this rulebook. The package `README.md` is static, not generated.
+- `<STORE_PLATFORM>/templates/` — store-specific templates; Microsoft ships an asset inventory template. The file skeletons in §6 remain the required source for listing, release-notes, and submission-record formats.
+
+Use the §6 file skeletons instead of inventing a new structure.
+
+## 5. Naming rules
+
+- Directories: lowercase `kebab-case` (`store-assets`, `microsoft-store`, `release-prep`); locales use official codes (`en-US`, `zh-CN`).
+- Markdown files: short lowercase `kebab-case` names (`listing.md`, `release-notes.md`, `2026-08-04-listing-refresh.md`).
+- Every level-1 heading includes the product name:
+  - `# {{PRODUCT_NAME}} Microsoft Store Listing — {{LOCALE}}`
+  - `# {{PRODUCT_NAME}} Microsoft Store Release Notes — {{LOCALE}}`
+  - `# {{PRODUCT_NAME}} Microsoft Store Submission — {{SUBMISSION_ID}}`
+- Screenshots: two-digit order + semantic lowercase `kebab-case`, no spaces, no version words (`final`, `new`, `latest`):
+
+  ```text
+  01-primary-value.png
+  02-core-workflow.png
+  ```
+
+  Editable files go in `<state>/<locale>/screenshots/source/`; upload-ready files in `<state>/<locale>/screenshots/export/`, where `<state>` is `current` or `release-prep`.
+
+- Listing Logo source/export files use semantic lowercase kebab-case names in the inventory's owned `logos/source/` and `logos/export/` directories. Generate only derivatives with confirmed consumers; do not infer a size matrix from Windows package icons.
+
+## 6. Required file contents
+
+### `current/<locale>/listing.md` and `release-prep/<locale>/listing.md`
+
+```markdown
+# {{PRODUCT_NAME}} Microsoft Store Listing — {{LOCALE}}
+
+Last reviewed:
+Application version:
+Listing status:
+
+## Short description
+
+## Product description
+
+## Product features
+
+1.
+
+## Keywords
+
+-
+
+## Screenshot titles
+
+1.
+2.
+3.
+4.
+
+## Review notes
+```
+
+### `current/<locale>/release-notes.md` and `release-prep/<locale>/release-notes.md`
+
+```markdown
+# {{PRODUCT_NAME}} Microsoft Store Release Notes — {{LOCALE}}
+
+## {{APPLICATION_VERSION}}
+
+-
+```
+
+### `submissions/<submission-id>.md` ({{STORE_PLATFORM}})
+
+```markdown
+# {{PRODUCT_NAME}} Microsoft Store Submission — {{SUBMISSION_ID}}
+
+Submission ID:
+Draft created date:
+Submission date:
+Released application version:
+Application version:
+Update type:
+New package version:
+Package evidence:
+Store submission ID:
+Locales:
+Status:
+Publication date:
+Publication confirmed date:
+
+## Changes
+
+## Submitted files
+
+## Submission attempts
+
+## Events
+
+## Open items
+
+## Certification result
+
+## Review notes
+```
+
+Field rules for a new or resumed preparation:
+
+- `Update type`: `listing-only` for store content/assets without a new application package; `package-update` for a new package, including a mixed package-and-listing update. These labels are local workflow terms.
+- `Released application version`: confirmed published baseline when preparation begins; retain it after publication. `Application version` identifies this submission's target. Preserve ambiguous or overwritten legacy values and explain available evidence and uncertainty in Review notes; do not infer history.
+- `Application version`: same released version for `listing-only`; the confirmed application-project target or `Pending — <reason>` for `package-update`.
+- `New package version` and `Package evidence`: `Not applicable` for `listing-only`; actual package version and application-project evidence references for `package-update`, or `Pending — <reason>` during incomplete preparation. These fields concern the new package, not whether the already published app has a package.
+- Package evidence identifies the relevant artifact/build/QA sources without copying binaries, credentials, or signing material here. Product version, package version, toolkit release, and this rulebook's template version are distinct values.
+- `Store submission ID`: the actual external ID when known; otherwise `Pending — not reported by the store`. Lack of an external ID alone does not prevent preparation or readiness.
+- `Draft created date`: known date this local record was created, derived from its draft-created event. Do not use it as a store date or as proof of when an orphan candidate was originally prepared.
+- `Submission date`: known occurrence date of the latest actual submitted attempt; leave empty before submission or if that attempt's date is unknown. Earlier dates remain in Events.
+- `Publication date`: evidenced platform publication date only. `Publication confirmed date`: date explicit user go-live confirmation was received. Published status with an empty platform date is valid when only confirmation is known.
+- `Submitted files`: label paths as candidate files while Draft; list their intended roles and planned additions/removals. A path is not proof that it was uploaded, reviewed, or approved.
+- For checkable file references, use one bullet with a backtick-quoted kit-relative path or Markdown link per path; a directory reference explicitly includes descendants. Bare legacy paths without spaces are also recognized. Unstructured prose requires review. Snapshot paths below remain relative to the application Git root, not this record or the kit.
+- `Open items`: list missing facts, incomplete candidate files, checks, and user decisions with the affected action. Use `None` only when no open items remain.
+
+Do not carry literal `{{...}}` tokens into an actual submission or listing. Use the allowed pending values for unknown facts and `Not applicable` only when the task type makes a field inapplicable. A package-update cannot pass readiness with pending target version or package evidence; a listing-only update is not blocked by absent new-package fields marked not applicable.
+
+Older records may use free-text labels such as `new version` or `listing refresh` and omit the new fields. Preserve historical records. When resuming an old preparation, establish its actual type from confirmed intent/evidence, retain the old label in Review notes if changing it, and add only known facts or explicit gaps. Never infer a new package from the old label alone. See `examples/update-tasks.md` in the package root for fictional examples.
+
+### Submission attempt format
+
+Under `Submission attempts`, add an entry only for an approved snapshot or a reported actual submission whose snapshot is still pending. Use increasing local attempt numbers. A prepared entry alone does not prove upload/submission. For an ordinary incomplete Draft this section can say `None — not frozen or submitted`.
+
+```text
+### Attempt 1
+Snapshot commit:
+Snapshot paths:
+-
+Approval source:
+Snapshot verification:
+Verified at:
+```
+
+- `Snapshot commit`: the full commit object ID resolved from the application's Git repository; otherwise `Pending — <reason>`. Do not fix its length to one Git hash algorithm. Store the resolved ID rather than HEAD, a branch/tag name, or an abbreviation.
+- `Snapshot paths`: literal, forward-slash, repository-root-relative paths at that commit covering complete affected candidate trees. They must not escape that repository. For pending/unlocated historical assets, state the gap instead of inventing paths. Current working paths are useful navigation only.
+- `Approval source`: reference the actual approval and its scope; use `Pending — <reason>` when evidence of earlier approval is unavailable. Do not manufacture an approval to document an already reported store action.
+- `Snapshot verification`: `Verified` or `Pending — <reason>`, covering commit/path/content availability and the match to approved content. `Verified at` is the actual verification time, or `Unknown` if not verified. A historical verification is not a promise that objects will remain available forever; reverify on use.
+- A snapshot covers the recorded repository assets, not an external package artifact merely referenced by filename. Keep package/build/hash evidence separate and truthful.
+- Do not replace a submitted attempt's snapshot when fixing assets. Add the next attempt; retain earlier entries. Corrections must preserve the prior value and evidence of what changed.
+
+### Event format and time semantics
+
+Under `Events`, use increasing event IDs. Add a draft-created event when creating a new record; do not prefill events for actions that have not happened.
+
+```text
+### Event 1
+Event: draft-created
+Attempt: Not applicable
+Occurred at:
+Occurred timezone:
+Observed at:
+Recorded at:
+Source:
+Notes:
+```
+
+- `Event`: `draft-created`, `submitted`, `status-observed`, `draft-reopened`, `platform-published`, `go-live-confirmed`, `promoted`, or `correction`. `draft-reopened` records the local return to Draft for confirmed review fixes, with its authorization/source; it is not a store verdict. Record observed status and any external ID in Notes where relevant; do not invent intermediate events.
+- For a machine-readable `status-observed` event, write `Notes: Status: In certification; source limitations` using the actual reported status. Unstructured older notes remain reviewable evidence; do not rewrite them to imply an unobserved transition.
+- `Attempt`: the relevant local attempt number; `Not applicable` for record-level events; `Unknown` only when the association itself is not established and is listed as an open item.
+- `Occurred at`: when the action actually happened, as supported by the source. Use an ISO 8601 timestamp with explicit UTC offset, a date-only `YYYY-MM-DD` if that is the known precision, or `Unknown`.
+- `Occurred timezone`: timezone/UTC offset for a date-only occurrence when known, or `Unknown`; full timestamps already carry their offset. Never turn a known date into midnight or assume a source's timezone.
+- `Observed at`: when the event information was received/observed. `Recorded at`: when this entry was written. Preserve their different meanings, known precision, and offsets; allow `Unknown` for unavailable earlier observations. Current recording time is known, not evidence of an unknown occurrence time.
+- `Source`: a verifiable file/report reference or a concise dated user-report/approval reference. State when this is user-reported rather than independently observed. Do not copy private conversation or credentials into records.
+- `Notes`: reported status/scope, precision or evidence limitations, and correction references as applicable. A correction identifies its earlier entry, old/new values, and reason; retain the original evidence.
+
+Summary dates derive from these events, in the timezone of the evidenced date; observation/recording dates never fill unknown platform/submission occurrence dates. `go-live-confirmed` records receipt of explicit user confirmation, not an inferred earlier publication time. A later correction can clarify a summary without rewriting the earlier evidence.
+
+For legacy records, do not silently reinterpret `Submission date` or `Publication date`: the latter may previously have meant user confirmation. Preserve the old value and explain its known/unknown meaning in Review notes, then add evidence/correction events as facts become available. Missing history stays an open item; a convenient current snapshot must not be labeled as the past submitted assets. See `examples/submission-history.md` in the package root.
+
+## 7. Content accuracy rules
+
+Write and update claims only against verifiable sources: PRD, released application behavior, release notes, QA, approved screenshots, and confirmed user decisions. Never advertise:
+
+- unreleased features
+- unsupported formats or platforms
+- unimplemented AI or agent integrations
+- privacy guarantees outside the application's control
+- performance claims without evidence
+
+Unverifiable claims are flagged for review, not silently kept. No invented marketing copy, legal claims, prices, release dates, or capabilities.
+
+For a package-update Draft, copy may describe confirmed implemented target behavior while package evidence is still pending, but it must remain a candidate with that readiness gap. Product plans alone are not implementation evidence. A listing-only update describes the already released application; neither task permits unverified claims to be presented as ready or live.
+
+## 8. Security rules
+
+Never store in the repository:
+
+- store account passwords, API keys, or recovery codes
+- signing certificates or payment information
+- secret environment variables
+- private documents or personal identification
+- unredacted account screenshots or private user data
+
+Screenshots containing personal names, account information, private paths, or confidential documents must be redacted before commit.
+
+## 9. Ready-for-submission checklist
+
+A release preparation is ready only when:
+
+- [ ] The candidate has its own record, ID, confirmed task type, affected locales, and change scope; there is no conflicting active submission or unowned candidate content.
+- [ ] Released/candidate application versions and new-package fields follow the task-type rules above; no version or evidence is invented.
+- [ ] For `package-update`, target version, exact package version, and relevant package/build/QA evidence are known and reviewed; for `listing-only`, new-package fields are `Not applicable`.
+- [ ] Each affected locale is a complete intended snapshot; unchanged files are preserved and planned additions/removals are recorded.
+- [ ] Candidate file references exist and match the record's scope; required open items are resolved, with any unverified external result stated explicitly.
+- [ ] Required listing fields are complete.
+- [ ] Listing-only copy matches the released product; package-update copy matches verified target-package behavior, with no speculative features.
+- [ ] Keywords are relevant, not over-repeated.
+- [ ] Release notes present when required; a listing-only update preserves existing application release notes without inventing a new release.
+- [ ] Screenshots are final and upload-ready.
+- [ ] New/revised Logos have a complete inventory, verified package/product/device applicability, source provenance, named upload fields and language consumers, and reviewed source/export files; unresolved legacy Logo mappings remain visible gaps.
+- [ ] Logo technical checks and visual approval are reviewed separately. PNG headers do not prove alpha/background appearance, upload success, or that a live rendering problem is resolved.
+- [ ] Shared sources/exports and their inventories are included in complete candidate/snapshot scopes; all consumers of changed shared exports are in the record's Locales.
+- [ ] Screenshot order is confirmed.
+- [ ] Filenames follow the naming rules in §5.
+- [ ] No unsupported feature is advertised.
+- [ ] No sensitive information included.
+- [ ] Store-specific requirements checked.
+- [ ] User has reviewed the final package.
+- [ ] Before submission handoff, the approved complete candidate is bound to a verified full commit/path snapshot in its attempt; preparation alone is not an actual submitted event.
+- [ ] Event sources and time meanings are explicit; unknown external times and unsupported legacy interpretations remain unknown. A source field alone does not prove external publication.
+
+The optional `scripts/check-store-assets.mjs` reports structural errors, review items, and informational findings using this format. Its command/runtime/exit-code contract lives in `checking.md` at package root. It never repairs files or proves external facts; a zero exit code does not replace this checklist. Unsupported legacy/custom formats require deliberate review.
+
+---
+
+Generated by Store Assets from `templates/store-rulebook.md.template` (version {{TEMPLATE_VERSION}}). This records initial generation; later upstream/local changes are merged deliberately and recorded in `provenance.json`. Preserve local rules and truthful version evidence; follow `upgrading.md` rather than regenerating over this document.
