@@ -75,6 +75,9 @@ L["SETTINGS_IMPORT_TT"] = "粘贴配置字符串以覆盖当前角色的关键�
 L["UI_TAB_CHAT"] = "聊天信息";
 L["UI_TAB_COMBAT"] = "战斗信息";
 
+L["SETTINGS_DEATH_ALERT_PAGE"] = "副本死亡提醒";
+L["UI_DEATH_ALERT_MOVED"] = "|cFF00FF00MessageRadar|r: 原「战斗信息」相关功能已移到设置中的「副本死亡提醒」。";
+
 L["UI_COMBAT_DEATH_ALERT"] = "死亡提醒 (只在副本内生效)";
 L["UI_COMBAT_DEATH_TITLE"] = "死亡提醒";
 L["UI_COMBAT_DEATH_FIVE_PLAYER"] = "五人地下城";

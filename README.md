@@ -1,6 +1,6 @@
 # MessageRadar
 
-MessageRadar 1.4.1 is a World of Warcraft chat monitoring addon. It is based on CChatNotifier and uses flexible matching rules and shareable configuration strings to help players find the messages they care about. The current version still includes the released instance death alerts. A later version will remove that feature.
+MessageRadar 1.5.0 is a World of Warcraft chat monitoring addon. It is based on CChatNotifier and uses flexible matching rules and shareable configuration strings to help players find the messages they care about. The current version still includes the released instance death alerts. A later version will remove that feature.
 
 ## Supported clients
 
@@ -20,7 +20,7 @@ The current build supports these interface numbers:
 
 ## In-game use
 
-- `/mr` opens the main window. It has Chat and Combat tabs.
+- `/mr` opens the main window. It shows the chat keyword list. Dungeon death alerts are in the settings subpage.
 - `/mrframe` lists chat windows.
 - The minimap button also opens the main window and can be hidden in settings.
 - Settings can change the alert sound, notification tab, notification format, and configuration import or export.
@@ -52,7 +52,7 @@ Development and testing notes are in the [technical notes](docs/tech-stack.md) a
 
 ## 中文
 
-MessageRadar 1.4.1 是《魔兽世界》聊天监控插件。它基于 CChatNotifier 开发，用更灵活的匹配规则和可分享的配置字符串，帮助玩家从大量聊天信息中找到自己关注的内容。当前版本仍包含已发布的副本死亡提醒。后续版本会移除该功能。
+MessageRadar 1.5.0 是《魔兽世界》聊天监控插件。它基于 CChatNotifier 开发，用更灵活的匹配规则和可分享的配置字符串，帮助玩家从大量聊天信息中找到自己关注的内容。当前版本仍包含已发布的副本死亡提醒。后续版本会移除该功能。
 
 ### 支持的客户端
 
@@ -72,7 +72,7 @@ MessageRadar 1.4.1 是《魔兽世界》聊天监控插件。它基于 CChatNoti
 
 ### 游戏内使用
 
-- `/mr` 打开主界面。主界面包含「聊天信息」和「战斗信息」两个标签页。
+- `/mr` 打开主界面，显示聊天关键词列表。副本死亡提醒在设置里的「副本死亡提醒」子页。
 - `/mrframe` 查看聊天窗口。
 - 小地图按钮也可打开主界面，并可在设置中隐藏。
 - 设置中可以调整提示音、通知频道、通知格式，以及导入或导出配置。

@@ -69,6 +69,9 @@ L["SETTINGS_IMPORT_TT"] = "Paste a configuration string to overwrite current set
 L["UI_TAB_CHAT"] = "Chat";
 L["UI_TAB_COMBAT"] = "Combat";
 
+L["SETTINGS_DEATH_ALERT_PAGE"] = "Dungeon Death Alerts";
+L["UI_DEATH_ALERT_MOVED"] = '|cFF00FF00MessageRadar|r: Features from the Combat tab have moved to Settings, under "Dungeon Death Alerts".';
+
 L["UI_COMBAT_DEATH_ALERT"] = "Death Alert (Dungeon/Raid only)";
 L["UI_COMBAT_DEATH_TITLE"] = "Death Alerts";
 L["UI_COMBAT_DEATH_FIVE_PLAYER"] = "5-player dungeons";
