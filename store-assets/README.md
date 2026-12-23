@@ -9,6 +9,8 @@ It is not a store backend, GUI, ASO platform, or auto-upload service. It standar
 1. Copy this folder into your application repository as `store-assets/` (it ships named `store-assets/`, so a direct copy needs no renaming). Each application project uses one independent `store-assets/` work package.
 2. Ask an agent to read `store-assets-workflow.md` before initializing or doing store work.
 3. Store Assets currently manages updates to an existing Microsoft Store listing. For a new application that has not yet been published, keep the work package in the project but complete the first store submission outside this workflow.
+
+This project copy also has a local CurseForge file-update workflow. It is not part of the upstream kit. Read [curseforge/workflow.md](curseforge/workflow.md) before preparing an addon file for a project that has already been uploaded. It does not upload, call the CurseForge API, or reuse the Microsoft Store checker. The v1.4.1 upload happened outside that workflow.
 4. After a Microsoft Store version is live, the agent reads the rule template, confirms project facts (product name, default locale, current app version), and generates the rulebook `<PRODUCT_NAME>-store-assets.md`. Every later task then starts from the rulebook.
 
 For an initialized project, ask to prepare either a **listing-only update** (copy, screenshots, or Logos without a new package) or a **package update** (also used when a new package and listing changes ship together). A listing-only update keeps the confirmed published application version; no new package version is needed. Both tasks produce a complete candidate and an independent Draft record. Missing package evidence for a package update is recorded as pending and blocks readiness, rather than being invented.
@@ -57,7 +59,8 @@ store-assets/
 │   ├── submissions/              # one record file per submission
 │   └── templates/                # asset-inventory.json.template
 ├── apple-app-store/              # reserved skeleton (future adapter)
-└── google-play/                  # reserved skeleton (future adapter)
+├── google-play/                  # reserved skeleton (future adapter)
+└── curseforge/                   # local adaptation in this project; not an upstream adapter
 ```
 
 The kit ships this static `README.md`, the workflow, checking guide/script, templates, fictional examples, and store folders. It ships no repository development files (`AGENTS.md`, `docs/`, or `tests/`). The rulebook is created by the first run; until then the workflow and template supply the executable process and rules. Examples illustrate those rules and are never copied into a live submission as facts.
