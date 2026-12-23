@@ -72,10 +72,6 @@ function _addon:SetupSettings()
     settings:Setup(MessageRadar_settings, DEFAULTSETTINGS, nil, [[Interface\AddOns\MessageRadar\img\logos]], 192, 48, nil, 16);
     settings:SetAfterSaveCallback(AfterSettingsChange);
 
-    settings:MakeHeading(L["SETTINGS_HEAD_GENERAL"]);
-    
-
-
     -- 修改聊天窗口下拉菜单的创建方式
     settings:MakeDropdown("chatFrame", L["SETTINGS_CHATFRAME"], L["SETTINGS_CHATFRAME_TT"], 100, function() 
         local chatWindows = {};
@@ -138,6 +134,7 @@ function _addon:SetupSettings()
     local antispam = settings:MakeSliderOption("antiSpamWindow", L["Anti-spam Interval"], L["Time window to suppress repeated notifications (seconds)"], 0, 60, 1, row)
     settings:MakeCheckboxOption("showMinimapButton", L["SETTINGS_MINIMAP"], L["SETTINGS_MINIMAP_TT"], row);
 
+    settings:BeginSubPage(L["SETTINGS_HEAD_FORMAT"]);
     settings:MakeHeading(L["SETTINGS_HEAD_FORMAT"]);
     settings:MakeStringRow(L["SETTINGS_FORMAT_DESC"], "LEFT");
 
@@ -182,4 +179,87 @@ function _addon:SetupSettings()
     local spacer = CreateFrame("Frame", nil, row);
     spacer:SetSize(40, 10);
     row:AddElement(spacer, 40);
+
+    if _addon:HasDeathAlerts() then
+        if MessageRadar_settings.combatDeathAlert == nil then
+            MessageRadar_settings.combatDeathAlert = true;
+        end
+        if MessageRadar_settings.combatRoleScope == nil then
+            MessageRadar_settings.combatRoleScope = "BOTH";
+        end
+        if MessageRadar_settings.combatFontSize == nil then
+            MessageRadar_settings.combatFontSize = 24;
+        end
+
+        settings:BeginSubPage(L["SETTINGS_DEATH_ALERT_PAGE"]);
+        settings:MakeHeading(L["SETTINGS_DEATH_ALERT_PAGE"]);
+
+        local isForever = _addon:IsForever();
+        local fivePlayer = settings:MakeCheckboxOption("combatDeathAlert",
+            L[isForever and "UI_COMBAT_DEATH_FIVE_PLAYER" or "UI_ENABLE"]);
+        fivePlayer:HookScript("OnClick", function()
+            _addon:UpdateAddonState();
+        end);
+
+        local raid;
+        if isForever then
+            raid = settings:MakeCheckboxOption("combatRaidDeathAlert", L["UI_COMBAT_DEATH_RAID"], L["UI_COMBAT_DEATH_RAID_TT"]);
+            raid:HookScript("OnClick", function()
+                _addon:UpdateAddonState();
+            end);
+        end
+
+        local role = settings:MakeDropdown("combatRoleScope", L["UI_COMBAT_ROLE_SCOPE"], nil, 120, function()
+            return {
+                BOTH = L["UI_COMBAT_ROLE_BOTH"],
+                TANK = L["UI_COMBAT_ROLE_TANK"],
+                HEALER = L["UI_COMBAT_ROLE_HEALER"],
+            };
+        end, 100);
+
+        local fontRow = settings:MakeSettingsRow(nil, 50);
+        local font = CreateFrame("Slider", "MRDeathAlertFontSlider", fontRow, "OptionsSliderTemplate, BackdropTemplate");
+        font:SetPoint("LEFT", 0, -4);
+        font:SetMinMaxValues(12, 48);
+        font:SetValueStep(1);
+        font:SetObeyStepOnDrag(true);
+        font:SetWidth(180);
+        font:SetBackdrop({
+            bgFile = "Interface\\Buttons\\UI-SliderBar-Background",
+            edgeFile = "Interface\\Buttons\\UI-SliderBar-Border",
+            tile = true, tileSize = 8, edgeSize = 8,
+            insets = { left = 3, right = 3, top = 6, bottom = 6 }
+        });
+        _G[font:GetName() .. "Text"]:SetText(L["UI_FONT_SIZE"]);
+        _G[font:GetName() .. "Low"]:SetText("12");
+        _G[font:GetName() .. "High"]:SetText("48");
+        font.valueText = fontRow:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall");
+        font.valueText:SetPoint("TOP", font, "BOTTOM", 0, -2);
+        font:SetScript("OnValueChanged", function(self, value)
+            local val = math.floor(value);
+            self.valueText:SetText(val);
+            if MessageRadar_settings then
+                MessageRadar_settings.combatFontSize = val;
+            end
+            _addon:UpdateAddonState();
+        end);
+        function font:RefreshState()
+            local fontSize = (MessageRadar_settings and MessageRadar_settings.combatFontSize) or 24;
+            self:SetValue(fontSize);
+            self.valueText:SetText(fontSize);
+        end
+        font:RefreshState();
+
+        function _addon:RefreshDeathAlertSettings()
+            fivePlayer:RefreshState();
+            if raid then
+                raid:RefreshState();
+            end
+            role:RefreshState();
+            font:RefreshState();
+        end
+    else
+        function _addon:RefreshDeathAlertSettings()
+        end
+    end
 end

@@ -9,16 +9,18 @@ MessageRadar 使用 Lua，在《魔兽世界》客户端的插件运行环境中
 | [MessageRadar.toc](../MessageRadar.toc) | 客户端接口号、插件版本、角色存档变量和脚本加载顺序 |
 | [main.lua](../main.lua) | 初始化、聊天与战斗事件、规则匹配、通知、命令和配置导入导出 |
 | [settings.lua](../settings.lua) | 默认设置、存档缺省值和游戏内设置面板 |
-| [UI/](../UI/) | 主窗口、聊天与战斗标签页、操作回调和小地图入口 |
+| [UI/](../UI/) | 主窗口、聊天页、操作回调和小地图入口 |
 | [i18n/](../i18n/) | 语言选择与中英文文案 |
 | [img/](../img/) | 游戏内使用的 BLP、TGA 等纹理 |
 | [libs/](../libs/) | 依赖库和通用设置面板构建器 |
-| [docs/](./) | 项目文档。后续 UI 设计稿和评审截图可放在此目录下的 `ui/` |
+| [docs/](./) | 项目文档。长期规则见 [design-baseline.md](design-baseline.md)，已发布界面见 [current-state-map.md](current-state-map.md)，这次调整见 [ui-optimization.md](ui-optimization.md)。后续设计稿和评审截图可放在此目录下的 `ui/` |
 | [scripts/build.ps1](../scripts/build.ps1) | 从仓库源码生成可直接安装的测试目录，或生成发布用 ZIP |
 | `dist/MessageRadar/` | 本地构建产物，由 Git 忽略 |
 | `reference/` | 本地对照用的插件版本快照，由根目录 Git 忽略规则排除 |
 
 `.toc` 先加载依赖库和翻译，再加载入口、设置和 UI。主窗口由 `UI/MainUI.lua` 创建，`UI/MainUI_functions.lua` 在其后绑定按钮操作和列表刷新。新增运行时脚本时，在 `.toc` 中按依赖顺序登记。
+
+设置面板由 `libs/SettingsCreator.lua` 注册主画布。v1.5.0 起，通知格式和副本死亡提醒使用各自的子页画布；没有子页接口时退回主页底部。子页控件不进入主页的输入列表，也不挂会清空整张设置表的默认回调。
 
 ## 事件、存档与依赖
 
