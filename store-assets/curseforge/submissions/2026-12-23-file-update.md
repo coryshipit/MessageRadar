@@ -27,7 +27,17 @@ CurseForge 文件 ID: 待确认 — 网站尚未给出
 
 ## 上传尝试
 
-无 — 尚未冻结或上传
+### 尝试 1
+
+状态: 尚未上传
+说明快照: fdcf29b19bcb873eb55c18d02868e4d5869ea12d
+说明路径:
+- store-assets/curseforge/release-prep/changelog.md
+- store-assets/curseforge/release-prep/file-facts.md
+- store-assets/curseforge/release-prep/version-marks.md
+- store-assets/curseforge/submissions/2026-12-23-file-update.md
+
+快照覆盖说明和记录，不覆盖 zip 字节。zip 以 sha256 cdd33f8fc5f73c3c77c4951e3b2c6cb6e62e3ada6538612dedc0b846627df98a 为准。
 
 ## 事件
 
@@ -47,7 +57,7 @@ CurseForge 文件 ID: 待确认 — 网站尚未给出
 - 待确认 — v1.4.1 是否仍是 CurseForge 当前公开文件
 - 待确认 — 文件页游戏版本勾选
 - 待确认 — release 类型
-- 待确认 — 说明快照的 Git 提交。准备文件写入后才会产生
+- 说明快照：fdcf29b19bcb873eb55c18d02868e4d5869ea12d
 
 ## 文件处理结果
 
