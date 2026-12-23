@@ -20,6 +20,8 @@ node scripts/check-store-assets.mjs --root . --store microsoft-store --json
 
 Always select the copied work-package root explicitly. The root must contain its static README, workflow, and rulebook template. Apple/Google are reserved adapters; selecting them returns an input error. The checker neither interprets their schemas nor scans their content.
 
+`curseforge/` is a local adaptation and is also outside this checker. `--store curseforge` is an unsupported adapter and returns an input error. Use the manual checks in `curseforge/workflow.md`. A Microsoft Store result says nothing about a CurseForge zip, and a CurseForge file-processor result says nothing about Microsoft Store readiness.
+
 ## Results
 
 | Finding | Meaning |

@@ -52,5 +52,5 @@ powershell -NoProfile -File scripts/build.ps1 -Release
 
 ## 版本与发布
 
-开发和测试使用未压缩的 `MessageRadar/` 目录。正式发布前核对 `.toc` 的版本与接口号、Git 标签和游戏内验证结果。自动部署和正式发布渠道待定。
+开发和测试使用未压缩的 `MessageRadar/` 目录。正式发布前核对 `.toc` 的版本与接口号、Git 标签和游戏内验证结果。没有自动部署。CurseForge 上的后续文件更新按 [store-assets/curseforge/workflow.md](../store-assets/curseforge/workflow.md) 在仓库里准备，再由人在 CurseForge 网站上传。
 
