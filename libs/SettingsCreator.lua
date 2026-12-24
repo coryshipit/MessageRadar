@@ -140,7 +140,8 @@ function settings:Setup(savedVarTable, defaultSettings, customName, logoPath, lw
         logo:SetPoint(la, settings, la, lx, ly);
         logo:SetTexture (logoPath);
         logo:SetSize(lw, lh);
-        rowOffset = lh;
+        -- The first row starts below the full banner, including its top inset.
+        rowOffset = lh - ly;
     end
 end
 

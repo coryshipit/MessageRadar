@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" role="img" aria-labelledby="title">
+  <title id="title">MessageRadar · C1.2 居中卷轴 · 启用</title>
+  <!-- The central 90% of the texture maps to a 20-unit minimap icon. -->
+  <g transform="translate(10 10) scale(9)" stroke-linejoin="round">
+    <g transform="rotate(-45 10 10)" stroke="#452815">
+      <path fill="#F2E0B5" stroke-width=".86"
+            d="M3.1 5.6Q10 6.55 17.85 5.35Q18.55 5.25 18.32 6Q17.3 10 18.32 14Q18.55 14.75 17.85 14.65Q10 13.45 3.1 14.4Z"/>
+      <path fill="#D7B77E" stroke="none"
+            d="M3.1 11.7Q10 10.85 17.5 11.85L17.91 14.2Q10 13.05 3.1 13.96Z"/>
+      <ellipse cx="3.1" cy="10" rx="2.5" ry="4.4" fill="#E9D5A5" stroke-width=".75"/>
+      <ellipse cx="2.97" cy="10" rx="1.12" ry="2.65" fill="#6D4222" stroke="none"/>
+      <!-- The band, seal and fork share the same axis in the scroll's local coordinates. -->
+      <g id="ribbon" transform="translate(11.68 10)" fill="#BF3F3E" stroke="#591B21">
+        <path d="M-1.75 -4Q0 -4.45 1.75 -4V2L2.25 6.65L0 5.25L-2.25 6.65L-1.75 2Z" stroke-width=".8"/>
+        <circle r="3.12" stroke-width="1"/>
+        <path transform="rotate(45)" d="M-2.08 -.05A2.12 2.12 0 0 1 .8 -2.01" stroke="#DB6052" stroke-width=".85" stroke-linecap="round" fill="none"/>
+      </g>
+    </g>
+  </g>
+</svg>

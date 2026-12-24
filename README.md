@@ -1,6 +1,6 @@
 # MessageRadar
 
-MessageRadar 1.5.0 is a World of Warcraft chat monitoring addon. It is based on CChatNotifier and uses flexible matching rules and shareable configuration strings to help players find the messages they care about.
+MessageRadar 1.5.1 is a World of Warcraft chat monitoring addon. It is based on CChatNotifier and uses flexible matching rules and shareable configuration strings to help players find the messages they care about.
 
 ## Supported clients
 
@@ -49,7 +49,7 @@ Development and testing notes are in the [technical notes](docs/tech-stack.md) a
 
 ## 中文
 
-MessageRadar 1.5.0 是《魔兽世界》聊天监控插件。它基于 CChatNotifier 开发，用更灵活的匹配规则和可分享的配置字符串，帮助玩家从大量聊天信息中找到自己关注的内容。
+MessageRadar 1.5.1 是《魔兽世界》聊天监控插件。它基于 CChatNotifier 开发，用更灵活的匹配规则和可分享的配置字符串，帮助玩家从大量聊天信息中找到自己关注的内容。
 
 ### 支持的客户端
 

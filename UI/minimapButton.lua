@@ -23,9 +23,8 @@ mmicon.overlay:SetHeight(53);
 mmicon.overlay:SetTexture([[Interface\Minimap\MiniMap-TrackingBorder]]);
 mmicon.overlay:SetPoint("TOPLEFT", 0,0);
 mmicon.icon = mmicon:CreateTexture(nil, "BACKGROUND");
-mmicon.icon:SetWidth(20);
-mmicon.icon:SetHeight(20);
-mmicon.icon:SetTexture([[Interface\AddOns\MessageRadar\img\logo]]);
+mmicon.icon:SetSize(20, 20);
+mmicon.icon:SetTexture([[Interface\AddOns\MessageRadar\img\logo-mini]]);
 mmicon.icon:SetTexCoord(0.05, 0.95, 0.05, 0.95);
 mmicon.icon:SetPoint("CENTER",0,1);
 
@@ -91,9 +90,9 @@ end
 --- Update texture to reflect state
 function _addon:MinimapButtonUpdate()
     if MessageRadar_settings.isActive then
-        mmicon.icon:SetTexture([[Interface\AddOns\MessageRadar\img\logo]]);
+        mmicon.icon:SetTexture([[Interface\AddOns\MessageRadar\img\logo-mini]]);
     else
-        mmicon.icon:SetTexture([[Interface\AddOns\MessageRadar\img\logoo]]);
+        mmicon.icon:SetTexture([[Interface\AddOns\MessageRadar\img\logo-mini-off]]);
     end
     if MessageRadar_settings.showMinimapButton then
         mmicon:Show();

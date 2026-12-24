@@ -69,7 +69,7 @@ function _addon:SetupSettings()
     end
         
     local settings = _addon:GetSettingsBuilder();
-    settings:Setup(MessageRadar_settings, DEFAULTSETTINGS, nil, [[Interface\AddOns\MessageRadar\img\logos]], 192, 48, nil, 16);
+    settings:Setup(MessageRadar_settings, DEFAULTSETTINGS, nil, [[Interface\AddOns\MessageRadar\img\logos]], 216, 54, nil, 16, -8);
     settings:SetAfterSaveCallback(AfterSettingsChange);
 
     -- 修改聊天窗口下拉菜单的创建方式

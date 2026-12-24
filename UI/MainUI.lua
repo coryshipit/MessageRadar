@@ -8,7 +8,6 @@ local HEIGHT_NO_CONTENT = 100;
 
 -- Main frame
 local frame = CreateFrame("Frame", "MRUI_MainUI", UIParent, "ButtonFrameTemplate");
-local portrait = frame.portrait or frame.PortraitContainer.portrait;
 local titleText = frame.TitleText or frame.TitleContainer.TitleText;
 frame:SetPoint("CENTER", 0, 0);
 frame:SetWidth(400);
@@ -18,10 +17,30 @@ frame:SetClampedToScreen(true);
 frame:SetMovable(true);
 frame:EnableMouse(true);
 titleText:SetText(_addonName);
-portrait:SetTexture([[Interface\AddOns\MessageRadar\img\logo]]);
 frame:Hide();
 
 ButtonFrameTemplate_HideButtonBar(frame);
+
+-- The wings extend beyond the native portrait mask and the window bounds.
+local logoX, logoY = -13, 16;
+ButtonFrameTemplate_HidePortrait(frame);
+
+-- Raise the template's top anchor so the descender in "MessageRadar" clears the border.
+do
+    local point, relativeTo, relativePoint, x, y = titleText:GetPoint(1);
+    titleText:SetPoint(point, relativeTo, relativePoint, x, y + 3);
+end
+
+local logoLayer = CreateFrame("Frame", nil, frame);
+logoLayer:SetSize(75, 75);
+logoLayer:SetPoint("TOPLEFT", frame, "TOPLEFT", logoX, logoY);
+if frame.NineSlice then
+    logoLayer:SetFrameLevel(frame.NineSlice:GetFrameLevel() + 1);
+end
+local logo = logoLayer:CreateTexture(nil, "OVERLAY");
+logo:SetAllPoints();
+logo:SetTexture([[Interface\AddOns\MessageRadar\img\logo]]);
+frame:SetClampRectInsets(logoX, 0, logoY, 0);
 
 -- Tab contents containers
 frame.ChatTabContent = CreateFrame("Frame", nil, frame.Inset);
@@ -420,12 +439,12 @@ function frame:UpdateAddonState()
     if MessageRadar_settings.isActive then
         self.toggleBtn:SetNormalTexture([[Interface\AddOns\MessageRadar\img\on]]);
         self.toggleBtn:SetHighlightTexture([[Interface\AddOns\MessageRadar\img\on]]);
-        portrait:SetTexture([[Interface\AddOns\MessageRadar\img\logo]]);
+        logo:SetTexture([[Interface\AddOns\MessageRadar\img\logo]]);
         titleText:SetTextColor(1, 0.82, 0, 1);
     else
         self.toggleBtn:SetNormalTexture([[Interface\AddOns\MessageRadar\img\off]]);
         self.toggleBtn:SetHighlightTexture([[Interface\AddOns\MessageRadar\img\off]]);
-        portrait:SetTexture([[Interface\AddOns\MessageRadar\img\logoo]]);
+        logo:SetTexture([[Interface\AddOns\MessageRadar\img\logoo]]);
         titleText:SetTextColor(1, 0, 0, 1);
     end
 end
