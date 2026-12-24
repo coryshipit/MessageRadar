@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "upstream": {
+    "repository": "https://github.com/coryshipit/store-assets",
+    "release": "v0.3.0",
+    "commit": "a2e1efdc5da37af6c7e7be203d590025ad9db27c",
+    "template_versions": {
+      "templates/store-rulebook.md.template": "1.8.0",
+      "microsoft-store/templates/asset-inventory.json.template": "1.0.0"
+    },
+    "evidence": "Tagged release build from this repository and full source commit; provenance was stamped in the archive staging copy, not the source tree."
+  },
+  "local_adaptations": [
+    {
+      "id": "curseforge-file-update",
+      "paths": [
+        "README.md",
+        "store-assets-workflow.md",
+        "checking.md",
+        "curseforge/workflow.md",
+        "curseforge/asset-rules.md",
+        "curseforge/messageradar-curseforge.md",
+        "curseforge/prior-external.md",
+        "curseforge/templates/rulebook.md.template",
+        "curseforge/templates/file-update-record.md.template",
+        "curseforge/templates/changelog.md.template",
+        "curseforge/templates/file-facts.md.template",
+        "curseforge/templates/version-marks.md.template",
+        "curseforge/templates/project-page.md.template",
+        "curseforge/current/.gitkeep",
+        "curseforge/release-prep/.gitkeep",
+        "curseforge/submissions/.gitkeep"
+      ],
+      "description": "Project-local CurseForge file-update workflow for an already uploaded WoW addon. It prepares the zip, changelog and version marks, and records processor results separately from public availability. It does not upload or reuse Microsoft Store rules.",
+      "reason": "MessageRadar releases go to CurseForge. The upstream kit only executes microsoft-store, and its checker rejects other adapters.",
+      "evidence": "Local gitignored note reference/curseforge-v1.4.1-update.md from 2026-12, CurseForge support articles re-read 2026-12-23, and GitHub Release v1.4.1 asset digest checked the same day. No CurseForge project URL or saved form paste was available. The 1.0.0-local marker is local and is not an upstream template version."
+    }
+  ],
+  "upgrade_history": []
+}

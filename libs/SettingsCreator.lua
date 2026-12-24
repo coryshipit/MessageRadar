@@ -20,6 +20,9 @@ local AfterSetCallback = nil;
 local tempSettings = {};
 
 local settings = CreateFrame("FRAME");
+local layoutParent = settings;
+local trackInputs = true;
+local mainLastRow = nil;
 
 -- 兼容性处理 GetAddOnMetadata
 local GetAddOnMetadata = C_AddOns and C_AddOns.GetAddOnMetadata or GetAddOnMetadata
@@ -141,6 +144,45 @@ function settings:Setup(savedVarTable, defaultSettings, customName, logoPath, lw
     end
 end
 
+--- Open an independent settings subpage.
+-- Returns the page frame when the client can show a child category.
+-- Returns nil when the caller should keep building on the main page.
+-- Subpage controls are not added to the main page input list and do not
+-- receive the callback that resets the whole settings table.
+function settings:BeginSubPage(title)
+    local page = CreateFrame("Frame");
+    page.name = title;
+    page.parent = self.name or _addonName;
+    page:Hide();
+
+    local registered = false;
+    if Settings and Settings.RegisterCanvasLayoutSubcategory and self.categoryID then
+        local ok, category = pcall(Settings.RegisterCanvasLayoutSubcategory, self.categoryID, page, title);
+        if ok and category then
+            if Settings.RegisterAddOnCategory then
+                pcall(Settings.RegisterAddOnCategory, category);
+            end
+            page.categoryID = category;
+            registered = true;
+        end
+    end
+    if not registered and InterfaceOptions_AddCategory then
+        registered = pcall(InterfaceOptions_AddCategory, page);
+    end
+
+    trackInputs = false;
+    if registered then
+        layoutParent = page;
+        lastRow = nil;
+        rowOffset = 16;
+        return page;
+    end
+
+    layoutParent = settings;
+    lastRow = mainLastRow;
+    return nil;
+end
+
 --- Setup settings panel
 -- @param onSetCb Function to call before settings change, gets table parameter (settingname->value) with the to be set new values
 function settings:SetBeforeSaveCallback(onSetCb)
@@ -218,7 +260,7 @@ end
 function settings:MakeSettingsRow(group, height)
     local height = height or DEFAULT_ROW_HEIGHT;
 
-	local row = CreateFrame("Frame", nil, self);
+	local row = CreateFrame("Frame", nil, layoutParent or self);
     row:SetHeight(height);
     row.elements = {};
     row.elementCount = 0;
@@ -233,6 +275,9 @@ function settings:MakeSettingsRow(group, height)
     end
     
     lastRow = row;
+    if (layoutParent or self) == settings then
+        mainLastRow = row;
+    end
 
     if group ~= nil then
         row.group = group;
@@ -323,7 +368,9 @@ function settings:MakeCheckboxOption(settingName, labelText, tooltipText, row)
 
     row:AddElement(cb, cb:GetWidth() + label:GetStringWidth() + 7);
 
-    inputs[settingName] = cb;
+    if trackInputs then
+        inputs[settingName] = cb;
+    end
     cb:RefreshState();
 	return cb;
 end
@@ -388,7 +435,9 @@ function settings:MakeEditBoxOption(settingName, labelText, max, numeric, toolti
     
     row:AddElement(label, edit:GetWidth() + label:GetWidth() + 12 + 2);
 
-	inputs[settingName] = edit;
+    if trackInputs then
+        inputs[settingName] = edit;
+    end
     edit:RefreshState();
 	return edit;
 end
@@ -464,7 +513,9 @@ function settings:MakeSliderOption(settingName, labelText, tooltipText, min, max
 
     row:AddElement(sanchor, slider:GetWidth() + slider.curVal:GetWidth() + 7);
 
-	inputs[settingName] = slider;
+    if trackInputs then
+        inputs[settingName] = slider;
+    end
     slider:RefreshState();
 	return slider;
 end
@@ -633,7 +684,9 @@ function settings:MakeDropdown(settingName, labelText, tooltipText, width, func,
     -- TODO: width is a bit strange on the dropdown template, fix when needed
     row:AddElement(label, label:GetWidth() + dropDown:GetWidth() - 15);
 
-    inputs[settingName] = dropDown;
+    if trackInputs then
+        inputs[settingName] = dropDown;
+    end
     dropDown:RefreshState();
     return dropDown;
     end

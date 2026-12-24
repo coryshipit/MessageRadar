@@ -66,8 +66,8 @@ L["SETTINGS_EXPORT_TT"] = "Generate a string to share settings across characters
 L["SETTINGS_IMPORT"] = "Import Configuration";
 L["SETTINGS_IMPORT_TT"] = "Paste a configuration string to overwrite current settings.";
 
-L["UI_TAB_CHAT"] = "Chat";
-L["UI_TAB_COMBAT"] = "Combat";
+L["SETTINGS_DEATH_ALERT_PAGE"] = "Dungeon Death Alerts";
+L["UI_DEATH_ALERT_MOVED"] = '|cFF00FF00MessageRadar|r: Features from the Combat tab have moved to Settings, under "Dungeon Death Alerts".';
 
 L["UI_COMBAT_DEATH_ALERT"] = "Death Alert (Dungeon/Raid only)";
 L["UI_COMBAT_DEATH_TITLE"] = "Death Alerts";

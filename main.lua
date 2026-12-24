@@ -589,7 +589,9 @@ function handlers.ADDON_LOADED(addonName)
     end
     
     _addon:MainUI_UpdateList();
-     MRUI_MainUI:UpdateCombatUI();
+    if _addon.RefreshDeathAlertSettings then
+        _addon:RefreshDeathAlertSettings();
+    end
      _addon:UpdateAddonState();
 
     -- 添加插件加载时的提示逻辑
@@ -610,6 +612,20 @@ function handlers.ADDON_LOADED(addonName)
         end
     else
         print("|cFF00FF00MessageRadar|r: 聊天监控已关闭")
+    end
+
+    if MessageRadar_notice and MessageRadar_notice.deathAlertMoveShown then
+        -- already told this character
+    elseif not _addon:HasDeathAlerts() then
+        MessageRadar_notice = MessageRadar_notice or {};
+        MessageRadar_notice.deathAlertMoveShown = true;
+    elseif MessageRadar_settings.firstStart then
+        MessageRadar_notice = MessageRadar_notice or {};
+        MessageRadar_notice.deathAlertMoveShown = true;
+    else
+        print(L["UI_DEATH_ALERT_MOVED"]);
+        MessageRadar_notice = MessageRadar_notice or {};
+        MessageRadar_notice.deathAlertMoveShown = true;
     end
 
     if MessageRadar_settings.firstStart then
