@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-labelledby="title">
+  <title id="title">MessageRadar · 主窗口停用</title>
+  <defs>
+    <linearGradient id="brass" x1="30%" y1="0%" x2="69%" y2="100%">
+      <stop stop-color="#4C4C4A"/>
+      <stop offset=".13" stop-color="#97938A"/>
+      <stop offset=".29" stop-color="#726F6B"/>
+      <stop offset=".47" stop-color="#444443"/>
+      <stop offset=".62" stop-color="#6A6A68"/>
+      <stop offset=".83" stop-color="#464649"/>
+      <stop offset="1" stop-color="#6E6E6C"/>
+    </linearGradient>
+    <linearGradient id="bevel" x1="13%" y1="8%" x2="86%" y2="90%">
+      <stop stop-color="#A1A19E"/>
+      <stop offset=".31" stop-color="#6F6F6D"/>
+      <stop offset=".55" stop-color="#3D3D3C"/>
+      <stop offset=".78" stop-color="#97938A"/>
+      <stop offset="1" stop-color="#464649"/>
+    </linearGradient>
+    <linearGradient id="feather" x1="0%" y1="0%" x2="100%" y2="20%">
+      <stop stop-color="#97938A"/>
+      <stop offset=".45" stop-color="#726F6B"/>
+      <stop offset=".82" stop-color="#464649"/>
+      <stop offset="1" stop-color="#2D2D2C"/>
+    </linearGradient>
+    <radialGradient id="enamel" cx=".5" cy=".5" r=".5" fx=".39" fy=".31">
+      <stop stop-color="#33373E"/>
+      <stop offset=".70" stop-color="#242932"/>
+      <stop offset="1" stop-color="#13161D"/>
+    </radialGradient>
+    <linearGradient id="paper" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop stop-color="#585856"/>
+      <stop offset=".13" stop-color="#90908D"/>
+      <stop offset=".34" stop-color="#A9A9A6"/>
+      <stop offset=".53" stop-color="#B3B3AB"/>
+      <stop offset=".87" stop-color="#8F8E89"/>
+      <stop offset="1" stop-color="#4B4B4A"/>
+    </linearGradient>
+    <linearGradient id="wax" x1="30%" y1="0%" x2="60%" y2="100%">
+      <stop stop-color="#6D6D6B"/>
+      <stop offset=".3" stop-color="#6B6560"/>
+      <stop offset=".78" stop-color="#3A3A39"/>
+      <stop offset="1" stop-color="#2B2B2A"/>
+    </linearGradient>
+    <linearGradient id="jewel" x1="0%" y1="0%" x2="60%" y2="100%">
+      <stop stop-color="#696864"/>
+      <stop offset=".5" stop-color="#464649"/>
+      <stop offset="1" stop-color="#333337"/>
+    </linearGradient>
+  </defs>
+  <g id="wings">
+    <g id="left-wing" fill="url(#feather)" stroke-linejoin="round">
+      <path stroke="#272726" stroke-width="2.6" d="M62 40C44 37 20 31 5 17Q6 37 16 47L8 45Q11 60 22 66L15 65Q20 80 41 85Z"/>
+      <path fill="#343433" d="M7 22Q18 41 55 43L52 50Q18 46 7 22 M11 49Q24 58 41 59L37 66Q19 63 11 49 M17 68Q25 75 37 76L34 82Q24 80 17 68"/>
+      <path fill="#97938A" d="M7 20Q30 35 58 40L53 43Q23 37 7 20 M10 47Q23 51 45 53L40 56Q22 54 10 47 M17 67L34 69L32 72Z"/>
+      <path fill="#2D2D2C" d="M14 43Q24 48 48 49L46 54Q27 53 16 47Z M19 64L38 65L35 70L22 66Z"/>
+    </g>
+    <use href="#left-wing" transform="translate(200 0) scale(-1 1)"/>
+  </g>
+  <g id="case">
+    <circle cx="100" cy="102" r="78" fill="url(#brass)" stroke="#272726" stroke-width="4"/>
+    <circle cx="100" cy="102" r="76" fill="none" stroke="url(#bevel)" stroke-width="3"/>
+    <circle cx="100" cy="102" r="73.5" fill="none" stroke="#333332" stroke-width="1.5"/>
+    <circle cx="100" cy="102" r="66" fill="#2D2D2C" stroke="url(#bevel)" stroke-width="2"/>
+    <circle cx="100" cy="102" r="63" fill="url(#enamel)" stroke="url(#brass)" stroke-width="3"/>
+    <g id="joint">
+      <path fill="#333332" d="M45 54L52 47L58 53L51 60Z"/>
+      <path fill="url(#bevel)" d="M46.5 54L52 48.5L56.5 53L51 58.5Z"/>
+      <path fill="#434342" d="M46.5 54L56.5 53L51 58.5Z"/>
+    </g>
+    <use href="#joint" transform="rotate(90 100 102)"/>
+    <use href="#joint" transform="rotate(180 100 102)"/>
+    <use href="#joint" transform="rotate(270 100 102)"/>
+  </g>
+  <g id="compass" stroke-linejoin="round">
+    <g id="north">
+      <path d="M100 5L116 32L100 53L84 32Z" fill="url(#brass)" stroke="#272726" stroke-width="3"/>
+      <path d="M100 8L100 21L87 32Z" fill="#97938A"/>
+      <path d="M100 50L100 39L113 32Z" fill="#464649"/>
+      <path d="M100 15L110 32L100 45L90 32Z" fill="#272726" stroke="url(#bevel)" stroke-width="1.5"/>
+      <path fill="url(#jewel)" d="M100 21L106 32L100 40L94 32Z"/>
+      <path fill="#82807B" d="M100 21L100 30L94 32Z"/>
+    </g>
+    <use href="#north" transform="translate(16 200) scale(.84 -.84)"/>
+    <g id="west">
+      <path d="M7 102L31 90L49 102L31 114Z" stroke="#272726" stroke-width="3" fill="url(#brass)"/>
+      <path d="M11 102L31 92L45 102L30 98Z" fill="#97938A"/>
+      <path d="M15 102L31 95L43 102L31 109Z" fill="#272726"/>
+      <path d="M20 102L31 97L40 102L31 107Z" fill="url(#jewel)"/>
+    </g>
+    <use href="#west" transform="translate(200 0) scale(-1 1)"/>
+  </g>
+  <g id="scroll" transform="translate(100 102) rotate(-45) scale(.875) translate(-100 -102)" stroke-linejoin="round">
+    <path fill="#13161D" stroke="#13161D" stroke-width="7" d="M54 87H148V119L107 117L102 137L94 131L81 136L87 117L54 119Z"/>
+    <path d="M54 86Q98 92 148 84Q143 101 148 119Q101 112 54 118Z" fill="url(#paper)" stroke="#2D2D2C" stroke-width="3.6"/>
+    <path d="M57 91Q99 96 144 89M58 113Q97 110 144 114" fill="none" stroke="#595957" stroke-width="1.4"/>
+    <path d="M134 87Q129 103 134 116L145 117Q141 102 145 86Z" fill="url(#paper)"/>
+    <path d="M134 87Q129 102 134 116" fill="none" stroke="#424241" stroke-width="2.5"/>
+    <path d="M138 88Q134 101 138 115" fill="none" stroke="#A8A8A5" stroke-width="1.6"/>
+    <ellipse cx="54" cy="102" rx="10" ry="16" fill="#B3B3AB" stroke="#2D2D2C" stroke-width="3.5"/>
+    <ellipse cx="54" cy="102" rx="5.6" ry="10" fill="#343433"/>
+    <path fill="#8F8E89" d="M54 93C60 97 59 109 54 111Q57 105 54 103Q50 98 54 93Z"/>
+    <path d="M90 113L81 136L94 128L101 136L105 111Z" fill="url(#wax)" stroke="#272726" stroke-width="3"/>
+    <path d="M94 119L88 130L95 125L99 129L99 117Z" fill="#6B6560"/>
+    <path d="M89 87Q95 101 90 117H108Q113 101 106 87Z" fill="url(#wax)" stroke="#2F2F2E" stroke-width="2.5"/>
+  </g>
+  <g id="seal" transform="translate(100 102) scale(.925)">
+    <path fill="url(#wax)" stroke="#262625" stroke-width="3" d="M0-16Q4-16 7-13Q14-13 14-6Q18 0 14 5Q14 13 7 13Q0 18-6 14Q-14 14-14 7Q-18 0-14-6Q-14-13-7-13Q-4-16 0-16Z"/>
+    <circle r="10.4" fill="#4F4C50" stroke="#626260" stroke-width="1.5"/>
+    <path d="M-10 1A10 10 0 0 1 10 1" fill="none" stroke="#292928" stroke-width="2"/>
+    <path fill="#97938A" d="M0-7.5L5.5 0L0 7.5L-5.5 0Z"/>
+    <path fill="#726F6B" d="M0-7.5L5.5 0L0 7.5Z"/>
+  </g>
+</svg>
