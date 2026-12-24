@@ -100,7 +100,7 @@ CurseForge 文件 ID: 待确认 — 网站尚未给出
 
 ## 审核与公开结果
 
-维护者于 2026-12-23 确认 CurseForge 已成功发布 v1.5.0。没有项目页地址、文件 ID 或平台公开时间戳。
+维护者于 2026-12-23 确认 CurseForge 已成功发布 v1.5.0。公开项目页为 https://www.curseforge.com/wow/addons/messageradar，维护者已确认链接正确。平台公开时间戳仍然未知。
 
 ## 备注
 

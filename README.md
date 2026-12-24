@@ -1,6 +1,11 @@
 # MessageRadar
 
-![MessageRadar](docs/ui/logo/banner.svg)
+<p align="center">
+  <img src="docs/ui/logo/main-512.png" alt="MessageRadar" width="160">
+</p>
+<p align="center">
+  <a href="https://www.curseforge.com/wow/addons/messageradar">CurseForge</a>
+</p>
 
 ssageRadar 1.5.1 is a World of Warcraft chat monitoring addon. It is based on CChatNotifier and uses flexible matching rules and shareable configuration strings to help players find the messages they care about.
 
