@@ -318,6 +318,48 @@ function _addon:ClearList()
     _addon:UpdateAddonState();
 end
 
+-- Replace tokens only in the original template. Values are inserted as-is and are not searched again.
+local NOTIFY_TEMPLATE_TOKENS = { "{MS}", "{MF}", "{ME}", "{K}", "{S}", "{T}", "{P}" };
+
+local function ApplyNotifyTemplate(template, replacements)
+    local parts = {};
+    local index = 1;
+    local length = string.len(template);
+    while index <= length do
+        local brace = string.find(template, "{", index, true);
+        if not brace then
+            table.insert(parts, string.sub(template, index));
+            break;
+        end
+
+        local token;
+        for i = 1, #NOTIFY_TEMPLATE_TOKENS do
+            local candidate = NOTIFY_TEMPLATE_TOKENS[i];
+            local tokenEnd = brace + string.len(candidate) - 1;
+            if tokenEnd <= length and string.sub(template, brace, tokenEnd) == candidate then
+                token = candidate;
+                break;
+            end
+        end
+
+        if token then
+            if brace > index then
+                table.insert(parts, string.sub(template, index, brace - 1));
+            end
+            local value = replacements[token];
+            if value == nil then
+                value = "";
+            end
+            table.insert(parts, value);
+            index = brace + string.len(token);
+        else
+            table.insert(parts, string.sub(template, index, brace));
+            index = brace + 1;
+        end
+    end
+    return table.concat(parts);
+end
+
 --- Form notification msg from msg format template
 -- @param search The found keyword
 -- @param source The source of the message
@@ -407,9 +449,7 @@ function _addon:FormNotifyMsg(search, source, from, msg, searchstart, searchend,
         meText = string.sub(msg, searchend+1, msg:len())
     end
     
-    -- 使用字符串连接而不是gsub进行替换
-    -- 首先创建一个替换表
-    local replacements = {
+    return ApplyNotifyTemplate(formed, {
         ["{K}"] = search,
         ["{S}"] = source,
         ["{T}"] = timeStr,
@@ -417,19 +457,7 @@ function _addon:FormNotifyMsg(search, source, from, msg, searchstart, searchend,
         ["{MS}"] = msText,
         ["{MF}"] = mfText,
         ["{ME}"] = meText
-    }
-    
-    -- 然后使用一个安全的方式进行替换
-    for pattern, replacement in pairs(replacements) do
-        -- 使用普通字符串查找和替换，而不是正则表达式
-        local startPos, endPos = string.find(formed, pattern, 1, true)
-        while startPos do
-            formed = string.sub(formed, 1, startPos-1) .. replacement .. string.sub(formed, endPos+1)
-            startPos, endPos = string.find(formed, pattern, 1, true)
-        end
-    end
-
-    return formed
+    });
 end
 
 --- Output message to set chatframe
@@ -579,7 +607,7 @@ function handlers.ADDON_LOADED(addonName)
     
     -- 确保战斗提醒设置有效
     if MessageRadar_settings.combatDeathAlert == nil then
-        MessageRadar_settings.combatDeathAlert = true;
+        MessageRadar_settings.combatDeathAlert = false;
     end
     if MessageRadar_settings.combatRoleScope == nil then
         MessageRadar_settings.combatRoleScope = "BOTH";

@@ -182,7 +182,7 @@ function _addon:SetupSettings()
 
     if _addon:HasDeathAlerts() then
         if MessageRadar_settings.combatDeathAlert == nil then
-            MessageRadar_settings.combatDeathAlert = true;
+            MessageRadar_settings.combatDeathAlert = false;
         end
         if MessageRadar_settings.combatRoleScope == nil then
             MessageRadar_settings.combatRoleScope = "BOTH";
@@ -249,6 +249,9 @@ function _addon:SetupSettings()
             self.valueText:SetText(fontSize);
         end
         font:RefreshState();
+
+        settings:MakeSettingsRow(nil, 8);
+        settings:MakeStringRow(L["UI_DEATH_ALERT_REMOVAL"], "LEFT");
 
         function _addon:RefreshDeathAlertSettings()
             fivePlayer:RefreshState();

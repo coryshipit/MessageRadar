@@ -2,7 +2,7 @@
 ## Title: MessageRadar
 ## Notes: Advanced chat filtering, scanning and notification system.
 ## Author: coryshipit
-## Version: 1.5.1
+## Version: 1.5.2
 
 ## SavedVariablesPerCharacter: MessageRadar_settings, MessageRadar_data, MessageRadar_notice
 
