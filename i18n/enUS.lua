@@ -67,6 +67,7 @@ L["SETTINGS_IMPORT"] = "Import Configuration";
 L["SETTINGS_IMPORT_TT"] = "Paste a configuration string to overwrite current settings.";
 
 L["SETTINGS_DEATH_ALERT_PAGE"] = "Dungeon Death Alerts";
+L["UI_DEATH_ALERT_REMOVAL"] = "This feature will be removed in a future version.";
 L["UI_DEATH_ALERT_MOVED"] = '|cFF00FF00MessageRadar|r: Features from the Combat tab have moved to Settings, under "Dungeon Death Alerts".';
 
 L["UI_COMBAT_DEATH_ALERT"] = "Death Alert (Dungeon/Raid only)";
