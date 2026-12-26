@@ -1,7 +1,7 @@
-# MessageRadar CurseForge 版本标记 — 1.5.1
+# MessageRadar CurseForge 版本标记 — 1.5.2
 
-release 类型: 待确认 — 截图未单独给出 Release/Beta/Alpha 已选值
-文件页勾选: 5.5.4、2.5.6、1.60.1、1.15.9。来源是 2026-12-25 的文件页截图。
+release 类型: 待确认 — 截图仅见左侧绿色 R 标记，未见完整 Release Type 表单字段原文
+文件页勾选: 5.5.4、2.5.6、1.60.1、1.15.9。来源是 2026-12-26 的文件页截图。
 
 ## 接口号证据
 

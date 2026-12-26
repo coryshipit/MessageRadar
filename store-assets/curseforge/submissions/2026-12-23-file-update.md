@@ -8,7 +8,7 @@
 更新类型: file-update
 压缩包版本: 1.5.0
 压缩包证据: dist/MessageRadar-v1.5.0.zip，sha256 cdd33f8fc5f73c3c77c4951e3b2c6cb6e62e3ada6538612dedc0b846627df98a。zip 不进入 Git。
-CurseForge 文件 ID: 待确认 — 网站尚未给出
+CurseForge 文件 ID: 10547125
 状态: Published
 公开日期: Unknown
 公开确认日期: 2026-12-23
@@ -89,10 +89,10 @@ CurseForge 文件 ID: 待确认 — 网站尚未给出
 
 ## 待确认
 
-- 待确认 — v1.4.1 是否仍是 CurseForge 当前公开文件
 - 文件页勾选：1.60.1、1.15.9、2.5.6、5.5.4。来源是 2026-12-23 的 Edit Project File 截图。
 - 待确认 — release 类型
 - 说明快照：fdcf29b19bcb873eb55c18d02868e4d5869ea12d
+- 当前公开基线已由后续 1.5.1 / 1.5.2 记录覆盖，见 2026-12-24 与 2026-12-25 提交记录
 
 ## 文件处理结果
 
@@ -127,3 +127,14 @@ current/ 没有改动。没有调用 CurseForge 上传接口。没有因为反�
 写入时间: 2026-12-24
 来源: 本地归档。文件页说明、版本标记和项目页描述已由维护者或截图确认。
 备注: 已将 release-prep 中对应文件复制到 current/。zip 未复制。随后删除已完成的候选，以便准备 1.5.1。
+
+### 事件 7
+
+事件: correction
+尝试: 1
+发生时间: Unknown
+发生时区: Unknown
+观察时间: 2026-12-26
+写入时间: 2026-12-26
+来源: 后续 1.5.1 准备与维护者确认的文件页链接 https://authors.curseforge.com/#/projects/1484231/files/10547125
+备注: 旧值是 CurseForge 文件 ID 待确认。新值是 10547125。
