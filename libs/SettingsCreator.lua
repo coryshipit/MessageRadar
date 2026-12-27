@@ -6,11 +6,17 @@
 
 local _addonName, _addon = ...;
 
-local ROW_V_SPACE = 15;
+-- Settings page rhythm. See docs/ui/settings-layout.md.
+local CONTROL_GAP = 16;
+local ROW_GAP = 8;
+local GROUP_GAP = 16;
 local DEFAULT_ROW_HEIGHT = 30;
+local SECTION_LABEL_HEIGHT = 20;
+local SLIDER_ROW_HEIGHT = 52;
 
 local rowOffset = 0;
 local lastRow = nil;
+local nextGap = nil;
 local rowGroups = {};
 local inputs = {};
 local svTable = nil;
@@ -175,12 +181,14 @@ function settings:BeginSubPage(title)
     if registered then
         layoutParent = page;
         lastRow = nil;
+        nextGap = nil;
         rowOffset = 16;
         return page;
     end
 
     layoutParent = settings;
     lastRow = mainLastRow;
+    nextGap = GROUP_GAP;
     return nil;
 end
 
@@ -241,7 +249,7 @@ end
 local function RowAddElement(self, element, width)
     self.elementCount = self.elementCount + 1;
     self.elements[self.elementCount] = {
-        width = width + ROW_V_SPACE,
+        width = width + CONTROL_GAP,
         anchorFrame = element
     };
 
@@ -258,8 +266,32 @@ end
 -- @param group A number, columns in the same group will be sized to match (optional)
 -- @param height Custom height (optional)
 -- @return The row object
+function settings:SliderRowHeight()
+    return SLIDER_ROW_HEIGHT;
+end
+
+--- The next row starts a new group. Same-group rows keep ROW_GAP.
+function settings:MakeGroupBreak()
+    nextGap = GROUP_GAP;
+end
+
+--- Yellow section label with a colon, on its own row.
+function settings:MakeSectionLabel(text)
+    local row = self:MakeSettingsRow(nil, SECTION_LABEL_HEIGHT);
+    local label = row:CreateFontString(nil, "OVERLAY", "GameFontNormal");
+    label:SetPoint("LEFT", 0, 0);
+    label:SetText(text);
+    row.label = label;
+    return label;
+end
+
 function settings:MakeSettingsRow(group, height)
     local height = height or DEFAULT_ROW_HEIGHT;
+    local gap = 0;
+    if lastRow ~= nil then
+        gap = nextGap or ROW_GAP;
+        nextGap = nil;
+    end
 
 	local row = CreateFrame("Frame", nil, layoutParent or self);
     row:SetHeight(height);
@@ -271,8 +303,8 @@ function settings:MakeSettingsRow(group, height)
 	    row:SetPoint("TOPLEFT", 10, -rowOffset);
         row:SetPoint("TOPRIGHT", -10, -rowOffset);
     else
-        row:SetPoint("TOPLEFT", lastRow, "BOTTOMLEFT", 0, 0);
-        row:SetPoint("TOPRIGHT", lastRow, "BOTTOMRIGHT", 0, 0);
+        row:SetPoint("TOPLEFT", lastRow, "BOTTOMLEFT", 0, -gap);
+        row:SetPoint("TOPRIGHT", lastRow, "BOTTOMRIGHT", 0, -gap);
     end
     
     lastRow = row;
@@ -474,7 +506,10 @@ end
 -- @param row Row to insert it into, if nit row is created (optional)
 -- @return The slider frame object
 function settings:MakeSliderOption(settingName, labelText, tooltipText, min, max, step, row)
-    local row = row or self:MakeSettingsRow(nil, 50);
+    local row = row or self:MakeSettingsRow(nil, SLIDER_ROW_HEIGHT);
+    if row:GetHeight() < SLIDER_ROW_HEIGHT then
+        row:SetHeight(SLIDER_ROW_HEIGHT);
+    end
 
     local sanchor = CreateFrame("Frame", nil, row);
     sanchor:SetSize(1, row:GetHeight());

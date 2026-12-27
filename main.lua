@@ -21,6 +21,10 @@ function _addon:GetChatWindowCount()
 end
 
 local foreverAlert
+local silentActive = false;
+local silentReady = false;
+local silentLoadAnnounced = false;
+local pendingWorldEnter = nil;
 
 --- Combat Death Alert Logic
 local function ShowDeathAlert(name, guid, class)
@@ -523,6 +527,11 @@ function _addon:SearchMessage(msg, from, source, guid)
                     if from == playerName then
                         return;
                     end
+
+                    -- 静默只停提醒。防刷屏记录已经写过，离开后同一条不会马上再响。
+                    if self:IsChatSilenced() then
+                        return;
+                    end
                     
                     local notiMsg = self:FormNotifyMsg(search, source, from, msg, fstart, fend, guid)
                     self:PostNotification(notiMsg, MessageRadar_settings.chatFrame)
@@ -557,7 +566,11 @@ function _addon:UpdateAddonState()
         end
     end
     
-    -- 聊天监控逻辑由 isActive 独立控制
+    if self.UpdateSilentModeLabel then
+        self:UpdateSilentModeLabel()
+    end
+
+    -- 聊天监控逻辑由 isActive 独立控制。静默不改这个开关。
     if MessageRadar_settings.isActive then
         -- 检查是否有任何关键词处于激活状态
         local hasActiveKeywords = false
@@ -621,6 +634,15 @@ function handlers.ADDON_LOADED(addonName)
         _addon:RefreshDeathAlertSettings();
     end
      _addon:UpdateAddonState();
+    if pendingWorldEnter ~= nil then
+        local enteredAsLogin = pendingWorldEnter;
+        pendingWorldEnter = nil;
+        if enteredAsLogin or not silentReady then
+            _addon:RefreshSilentMode("load");
+        else
+            _addon:RefreshSilentMode("zone");
+        end
+    end
 
     -- 添加插件加载时的提示逻辑
     if MessageRadar_settings.isActive then
@@ -691,7 +713,73 @@ frame:SetScript("OnEvent", function(self, event, ...)
     end
 end)
 
+function _addon:IsInSilentInstance()
+    local _, instanceType, _, _, maxPlayers = GetInstanceInfo();
+    if not instanceType or (isSecretValue and isSecretValue(instanceType)) then
+        return false;
+    end
+    if instanceType == "raid" then
+        return true;
+    end
+    if instanceType ~= "party" or (isSecretValue and isSecretValue(maxPlayers)) then
+        return false;
+    end
+    return maxPlayers == 5;
+end
+
+function _addon:IsChatSilenced()
+    return MessageRadar_settings
+        and MessageRadar_settings.silentMode == true
+        and self:IsInSilentInstance();
+end
+
+function _addon:UpdateSilentModeLabel()
+    if MRUI_MainUI and MRUI_MainUI.UpdateSilentMode then
+        MRUI_MainUI:UpdateSilentMode();
+    end
+end
+
+--- Apply silent mode without writing the master switch.
+-- @param reason "load" announces the current state once. Other reasons only announce a real change.
+function _addon:RefreshSilentMode(reason)
+    if not MessageRadar_settings then return end
+    local now = self:IsChatSilenced();
+    local was = silentActive;
+    local hadState = silentReady;
+    silentActive = now;
+    silentReady = true;
+    self:UpdateSilentModeLabel();
+
+    if not MessageRadar_settings.isActive then
+        return;
+    end
+    if reason == "load" then
+        if now and not silentLoadAnnounced then
+            print(L["SILENT_MODE_ENTERED"]);
+        end
+        silentLoadAnnounced = true;
+        return;
+    end
+    if not hadState or now == was then
+        return;
+    end
+    print(L[now and "SILENT_MODE_ENTERED" or "SILENT_MODE_LEFT"]);
+end
+
+function handlers.PLAYER_ENTERING_WORLD(isLogin, isReload)
+    if not MessageRadar_settings then
+        pendingWorldEnter = isLogin or isReload;
+        return;
+    end
+    if isLogin or isReload or not silentReady then
+        _addon:RefreshSilentMode("load");
+    else
+        _addon:RefreshSilentMode("zone");
+    end
+end
+
 frame:RegisterEvent("ADDON_LOADED");
+frame:RegisterEvent("PLAYER_ENTERING_WORLD");
 
 
 ------------------------------------------------

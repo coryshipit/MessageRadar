@@ -42,6 +42,21 @@ logo:SetAllPoints();
 logo:SetTexture([[Interface\AddOns\MessageRadar\img\logo]]);
 frame:SetClampRectInsets(logoX, 0, logoY, 0);
 
+frame.silentLabel = frame:CreateFontString(nil, "OVERLAY", "GameFontNormal");
+frame.silentLabel:SetPoint("RIGHT", frame.CloseButton, "LEFT", -8, 0);
+frame.silentLabel:SetText(L["SILENT_MODE_STATUS"]);
+frame.silentLabel:SetTextColor(1, 0.82, 0);
+frame.silentLabel:Hide();
+
+function frame:UpdateSilentMode()
+    if _addon:IsChatSilenced() then
+        self.silentLabel:Show();
+    else
+        self.silentLabel:Hide();
+    end
+end
+MRUI_MainUI.UpdateSilentMode = frame.UpdateSilentMode;
+
 -- Tab contents containers
 frame.ChatTabContent = CreateFrame("Frame", nil, frame.Inset);
 frame.ChatTabContent:SetAllPoints();

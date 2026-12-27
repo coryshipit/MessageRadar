@@ -7,7 +7,7 @@
   <a href="https://www.curseforge.com/wow/addons/messageradar">CurseForge</a>
 </p>
 
-MessageRadar 1.5.2 is a World of Warcraft chat monitoring addon. It is based on CChatNotifier and uses flexible matching rules and shareable configuration strings to help players find the messages they care about.
+MessageRadar 1.6.0 is a World of Warcraft chat monitoring addon. It is based on CChatNotifier and uses flexible matching rules and shareable configuration strings to help players find the messages they care about.
 
 ## Supported clients
 
@@ -29,7 +29,8 @@ The current build supports these interface numbers:
 - `/mr` opens the main window and shows the chat keyword list.
 - `/mrframe` lists chat windows.
 - The minimap button also opens the main window and can be hidden in settings.
-- Settings can change the alert sound, notification tab, notification format, and configuration import or export.
+- Settings can change the alert sound, notification tab, notification format, Silent Mode, and configuration import or export.
+- Silent Mode is off by default. When enabled, chat alerts pause in five-player dungeons and raids, then resume after leaving. It does not change the master switch or dungeon death alerts.
 
 ## Installation
 
@@ -56,7 +57,7 @@ Development and testing notes are in the [technical notes](docs/tech-stack.md) a
 
 ## 中文
 
-MessageRadar 1.5.2 是《魔兽世界》聊天监控插件。它基于 CChatNotifier 开发，用更灵活的匹配规则和可分享的配置字符串，帮助玩家从大量聊天信息中找到自己关注的内容。
+MessageRadar 1.6.0 是《魔兽世界》聊天监控插件。它基于 CChatNotifier 开发，用更灵活的匹配规则和可分享的配置字符串，帮助玩家从大量聊天信息中找到自己关注的内容。
 
 ### 支持的客户端
 
@@ -78,7 +79,8 @@ MessageRadar 1.5.2 是《魔兽世界》聊天监控插件。它基于 CChatNoti
 - `/mr` 打开主界面，显示聊天关键词列表。
 - `/mrframe` 查看聊天窗口。
 - 小地图按钮也可打开主界面，并可在设置中隐藏。
-- 设置中可以调整提示音、通知频道、通知格式，以及导入或导出配置。
+- 设置中可以调整提示音、通知频道、通知格式、静默模式，以及导入或导出配置。
+- 静默模式默认关闭。开启后，进入五人地下城或团队副本时暂停聊天提醒，离开后恢复。不改变总开关，也不影响副本死亡提醒。
 
 ### 安装
 

@@ -16,6 +16,7 @@ local DEFAULTSETTINGS = {
     ["antiSpamWindow"] = 10, -- 默认10秒的防刷屏间隔
     ["classColor"] = true,
     ["combatRaidDeathAlert"] = false,
+    ["silentMode"] = false,
 };
 
 -- Keep legacy paths as setting keys so old exports still select the same sound.
@@ -129,10 +130,19 @@ function _addon:SetupSettings()
         _addon:PlayNotificationSound(soundId);
     end;
 
-    -- 在适当的位置添加反刷屏设置
+    settings:MakeGroupBreak();
     local row = settings:MakeSettingsRow();
     local antispam = settings:MakeSliderOption("antiSpamWindow", L["Anti-spam Interval"], L["Time window to suppress repeated notifications (seconds)"], 0, 60, 1, row)
     settings:MakeCheckboxOption("showMinimapButton", L["SETTINGS_MINIMAP"], L["SETTINGS_MINIMAP_TT"], row);
+
+    settings:MakeGroupBreak();
+    settings:MakeSectionLabel(L["SETTINGS_SILENT_MODE"]);
+
+    row = settings:MakeSettingsRow();
+    local silentMode = settings:MakeCheckboxOption("silentMode", L["SETTINGS_SILENT_MODE_DESC"], nil, row);
+    silentMode:HookScript("OnClick", function()
+        _addon:RefreshSilentMode("setting");
+    end);
 
     settings:BeginSubPage(L["SETTINGS_HEAD_FORMAT"]);
     settings:MakeHeading(L["SETTINGS_HEAD_FORMAT"]);
@@ -217,7 +227,7 @@ function _addon:SetupSettings()
             };
         end, 100);
 
-        local fontRow = settings:MakeSettingsRow(nil, 50);
+        local fontRow = settings:MakeSettingsRow(nil, settings:SliderRowHeight());
         local font = CreateFrame("Slider", "MRDeathAlertFontSlider", fontRow, "OptionsSliderTemplate, BackdropTemplate");
         font:SetPoint("LEFT", 0, -4);
         font:SetMinMaxValues(12, 48);
