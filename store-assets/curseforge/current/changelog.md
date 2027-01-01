@@ -1,14 +1,12 @@
-# MessageRadar CurseForge 更新说明 — 1.5.2
+# MessageRadar CurseForge 更新说明 — 1.6.0
 
-状态: 已粘贴到 CurseForge。维护者 2026-12-26 文件页截图与最终准备稿一致。
-相对版本: 1.5.1。上一文件 ID 为 10599202，其更新说明已在文件页核对。
+状态: 已粘贴到 CurseForge。维护者 2027-01-01 文件页截图与最终准备稿一致。
+相对版本: 1.5.2。上一文件 ID 为 10614310。
 
 ## 准备粘贴的文字
 
-- Bug fixes.
-- Five-player dungeon death alerts are off by default.
+- Added Silent Mode. When it is on, chat alerts pause in five-player dungeons and raids, then resume after you leave. It is off by default.
 
 中文
 
-- 修复一些 BUG。
-- 五人地下城死亡提醒设置默认关闭。
+- 新增静默模式。开启后，进入五人地下城或团队副本时暂停聊天提醒，离开后恢复。默认关闭。

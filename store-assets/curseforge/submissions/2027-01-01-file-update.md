@@ -2,16 +2,16 @@
 
 记录 ID: 2027-01-01-file-update
 记录创建日期: 2027-01-01
-实际上传日期: Unknown。维护者于 2027-01-01 报告已上传并等待平台审核，未提供精确平台时间戳。
+实际上传日期: 2027-01-01。来源是维护者提供的文件页截图上的 Uploaded 日期，不是精确到分钟的平台时间戳。
 已发布基线版本: 1.5.2。文件 ID 10614310。公开项目页 https://www.curseforge.com/wow/addons/messageradar
 本次插件版本: 1.6.0
 更新类型: file-update
 压缩包版本: 1.6.0
-压缩包证据: dist/MessageRadar-v1.6.0.zip，sha256 b7bb26c0d674625449522ab352541daac332db0cf164f10dea0b7596f32e43cf。本地大小 241108 字节。zip 不进入 Git。
-CurseForge 文件 ID: 待确认 — 维护者尚未回传文件页 File ID 或截图
-状态: Uploaded
+压缩包证据: dist/MessageRadar-v1.6.0.zip，sha256 b7bb26c0d674625449522ab352541daac332db0cf164f10dea0b7596f32e43cf。本地大小 241108 字节。截图显示 Size 235.5 KB。zip 不进入 Git。
+CurseForge 文件 ID: 10786089
+状态: Published
 公开日期: Unknown
-公开确认日期: Unknown
+公开确认日期: 2027-01-01
 
 ## 变更
 
@@ -29,7 +29,7 @@ CurseForge 文件 ID: 待确认 — 维护者尚未回传文件页 File ID 或�
 
 ### 尝试 1
 
-状态: 已上传，等待平台处理/审核
+状态: 已公开
 说明快照: 3aa467d185b775f279417251c330da346f844d13
 说明路径:
 - store-assets/curseforge/release-prep/changelog.md
@@ -37,7 +37,19 @@ CurseForge 文件 ID: 待确认 — 维护者尚未回传文件页 File ID 或�
 - store-assets/curseforge/release-prep/version-marks.md
 - store-assets/curseforge/submissions/2027-01-01-file-update.md
 
-快照覆盖说明和记录，不覆盖 zip 字节。zip 以 sha256 b7bb26c0d674625449522ab352541daac332db0cf164f10dea0b7596f32e43cf 为准。
+快照覆盖说明和记录，不覆盖 zip 字节。zip 以 sha256 b7bb26c0d674625449522ab352541daac332db0cf164f10dea0b7596f32e43cf 为准。后续 c11d084 仅修正快照 commit 字符串。
+
+表单观察（维护者截图，2027-01-01）:
+- Display name: v1.6.0
+- File name: MessageRadar-v1.6.0.zip
+- File ID: 10786089
+- Uploaded: Jan 1, 2027
+- Size: 235.5 KB
+- Downloads: 4
+- Type 标记: R（截图左侧绿色 R）
+- Game versions: 5.5.4、2.5.6、1.60.1、1.15.9
+- Flavors: MoP Classic、Classic TBC、Classic、Forever
+- Changelog 与最终准备稿一致（英文在前，中文另起）
 
 ## 事件
 
@@ -61,7 +73,7 @@ CurseForge 文件 ID: 待确认 — 维护者尚未回传文件页 File ID 或�
 观察时间: 2027-01-01T09:31:06+08:00
 写入时间: 2027-01-01T09:31:06+08:00
 来源: 维护者消息「插件已经上传，正在等待平台审核」
-备注: 没有单独的上传时刻，也没有 File ID 截图。状态改为 Uploaded。不能据此写成 Published，也不能替换 current/。
+备注: 没有单独的上传时刻，也没有 File ID 截图。状态改为 Uploaded。
 
 ### 事件 3
 
@@ -72,25 +84,55 @@ CurseForge 文件 ID: 待确认 — 维护者尚未回传文件页 File ID 或�
 观察时间: 2027-01-01T09:31:06+08:00
 写入时间: 2027-01-01T09:31:06+08:00
 来源: 维护者消息「正在等待平台审核」
-备注: 仅知处于等待平台处理/审核。没有处理器页面原话，也没有通过或拒绝结论。不提升为 Processor passed 或 Published。
+备注: 当时仅知等待审核，无页面原话。
+
+### 事件 4
+
+事件: public-confirmed
+尝试: 1
+发生时间: Unknown
+发生时区: Unknown
+观察时间: 2027-01-01T12:37:48+08:00
+写入时间: 2027-01-01T12:37:48+08:00
+来源: 维护者消息「1.6.0已经上架成功了」及文件页截图
+备注: 维护者确认 v1.6.0 已在 CurseForge 公开。截图给出 File ID 10786089、文件名 MessageRadar-v1.6.0.zip、游戏版本与 flavors。平台精确公开时间戳仍然未知。
+
+### 事件 5
+
+事件: correction
+尝试: 1
+发生时间: Unknown
+发生时区: Unknown
+观察时间: 2027-01-01T12:37:48+08:00
+写入时间: 2027-01-01T12:37:48+08:00
+来源: 维护者提供的文件页截图
+备注: 旧值是文件 ID、游戏版本勾选、flavors、最终 changelog 未知。新值是 File ID 10786089，Uploaded Jan 1, 2027，勾选 5.5.4、2.5.6、1.60.1、1.15.9，flavors 为 MoP Classic、Classic TBC、Classic、Forever。Display name 为 v1.6.0。Size 235.5 KB。Type 标记为 R。Changelog 与准备稿一致。
+
+### 事件 6
+
+事件: promoted
+尝试: 1
+发生时间: 2027-01-01T12:37:48+08:00
+发生时区: Asia/Shanghai
+观察时间: 2027-01-01T12:37:48+08:00
+写入时间: 2027-01-01T12:37:48+08:00
+来源: 本地归档。文件页说明与版本标记已由维护者截图确认。
+备注: 已将 release-prep 中对应文件复制到 current/。zip 未复制。随后删除已完成的候选。项目页本次未改，current/project-page.md 保持既有归档内容。
 
 ## 待确认
 
-- 待确认 — CurseForge 文件 ID
-- 待确认 — 文件页游戏版本勾选与 flavors
-- 待确认 — release 类型
-- 待确认 — 最终粘贴的 changelog 是否与准备稿一致
-- 待确认 — 处理器/审核结论与公开可见
-- 说明快照 commit：3aa467d185b775f279417251c330da346f844d13
+- 待确认 — release 类型表单字段原文。截图仅见左侧绿色 R 标记
+- 待确认 — 平台精确上传/公开时间戳。截图只有日期 Jan 1, 2027
+- 说明快照基线提交：3aa467d185b775f279417251c330da346f844d13（c11d084 修正快照字符串）
 
 ## 文件处理结果
 
-待确认 — 维护者报告等待平台审核，无页面原话
+待确认 — 维护者确认已上架，但没有单独的文件处理页面原话
 
 ## 审核与公开结果
 
-待确认 — 尚未确认文件已在项目页公开。公开基线仍是 1.5.2（10614310）。
+维护者于 2027-01-01 确认 CurseForge 已成功发布 v1.6.0。公开项目页为 https://www.curseforge.com/wow/addons/messageradar。文件页截图给出 File ID 10786089。平台公开时间戳仍然未知。
 
 ## 备注
 
-1.5.2 的已确认材料仍在 current/，本次不 promote。没有调用 CurseForge 上传接口。没有因为反斜杠另打压缩包。GitHub Release v1.6.0 尚未创建。历史提交记录继续使用 Markdown；上游 v0.4.0 的 JSON 格式未强制迁移本条。
+已归档到 current/。zip 未复制。没有调用 CurseForge 上传接口。没有因为反斜杠另打压缩包。GitHub Release for v1.6.0 仍未创建。

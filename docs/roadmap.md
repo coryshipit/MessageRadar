@@ -6,9 +6,8 @@
 
 发布渠道（截至 2027-01-01）：
 
-- **CurseForge 玩家可见基线仍是 v1.5.2**（文件 ID **10614310**），见 [2026-12-25-file-update](../store-assets/curseforge/submissions/2026-12-25-file-update.md)。项目页：https://www.curseforge.com/wow/addons/messageradar
-- **v1.6.0 已上传并等待平台审核**，本地记录 [2027-01-01-file-update](../store-assets/curseforge/submissions/2027-01-01-file-update.md) 状态为 `Uploaded`。尚未确认公开，**不能**把 current/ 升为 1.6.0，也不能在对外说明里写成已上架。
-- 此前已公开：v1.5.1（10599202）、v1.5.0（10547125）。
+- **CurseForge 当前公开文件是 v1.6.0**（文件 ID **10786089**），见 [2027-01-01-file-update](../store-assets/curseforge/submissions/2027-01-01-file-update.md)。项目页：https://www.curseforge.com/wow/addons/messageradar
+- 此前已公开：v1.5.2（10614310）、v1.5.1（10599202）、v1.5.0（10547125）。
 - GitHub Release：`v1.4.0` 至 **`v1.5.2`**。**v1.6.0 的 GitHub Release 尚未创建**。
 - 本地构建产物：`dist/MessageRadar/` 与 `dist/MessageRadar-v1.6.0.zip`（sha256 `b7bb26c0d674625449522ab352541daac332db0cf164f10dea0b7596f32e43cf`，不进 Git）。
 
@@ -45,13 +44,13 @@ CurseForge 文件页采用的玩家可见说明（英文在前）是：
 
 中文：修复一些 BUG；五人地下城死亡提醒设置默认关闭。
 
-## v1.6.0（进行中）
+## v1.6.0
 
 2026-12-27 决定：本版只做静默模式。进入五人地下城或团队副本时暂停全部聊天提醒，离开后恢复。不改总开关，不关副本死亡提醒，默认关闭。旧配置字符串仍能导入。完整规则见[静默模式](silent-mode.md)。
 
-源码已在 main（`69c1790`）。CurseForge 文件已上传，**等待平台审核**。公开确认、归档 current/、GitHub Release v1.6.0 仍待完成。1.6.0 不移除死亡提醒。
+源码在 main（`69c1790`）。**CurseForge 已于 2027-01-01 确认公开**（File ID 10786089），current/ 已归档。**GitHub Release v1.6.0 尚未创建**。1.6.0 不移除死亡提醒。完整游戏内验收仍待补。
 
-CurseForge 准备粘贴的说明（英文在前）：
+CurseForge 文件页说明（英文在前）：
 
 - Added Silent Mode. When it is on, chat alerts pause in five-player dungeons and raids, then resume after you leave. It is off by default.
 
@@ -68,13 +67,13 @@ CurseForge 准备粘贴的说明（英文在前）：
 - [x] v1.5.0 界面调整：主窗口只留聊天，死亡提醒迁入设置子页。
 - [x] v1.5.1 新 Logo，并在 CurseForge / GitHub 发布。
 - [x] v1.5.2 通知模板替换修复、五人死亡提醒缺省关闭，并在 CurseForge 发布（文件 ID 10614310）；GitHub Release `v1.5.2` 已创建。
-- [x] v1.6.0 静默模式源码合并进 main，并完成 CurseForge 上传准备与实际上传（审核/公开确认中）。
+- [x] v1.6.0 静默模式源码合并进 main，并在 CurseForge 发布（文件 ID 10786089）。
 
 ## 想法状态
 
 完整记录见[功能想法记录](ideas.md)。2027-01-01 整理如下。
 
-- 1.6.0 进行中：静默模式。见[静默模式](silent-mode.md)。
+- 已完成 1.6.0：静默模式。见[静默模式](silent-mode.md)。
 - 1.5.2 之后再考虑，仍未排期：游戏内致谢。
 - 先不排期，等弄懂后再讨论：按关键词设置监控范围、保留最近命中、关键词分组。
 - 待评审：某条关键词组队后自动关闭、图标脱离小地图并可隐藏、多套通知格式及其单独导入导出、过滤规则忽略自己发送的消息。
