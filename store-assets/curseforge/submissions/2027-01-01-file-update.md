@@ -30,7 +30,7 @@ CurseForge 文件 ID: 待确认 — 维护者尚未回传文件页 File ID 或�
 ### 尝试 1
 
 状态: 已上传，等待平台处理/审核
-说明快照: f7ef36cd2e60f6ed821de48d08b5752d5629c975
+说明快照: 3aa467d185b775f279417251c330da346f844d13
 说明路径:
 - store-assets/curseforge/release-prep/changelog.md
 - store-assets/curseforge/release-prep/file-facts.md
@@ -81,7 +81,7 @@ CurseForge 文件 ID: 待确认 — 维护者尚未回传文件页 File ID 或�
 - 待确认 — release 类型
 - 待确认 — 最终粘贴的 changelog 是否与准备稿一致
 - 待确认 — 处理器/审核结论与公开可见
-- 说明快照 commit：f7ef36cd2e60f6ed821de48d08b5752d5629c975
+- 说明快照 commit：3aa467d185b775f279417251c330da346f844d13
 
 ## 文件处理结果
 
