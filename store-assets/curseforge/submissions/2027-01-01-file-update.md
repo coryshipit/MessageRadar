@@ -135,4 +135,4 @@ CurseForge 文件 ID: 10786089
 
 ## 备注
 
-已归档到 current/。zip 未复制。没有调用 CurseForge 上传接口。没有因为反斜杠另打压缩包。GitHub Release for v1.6.0 仍未创建。
+已归档到 current/。zip 未复制。没有调用 CurseForge 上传接口。没有因为反斜杠另打压缩包。GitHub Release v1.6.0 已发布：https://github.com/coryshipit/MessageRadar/releases/tag/v1.6.0

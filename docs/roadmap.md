@@ -8,7 +8,7 @@
 
 - **CurseForge 当前公开文件是 v1.6.0**（文件 ID **10786089**），见 [2027-01-01-file-update](../store-assets/curseforge/submissions/2027-01-01-file-update.md)。项目页：https://www.curseforge.com/wow/addons/messageradar
 - 此前已公开：v1.5.2（10614310）、v1.5.1（10599202）、v1.5.0（10547125）。
-- GitHub Release：`v1.4.0` 至 **`v1.5.2`**。**v1.6.0 的 GitHub Release 尚未创建**。
+- GitHub Release：`v1.4.0` 至 **`v1.6.0`**（https://github.com/coryshipit/MessageRadar/releases/tag/v1.6.0）。
 - 本地构建产物：`dist/MessageRadar/` 与 `dist/MessageRadar-v1.6.0.zip`（sha256 `b7bb26c0d674625449522ab352541daac332db0cf164f10dea0b7596f32e43cf`，不进 Git）。
 
 后续 CurseForge 文件更新按 [store-assets/curseforge/workflow.md](../store-assets/curseforge/workflow.md) 准备。仓库已安装上游 store-assets **v0.4.0** 的 CurseForge 适配器；历史提交记录仍用 Markdown，未迁入 JSON。流程不自动上传，也不把「已上传 / 审核中」写成已公开。
@@ -48,7 +48,7 @@ CurseForge 文件页采用的玩家可见说明（英文在前）是：
 
 2026-12-27 决定：本版只做静默模式。进入五人地下城或团队副本时暂停全部聊天提醒，离开后恢复。不改总开关，不关副本死亡提醒，默认关闭。旧配置字符串仍能导入。完整规则见[静默模式](silent-mode.md)。
 
-源码在 main（`69c1790`）。**CurseForge 已于 2027-01-01 确认公开**（File ID 10786089），current/ 已归档。**GitHub Release v1.6.0 尚未创建**。1.6.0 不移除死亡提醒。完整游戏内验收仍待补。
+源码在 main（`69c1790`）。**CurseForge 已于 2027-01-01 确认公开**（File ID 10786089），current/ 已归档。**GitHub Release v1.6.0 已发布**。1.6.0 不移除死亡提醒。完整游戏内验收仍待补。
 
 CurseForge 文件页说明（英文在前）：
 
@@ -67,7 +67,7 @@ CurseForge 文件页说明（英文在前）：
 - [x] v1.5.0 界面调整：主窗口只留聊天，死亡提醒迁入设置子页。
 - [x] v1.5.1 新 Logo，并在 CurseForge / GitHub 发布。
 - [x] v1.5.2 通知模板替换修复、五人死亡提醒缺省关闭，并在 CurseForge 发布（文件 ID 10614310）；GitHub Release `v1.5.2` 已创建。
-- [x] v1.6.0 静默模式源码合并进 main，并在 CurseForge 发布（文件 ID 10786089）。
+- [x] v1.6.0 静默模式源码合并进 main，并在 CurseForge 发布（文件 ID 10786089）；GitHub Release `v1.6.0` 已创建。
 
 ## 想法状态
 
