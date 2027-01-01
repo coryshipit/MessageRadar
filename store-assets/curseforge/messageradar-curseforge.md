@@ -4,11 +4,26 @@ template_version: 1.0.0-local
 
 # MessageRadar CurseForge 规则
 
-本文是本地 CurseForge 适配器的项目规则，由 `store-assets/curseforge/templates/rulebook.md.template` 生成。流程在同目录的 `workflow.md`。平台边界在同目录的 `asset-rules.md`。
+本文是 MessageRadar 的 CurseForge 项目规则。它最初由本地 `templates/rulebook.md.template` 生成，标记仍是 `1.0.0-local`。2027-01-01 的工具包升级把 `workflow.md` 换成上游 v0.4.0，但没有把本文重生成，也没有把标记改成上游模板的 `1.0.0`。
+
+后续文件更新先读同目录的 `workflow.md` 和 `profiles/wow-addon.md`，再读本文。新的候选和记录使用上游模板：`templates/submission.json.template`、`templates/submission.md.template`、`templates/upload-result.md.template`。不要再按下面的旧 Markdown 骨架新建记录。
+
+`asset-rules.md` 仍是 2026-12-23 核对过的项目边界，包括构建命令、反斜杠和不要另打包。平台结构以 `profiles/wow-addon.md`（来源核对日 2026-12-31）为准；两者冲突时，平台主张用较新的 profile，MessageRadar 构建事实用 `asset-rules.md`。
 
 反引号里的 `current/`、`release-prep/`、`submissions/` 和 `templates/` 相对本目录。写成 `store-assets/...` 的路径相对仓库根目录。
 
 它不是上游 `store-assets/templates/store-rulebook.md.template` 的产品，也不要命名为 `*-store-assets.md`。那个文件名会被 Microsoft Store 检查脚本当成微软规则书。
+
+## 后续更新，而不是历史迁移
+
+- 下一次文件更新遵循上游工作流的 JSON 记录、快照和 Python 检查。上传仍由人在网站完成。不要调用上传接口，也不要索要 API 令牌。
+- 已有的 `submissions/*.md`、`current/` 里的 Markdown 归档和 `prior-external.md` 原样保留。这次升级没有把它们改写成 JSON，也没有写入 `current/baseline.json`。
+- Python `status` 会把非 JSON 记录报成需要人工复查。这不是授权去改写、删除或补造这些记录。身份、状态和证据都清楚之前，不要声称迁移完成。
+- 新建 Draft 前先读全部 Markdown 记录。`release-prep/` 只有 `.gitkeep`，没有活动候选内容。三条记录都是 `Published`，`current/` 归档的是 1.5.2，不是待提升的候选。公开日期仍是 `Unknown`。
+- 2027-01-01 用 Python 3.12.14 运行 `status`，退出码 1。错误是三条 Markdown 记录需要人工复查，以及 `release-prep/` 里有文件但没有活动记录。后者指的是 `.gitkeep`，不是无主候选。警告是没有 JSON 基线。不要为了消除这些发现而删除 `.gitkeep`、补写 `baseline.json` 或改写旧记录。
+- v1.4.1 仍只存在于 `prior-external.md`。不要为它补一条提交记录。
+- 项目页更新不在上游适配器范围内。本文第 6 节的 `project-page` 只解释已有记录，不表示上游已经支持单独的项目页任务。
+- 正式包仍只用 `powershell -NoProfile -File scripts/build.ps1 -Release`。zip 留在被忽略的 `dist/`，不要复制进 `store-assets/`。不要因为反斜杠另打一个包。
 
 ## 1. 占位符
 
@@ -23,6 +38,12 @@ template_version: 1.0.0-local
 - 当前初始化版本：1.4.1
 - 规则模板：`templates/rulebook.md.template`
 - 模板版本：1.0.0-local
+- 插件目录和同名 TOC：`MessageRadar` / `MessageRadar.toc`
+- 已有项目页：https://www.curseforge.com/wow/addons/messageradar 。这是后来的记录和路线图使用的地址，不是 v1.4.1 当时保存的表单副本。
+- 已归档公开基线：1.5.2，文件 ID 10614310。证据是 `submissions/2026-12-25-file-update.md` 和 `current/file-facts.md`。公开日期未知。这不是 `current/baseline.json`，新检查器不会把它读成 JSON 基线。
+- 构建命令：`powershell -NoProfile -File scripts/build.ps1 -Release`
+- 构建输出：`dist/MessageRadar-v<版本>.zip`，不进入 Git。
+- 1.5.2 文件页勾选：5.5.4、2.5.6、1.60.1、1.15.9；截图 flavors 为 MoP Classic、Classic TBC、Classic、Forever。来源是 `current/version-marks.md`，不是接口号本身。
 
 上面的初始化版本是建立规则时从仓库和 GitHub Release 确认的版本。它不是 CurseForge 项目页已公开版本的永久证明。准备下一次更新前，重新确认基线；不要回写历史记录来凑当前版本。
 
@@ -36,6 +57,9 @@ curseforge/
 ├── asset-rules.md
 ├── messageradar-curseforge.md
 ├── prior-external.md
+├── profiles/
+├── scripts/
+├── examples/
 ├── current/
 ├── release-prep/
 ├── submissions/
@@ -44,7 +68,7 @@ curseforge/
 
 没有按语言拆分的截图或 Logo 目录。项目页材料只有在确实准备项目页时才加入候选。
 
-`current/` 在第一次由本流程确认公开并归档之前保持为空。空目录不表示 CurseForge 上没有文件，只表示仓库还没有可替换的公开快照。
+`current/` 现在保存的是 1.5.2 的 Markdown 归档，不是空目录，也不是上游要求的 `baseline.json`。准备期间不得编辑它。空的 `release-prep/` 只表示没有活动候选。
 
 ## 4. 文件职责
 
@@ -80,7 +104,9 @@ release-prep/
 - 一级标题包含产品名和用途。
 - 不把 `final`、`new`、`latest` 写进文件名。
 
-## 6. 提交记录骨架
+## 6. 已有 Markdown 记录的骨架
+
+下面的骨架解释已经写入 `submissions/` 的记录。新的文件更新不要再复制它，改用上游 `templates/submission.json.template` 和 `templates/submission.md.template`。
 
 ```markdown
 # MessageRadar CurseForge 文件记录 — {{SUBMISSION_ID}}
@@ -237,6 +263,8 @@ release 类型:
 - [ ] 没有敏感信息。
 
 `node store-assets/scripts/check-store-assets.mjs` 不检查本目录。它的通过或失败都不能当作 CurseForge 就绪。
+
+后续 JSON 记录用 `python store-assets/curseforge/scripts/curseforge.py status --root store-assets/curseforge`。在旧 Markdown 记录还在时，这条命令报出的非 JSON 复查项是预期缺口，不是本文件已经失效。
 
 ---
 

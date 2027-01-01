@@ -32,7 +32,7 @@
 
 | 路径 | 用途 |
 | --- | --- |
-| [store-assets/curseforge/workflow.md](../store-assets/curseforge/workflow.md) | CurseForge 文件更新本地流程 |
+| [store-assets/curseforge/workflow.md](../store-assets/curseforge/workflow.md) | CurseForge 文件更新流程（上游 v0.4.0）。历史记录仍是 Markdown |
 | [store-assets/curseforge/current/](../store-assets/curseforge/current/) | 已公开文件的归档说明 |
 | [store-assets/curseforge/submissions/](../store-assets/curseforge/submissions/) | 历次上传记录 |
 

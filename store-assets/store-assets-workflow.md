@@ -4,19 +4,11 @@ This document defines how an agent executes store-related tasks in this reposito
 
 For package context (what this is, how to start) see the static `README.md`. For structure, naming, and validation rules see the project rulebook `<PRODUCT_NAME>-store-assets.md`, generated from `templates/store-rulebook.md.template`. Rules live there, process lives here.
 
-## Local adaptation: CurseForge
-
-This section is a project-local adaptation. It is not upstream Store Assets support. Preserve it across kit upgrades, and do not execute it merely because the upstream kit was upgraded.
-
-MessageRadar file updates for an already uploaded CurseForge project follow [curseforge/workflow.md](curseforge/workflow.md) and [curseforge/messageradar-curseforge.md](curseforge/messageradar-curseforge.md). That workflow prepares the addon zip, file changelog, and game-version marks. A person uploads on the CurseForge website. It does not call the CurseForge upload API.
-
-- Do not apply Microsoft Store locales, Logos, certification statuses, package rules, or `scripts/check-store-assets.mjs` to CurseForge work.
-- Apple App Store and Google Play remain reserved skeletons. The upstream adapter limit below still applies to them.
-- The v1.4.1 CurseForge upload happened outside this workflow. Do not invent a submission record for it. Known facts and gaps are in [curseforge/prior-external.md](curseforge/prior-external.md).
-
 ---
 
 ## 1. Before starting, the agent reads
+
+**CurseForge entry:** For an existing CurseForge WoW addon project, read [the CurseForge workflow](curseforge/workflow.md) and follow its independent rulebook, record format and checks. The remaining sections of this document describe Microsoft Store; do not generate its rulebook, apply its checker, or create other store state for a CurseForge-only task. Preserve existing local files during initialization and upgrades.
 
 There are two entry points, and they read different files: **first setup (initialization)** has no rulebook yet; **later tasks** do.
 
@@ -35,11 +27,11 @@ Then identifies:
 - current application version
 - task: initialize
 
-Only `microsoft-store` is executable among the upstream adapters in this version. Apple App Store and Google Play directories are reserved skeletons, not adapters. If the requested store is an unsupported upstream adapter, explain that no rules or templates exist and make no store-content changes. CurseForge is the documented local exception above; follow that workflow instead of refusing it under this paragraph.
+For Microsoft Store follow this document; the separate CurseForge WoW file-update adapter is described above. Apple App Store and Google Play directories are reserved skeletons, not adapters. If the requested store is unsupported, explain that no rules or templates exist and make no store-content changes.
 
 The Microsoft Store workflow manages updates only. Before initializing its rulebook or preparing a submission, verify that the application already has a published Microsoft Store listing and a current released version. For a first store submission, retain this work package in the project but use the store's official process outside Store Assets; do not create a submission record or release preparation here.
 
-Then generates the Microsoft Store rulebook (§3) when the task is Microsoft Store initialization. No other Microsoft Store work happens before that rulebook exists. CurseForge already has its local rulebook at `curseforge/messageradar-curseforge.md`; do not generate a Microsoft Store rulebook for CurseForge work.
+Then generates the rulebook (§3). No other store work happens before the rulebook exists.
 
 ### 1.2 Later tasks — rulebook already exists
 

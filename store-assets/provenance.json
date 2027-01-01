@@ -2,22 +2,22 @@
   "schema_version": 1,
   "upstream": {
     "repository": "https://github.com/coryshipit/store-assets",
-    "release": "v0.3.0",
-    "commit": "a2e1efdc5da37af6c7e7be203d590025ad9db27c",
+    "release": "v0.4.0",
+    "commit": "5c67159a7cf568d5e8e37eb84ecaed3c7ae55d75",
     "template_versions": {
       "templates/store-rulebook.md.template": "1.8.0",
-      "microsoft-store/templates/asset-inventory.json.template": "1.0.0"
+      "microsoft-store/templates/asset-inventory.json.template": "1.0.0",
+      "curseforge/templates/project-rulebook.md.template": "1.0.0",
+      "curseforge/templates/submission.md.template": "1.0.0",
+      "curseforge/templates/upload-result.md.template": "1.0.0",
+      "curseforge/templates/submission.json.template": "1.0.0"
     },
-    "evidence": "Tagged release build from this repository and full source commit; provenance was stamped in the archive staging copy, not the source tree."
+    "evidence": "Release v0.4.0 published 2026-12-31T14:52:55Z. store-assets-starter-kit-v0.4.0.zip downloaded 2027-01-01; size 95991 and SHA-256 67dc9fe061ec64a03b727ee6bf5edd263dc509645e598f23a9d125ac94526609 matched the GitHub asset digest. Tag v0.4.0 resolves to commit 5c67159a7cf568d5e8e37eb84ecaed3c7ae55d75. The zip provenance is a staging stamp, not a source-tree file. Installed upstream advanced only after the selected files were merged and the retained deviations below were recorded."
   },
   "local_adaptations": [
     {
-      "id": "curseforge-file-update",
+      "id": "curseforge-pilot-retained",
       "paths": [
-        "README.md",
-        "store-assets-workflow.md",
-        "checking.md",
-        "curseforge/workflow.md",
         "curseforge/asset-rules.md",
         "curseforge/messageradar-curseforge.md",
         "curseforge/prior-external.md",
@@ -26,15 +26,95 @@
         "curseforge/templates/changelog.md.template",
         "curseforge/templates/file-facts.md.template",
         "curseforge/templates/version-marks.md.template",
-        "curseforge/templates/project-page.md.template",
-        "curseforge/current/.gitkeep",
-        "curseforge/release-prep/.gitkeep",
-        "curseforge/submissions/.gitkeep"
+        "curseforge/templates/project-page.md.template"
       ],
-      "description": "Project-local CurseForge file-update workflow for an already uploaded WoW addon. It prepares the zip, changelog and version marks, and records processor results separately from public availability. It does not upload or reuse Microsoft Store rules.",
-      "reason": "MessageRadar releases go to CurseForge. The upstream kit only executes microsoft-store, and its checker rejects other adapters.",
-      "evidence": "Local gitignored note reference/curseforge-v1.4.1-update.md from 2026-12, CurseForge support articles re-read 2026-12-23, and GitHub Release v1.4.1 asset digest checked the same day. No CurseForge project URL or saved form paste was available. The 1.0.0-local marker is local and is not an upstream template version."
+      "description": "Retained MessageRadar pilot rules, v1.4.1 external evidence, and the old Markdown templates. The project rulebook was merged for subsequent v0.4.0 use and still carries template marker 1.0.0-local. It was not regenerated or relabeled as upstream template 1.0.0.",
+      "reason": "The pilot predates the upstream adapter. Historical records and project constraints still depend on these files. Project-page preparation remains a local extension and is outside the upstream adapter's scope.",
+      "evidence": "Compared with the re-downloaded v0.3.0 kit and the v0.4.0 starter kit on 2027-01-01. Application state under curseforge/current, release-prep and submissions was preserved byte-for-byte and is not listed here."
+    },
+    {
+      "id": "checking-curseforge-boundary",
+      "paths": [
+        "checking.md"
+      ],
+      "description": "Local note that the Node checker does not select curseforge, and that the separate Python status command does not treat legacy Markdown records as migrated state.",
+      "reason": "Upstream checking.md is unchanged from v0.3.0 and still does not mention the CurseForge adapter. Replacing it would drop the boundary that this project needs.",
+      "evidence": "v0.3.0 and v0.4.0 checking.md SHA-256 prefixes both CA0601884713. The installed paragraph was updated on 2027-01-01 to point at curseforge/scripts/curseforge.py instead of manual-only checks."
     }
   ],
-  "upgrade_history": []
+  "upgrade_history": [
+    {
+      "id": "upgrade-v0.3.0-to-v0.4.0",
+      "recorded_at": "2027-01-01T09:11:33+08:00",
+      "from": {
+        "repository": "https://github.com/coryshipit/store-assets",
+        "release": "v0.3.0",
+        "commit": "a2e1efdc5da37af6c7e7be203d590025ad9db27c",
+        "template_versions": {
+          "templates/store-rulebook.md.template": "1.8.0",
+          "microsoft-store/templates/asset-inventory.json.template": "1.0.0"
+        },
+        "evidence": "Installed provenance before this upgrade. The v0.3.0 zip was re-downloaded on 2027-01-01 and its SHA-256 matched the release digest 03a0490b30a9102a50db280870f6585f5e2ded29175a463574cdb7060b099c92. Tag v0.3.0 resolves to a2e1efdc5da37af6c7e7be203d590025ad9db27c."
+      },
+      "to": {
+        "repository": "https://github.com/coryshipit/store-assets",
+        "release": "v0.4.0",
+        "commit": "5c67159a7cf568d5e8e37eb84ecaed3c7ae55d75",
+        "template_versions": {
+          "templates/store-rulebook.md.template": "1.8.0",
+          "microsoft-store/templates/asset-inventory.json.template": "1.0.0",
+          "curseforge/templates/project-rulebook.md.template": "1.0.0",
+          "curseforge/templates/submission.md.template": "1.0.0",
+          "curseforge/templates/upload-result.md.template": "1.0.0",
+          "curseforge/templates/submission.json.template": "1.0.0"
+        },
+        "evidence": "Release v0.4.0 published 2026-12-31T14:52:55Z. Downloaded store-assets-starter-kit-v0.4.0.zip on 2027-01-01; size 95991 and SHA-256 67dc9fe061ec64a03b727ee6bf5edd263dc509645e598f23a9d125ac94526609 matched the GitHub asset digest. Tag v0.4.0 resolves to commit 5c67159a7cf568d5e8e37eb84ecaed3c7ae55d75."
+      },
+      "status": "completed",
+      "changes": [
+        {"path": "README.md", "action": "replace", "reason": "The only local difference from v0.3.0 was a note that CurseForge was not upstream. v0.4.0 documents the official adapter. The v1.4.1 external-upload fact stays in curseforge/prior-external.md and the project rulebook."},
+        {"path": "store-assets-workflow.md", "action": "replace", "reason": "The local CurseForge exception section is superseded by the upstream CurseForge entry. Project constraints were merged into the existing rulebook instead of kept as a second process."},
+        {"path": "upgrading.md", "action": "replace", "reason": "Installed file matched v0.3.0. Incoming file adds the CurseForge pilot upgrade section."},
+        {"path": "curseforge/workflow.md", "action": "replace", "reason": "Adopted the upstream adapter for subsequent file updates. The pilot workflow's project rules remain in the rulebook and asset-rules.md."},
+        {"path": "checking.md", "action": "merge", "reason": "Upstream file is unchanged from v0.3.0. Updated the local boundary note to point at the Python checker without claiming that checker migrates Markdown records."},
+        {"path": "curseforge/messageradar-curseforge.md", "action": "merge", "reason": "Added subsequent-use rules and corrected the stale empty-current statement. Kept template marker 1.0.0-local. Did not regenerate the file."},
+        {"path": "curseforge/examples/file-update.md", "action": "add", "reason": "New upstream example. Target path was empty."},
+        {"path": "curseforge/profiles/wow-addon.md", "action": "add", "reason": "New upstream WoW profile. Target path was empty."},
+        {"path": "curseforge/scripts/curseforge.py", "action": "add", "reason": "New upstream read-only checker and journaled promotion tool. Target path was empty."},
+        {"path": "curseforge/templates/project-rulebook.md.template", "action": "add", "reason": "New upstream template. Did not copy it over the existing project rulebook."},
+        {"path": "curseforge/templates/submission.json.template", "action": "add", "reason": "New upstream record template for later updates."},
+        {"path": "curseforge/templates/submission.md.template", "action": "add", "reason": "New upstream human-readable record companion."},
+        {"path": "curseforge/templates/upload-result.md.template", "action": "add", "reason": "New upstream upload-result template."},
+        {"path": "curseforge/asset-rules.md", "action": "retain", "reason": "Project platform and build notes from 2026-12-23. Not an upstream file."},
+        {"path": "curseforge/prior-external.md", "action": "retain", "reason": "v1.4.1 external evidence. Pilot upgrade rule forbids overwriting it."},
+        {"path": "curseforge/templates/rulebook.md.template", "action": "retain", "reason": "Local template that generated the existing rulebook. Upstream uses a different template path."},
+        {"path": "curseforge/templates/file-update-record.md.template", "action": "retain", "reason": "Explains existing Markdown records. Not used for the next Draft."},
+        {"path": "curseforge/templates/changelog.md.template", "action": "retain", "reason": "Local template referenced by existing records."},
+        {"path": "curseforge/templates/file-facts.md.template", "action": "retain", "reason": "Local template referenced by existing records."},
+        {"path": "curseforge/templates/version-marks.md.template", "action": "retain", "reason": "Local template referenced by existing records."},
+        {"path": "curseforge/templates/project-page.md.template", "action": "retain", "reason": "Local project-page template. Upstream adapter does not cover project-page updates."},
+        {"path": "curseforge/current/", "action": "retain", "reason": "1.5.2 Markdown archive. Bytes unchanged. Did not add baseline.json."},
+        {"path": "curseforge/release-prep/", "action": "retain", "reason": "Only .gitkeep. Not deleted to silence the new checker."},
+        {"path": "curseforge/submissions/", "action": "retain", "reason": "Three Published Markdown records retained. Not mapped to JSON in this upgrade."}
+      ],
+      "conflicts": [
+        {
+          "path": "curseforge/workflow.md",
+          "issue": "Local pilot workflow occupied the path of the new upstream CurseForge adapter.",
+          "resolution": "Replaced with the v0.4.0 workflow on 2027-01-01. Project-specific constraints were merged into messageradar-curseforge.md and asset-rules.md. No second executable workflow was kept."
+        },
+        {
+          "path": "curseforge/submissions/*.md",
+          "issue": "Pilot Markdown records are not understood by the new JSON checker. Mapping them would be application-state migration, not a toolkit file replacement.",
+          "resolution": "Pending — separate review. Originals retained. Identity and publication evidence were not rewritten, and migration is not claimed."
+        },
+        {
+          "path": "curseforge/release-prep/.gitkeep",
+          "issue": "The new status command treats any release-prep entry as a candidate without an active record.",
+          "resolution": "Pending — separate review. The file is an empty placeholder and was retained. It was not deleted to obtain a clean status."
+        }
+      ],
+      "verification": "Completed in the same session; file replacement finished by 2027-01-01T09:19:16+08:00. Three-way comparison used the re-downloaded v0.3.0 and v0.4.0 kits outside store-assets/. Pre-edit SHA-256 of current/, release-prep/, submissions/, prior-external.md and asset-rules.md matched after the upgrade. examples/, scripts/, templates/store-rulebook.md.template, microsoft-store/, apple-app-store/ and google-play/ were already byte-identical to v0.4.0 and were not rewritten. Node.js v24.18.0 ran node store-assets/scripts/check-store-assets.mjs --root store-assets: exit 0, 0 errors, 0 review items, 2 info (RULEBOOK_MISSING, NO_SUBMISSION). That result does not cover CurseForge. Python 3.12.14 at the Codex runtime ran curseforge.py status --root store-assets/curseforge: exit 1. Errors: the three Markdown records require manual review; candidate exists without an active record. Warning: no archived JSON baseline. The WindowsApps python stub was not used. No baseline.json was written and no record was migrated. docs/README.md, docs/roadmap.md and docs/tech-stack.md only had their CurseForge workflow pointers updated so they no longer call the adapter local-only. Checker exit 0 does not prove upgrade authenticity, visual approval, or upload readiness."
+    }
+  ]
 }
